@@ -4,13 +4,14 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using AxWMPLib;
-using WMPLib;
 
 namespace blackjax
 {
     public partial class Form3 : Form
     {
         private string mediaFilePath = @"C:\Users\DEV\source\repos\blackjax\bin\Debug\inventory\tutorial.mp4";
+        private Rectangle rectangleA = new Rectangle(927, 9, 344, 101); // Define Rectangle A's coordinates
+        private bool isForm4Opened = false; // Flag to prevent multiple openings of Form4
 
         public Form3()
         {
@@ -18,6 +19,7 @@ namespace blackjax
             this.Load += Form3_Load;
             this.FormBorderStyle = FormBorderStyle.None; // remove border
             this.WindowState = FormWindowState.Maximized; // maximize form
+            axWindowsMediaPlayer1.ClickEvent += axWindowsMediaPlayer1_ClickEvent; // Add ClickEvent handler for the media player
         }
 
         private void Form3_Load(object sender, EventArgs e)
@@ -30,7 +32,6 @@ namespace blackjax
                     axWindowsMediaPlayer1.settings.setMode("loop", false); // disable loop
                     axWindowsMediaPlayer1.uiMode = "none"; // hide video ui
                     axWindowsMediaPlayer1.stretchToFit = true; // stretch video to fit the form
-                    axWindowsMediaPlayer1.PlayStateChange += AxWindowsMediaPlayer1_PlayStateChange;
                 }
                 else
                 {
@@ -43,10 +44,13 @@ namespace blackjax
             }
         }
 
-        private void AxWindowsMediaPlayer1_PlayStateChange(object sender, _WMPOCXEvents_PlayStateChangeEvent e)
+        private void axWindowsMediaPlayer1_ClickEvent(object sender, _WMPOCXEvents_ClickEvent e)
         {
-            // check if the media player has reached the end of the video
-            if (e.newState == (int)WMPPlayState.wmppsMediaEnded)
+            if (isForm4Opened) return; // Check if Form4 has already been opened
+
+            // Check if the click is within Rectangle A
+            Point clickPoint = new Point(e.fX, e.fY);
+            if (rectangleA.Contains(clickPoint))
             {
                 OpenForm4();
             }
@@ -54,9 +58,12 @@ namespace blackjax
 
         private void OpenForm4()
         {
+            if (isForm4Opened) return; // Prevent opening multiple instances of Form4
+
+            isForm4Opened = true; // Set the flag to true to indicate Form4 is opened
             Form4 form4 = new Form4();
             form4.Show();
-            this.Hide();
+            this.Hide(); // Hide Form3
         }
     }
 }
