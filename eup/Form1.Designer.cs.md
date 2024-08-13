@@ -1,72 +1,66 @@
 ```csharp
-using System;
-using System.Drawing;
-using System.IO;
-using System.Windows.Forms;
-using AxWMPLib;
-using blackjax; // include this for AxWindowsMediaPlayer
-
 namespace Probz_Blackjack
 {
-    public partial class form1 : Form
+    partial class form1
     {
-        private Rectangle targetArea;
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
 
-        public form1()
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
         {
-            InitializeComponent();
-            this.Resize += form1_resize; // subscribe to the resize event
-
-            // define the target area rectangle
-            targetArea = new Rectangle(new Point(635, 237), new Size(1183 - 635, 631 - 237));
-        }
-
-        private void form1_load(object sender, EventArgs e)
-        {
-            try
+            if (disposing && (components != null))
             {
-                // set up the media player with the relative path
-                string mediafilepath = Path.Combine(Application.StartupPath, "inventory", "intro.mp4");
-                if (File.Exists(mediafilepath))
-                {
-                    axWindowsMediaPlayer1.URL = mediafilepath;
-                    axWindowsMediaPlayer1.settings.setMode("loop", true);
-                    axWindowsMediaPlayer1.uiMode = "none"; // hide video ui
-                    axWindowsMediaPlayer1.stretchToFit = true; // stretch video to fit the form
-                }
-                else
-                {
-                    MessageBox.Show("Media file not found: " + mediafilepath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-
-                // set form properties
-                this.FormBorderStyle = FormBorderStyle.None; // remove form border
-                this.WindowState = FormWindowState.Maximized; // maximize the form
+                components.Dispose();
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            base.Dispose(disposing);
         }
 
-        private void form1_resize(object sender, EventArgs e)
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
         {
-            // adjust button position when the form is resized, if needed
-            // if not needed, you can remove this method
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(form1));
+            this.axWindowsMediaPlayer1 = new AxWMPLib.AxWindowsMediaPlayer();
+            ((System.ComponentModel.ISupportInitialize)(this.axWindowsMediaPlayer1)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // axWindowsMediaPlayer1
+            // 
+            this.axWindowsMediaPlayer1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.axWindowsMediaPlayer1.Enabled = true;
+            this.axWindowsMediaPlayer1.Location = new System.Drawing.Point(0, 0);
+            this.axWindowsMediaPlayer1.Name = "axWindowsMediaPlayer1";
+            this.axWindowsMediaPlayer1.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axWindowsMediaPlayer1.OcxState")));
+            this.axWindowsMediaPlayer1.Size = new System.Drawing.Size(800, 450);
+            this.axWindowsMediaPlayer1.TabIndex = 0;
+            this.axWindowsMediaPlayer1.ClickEvent += new AxWMPLib._WMPOCXEvents_ClickEventHandler(this.axWindowsMediaPlayer1_ClickEvent);
+            // 
+            // form1
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.axWindowsMediaPlayer1);
+            this.Name = "form1";
+            this.Text = "form1";
+            this.Load += new System.EventHandler(this.form1_load);
+            ((System.ComponentModel.ISupportInitialize)(this.axWindowsMediaPlayer1)).EndInit();
+            this.ResumeLayout(false);
+
         }
 
-        private void axWindowsMediaPlayer1_ClickEvent(object sender, _WMPOCXEvents_ClickEvent e)
-        {
-            // get the mouse position relative to the form
-            Point clickPoint = this.PointToClient(Cursor.Position);
+        #endregion
 
-            // check if the click is within the target area
-            if (targetArea.Contains(clickPoint))
-            {
-                Form2 form2 = new Form2();
-                form2.Show();
-                this.Hide();
-            }
-        }
+        private AxWMPLib.AxWindowsMediaPlayer axWindowsMediaPlayer1;
     }
 }
