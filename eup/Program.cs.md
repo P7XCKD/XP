@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Probz_Blackjack; // Adjust this to match the namespace of Form1
+using Probz_Blackjack;
 
 namespace blackjax
 {
@@ -16,7 +16,7 @@ namespace blackjax
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1()); // Ensure Form1 is accessible
+            Application.Run(new form1()); // Ensure form1 is accessible
         }
     }
 }
