@@ -1,19 +1,29 @@
 ```csharp
 using System;
+using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using AxWMPLib;
-using blackjax; // include this for AxWindowsMediaPlayer
-using System.IO;
-using System.Drawing; // For Image and Rectangle
+using blackjax;
+using Probz_Blackjack; // Ensure this is the correct namespace for Form1
 
 namespace Probz_Blackjack
 {
     public partial class Form2 : Form
     {
+        private Rectangle rectangleA;
+        private Rectangle rectangleB;
+        private Rectangle rectangleC;
+
         public Form2()
         {
             InitializeComponent();
             this.Resize += Form2_Resize; // subscribe to the resize event
+
+            // define the rectangle areas
+            rectangleA = new Rectangle(new Point(180, 485), new Size(665 - 180, 643 - 485));
+            rectangleB = new Rectangle(new Point(351, 219), new Size(811 - 351, 462 - 219));
+            rectangleC = new Rectangle(new Point(851, 175), new Size(1223 - 851, 545 - 175));
         }
 
         private void Form2_Load(object sender, EventArgs e)
@@ -37,12 +47,6 @@ namespace Probz_Blackjack
                 // set form properties
                 this.FormBorderStyle = FormBorderStyle.None; // remove form border
                 this.WindowState = FormWindowState.Maximized; // maximize the form
-
-                // setup pictureBox1
-                pictureBox1.Image = Image.FromFile(@"C:\Users\DEV\source\repos\blackjax\bin\Debug\inventory\back2form1.jpg");
-                pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-                pictureBox1.Location = new Point(228, 476); // set location
-                pictureBox1.Size = new Size(670 - 228, 652 - 476); // set size
             }
             catch (Exception ex)
             {
@@ -52,22 +56,59 @@ namespace Probz_Blackjack
 
         private void Form2_Resize(object sender, EventArgs e)
         {
-            // adjust picture box position when the form is resized, if needed
+            // adjust any controls if needed when the form is resized
             // if not needed, you can remove this method
         }
 
-        private void axWindowsMediaPlayer1_ClickEvent_1(object sender, _WMPOCXEvents_ClickEvent e)
+        private void axWindowsMediaPlayer1_ClickEvent(object sender, _WMPOCXEvents_ClickEvent e)
         {
-            Form4 form4 = new Form4();
-            form4.Show();
-            this.Hide();
+            // handle the media player click event
+            Point clickPoint = this.PointToClient(Cursor.Position);
+
+            if (rectangleA.Contains(clickPoint))
+            {
+                form1 form1 = new form1(); // Correctly open Form1
+                form1.Show();
+                this.Hide();
+            }
+            else if (rectangleB.Contains(clickPoint))
+            {
+                Form4 form4 = new Form4();
+                form4.Show();
+                this.Hide();
+            }
+            else if (rectangleC.Contains(clickPoint))
+            {
+                Form3 form3 = new Form3();
+                form3.Show();
+                this.Hide();
+            }
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        protected override void OnMouseClick(MouseEventArgs e)
         {
-            Form1 form1 = new Form1();
-            form1.Show();
-            this.Hide();
+            base.OnMouseClick(e);
+            Point clickPoint = e.Location;
+
+            // check if the click is within any defined rectangles
+            if (rectangleA.Contains(clickPoint))
+            {
+                form1 form1 = new form1(); // Correctly open Form1
+                form1.Show();
+                this.Hide();
+            }
+            else if (rectangleB.Contains(clickPoint))
+            {
+                Form4 form4 = new Form4();
+                form4.Show();
+                this.Hide();
+            }
+            else if (rectangleC.Contains(clickPoint))
+            {
+                Form3 form3 = new Form3();
+                form3.Show();
+                this.Hide();
+            }
         }
     }
 }
