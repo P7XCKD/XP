@@ -1,5 +1,6 @@
 > [!caution] Mappin Mechanism
 > tested screen resolution: 1366 * 768
+college pc file location format: E:\A5EV5C\blackjax\blackjax\bin\Debug\inventory\intro.mp4
 
 
 
