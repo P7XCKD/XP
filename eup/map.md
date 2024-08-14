@@ -1,3 +1,5 @@
+form4 coords
+
 580,600 start point of hit
 868,737 end point of hit
 
