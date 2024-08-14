@@ -2,6 +2,7 @@
 > tested screen resolution: 1366 * 768
 college pc file location format: E:\A5EV5C\blackjax\blackjax\bin\Debug\inventory\intro.mp4
 above is just an example
+quit button no work in form4 reason unknown, esc button functionality instead of quit
 ### CARDS IMAGES EXTRACTION WORKING PROPERLY NOT TESTED YET
 
 
