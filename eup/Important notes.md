@@ -12,7 +12,7 @@ DESGINING CANVA TUTORIAL
 - [ ]  test relative path working in another pc
 - [ ]  add images for card and readjust code again
 - [x]  presentation for tuotiral working in canva
-- [ ]  finishing touches of game ui
+- [x]  finishing touches of game ui
 - [ ]  test trial 
 
 ***
