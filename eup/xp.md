@@ -15,6 +15,7 @@ namespace Probz_Blackjack
         private Rectangle hitArea;
         private Rectangle standArea;
         private int roundCount;
+        private Timer timer; // Timer control
 
         public Form4()
         {
@@ -34,6 +35,11 @@ namespace Probz_Blackjack
 
             // Configure labels
             ConfigureLabels();
+
+            // Initialize and configure timer
+            timer = new Timer();
+            timer.Interval = 1000; // 1 second delay
+            timer.Tick += Timer_Tick;
         }
 
         private void Form4_Load(object sender, EventArgs e)
@@ -58,17 +64,24 @@ namespace Probz_Blackjack
                     MessageBox.Show("Media file not found: " + mediaFilePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
-                // Set form properties
-                this.FormBorderStyle = FormBorderStyle.None; // remove form border
-                this.WindowState = FormWindowState.Maximized; // maximize the form
-
-                // Start a new game
-                StartNewGame();
+                // Start the timer to apply full screen settings after a delay
+                timer.Start();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            // Stop the timer and apply full screen settings
+            timer.Stop();
+            this.FormBorderStyle = FormBorderStyle.None; // remove form border
+            this.WindowState = FormWindowState.Maximized; // maximize the form
+
+            // Start a new game
+            StartNewGame();
         }
 
         private void StartNewGame()
