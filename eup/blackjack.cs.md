@@ -2,6 +2,7 @@
 ```csharp
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace blackjack_by_PR7BZ
 {
@@ -70,8 +71,23 @@ namespace blackjack_by_PR7BZ
         // Get the image path for a card
         public string get_card_image(string card)
         {
+            // Relative paths for images
+            string oldPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", $"{card}.jpg");
+            string newPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "inventory", "images", $"{card}.jpg");
+
             // Ensure the image path is correct and matches your file structure
-            return $"images/{card}.jpg";
+            if (File.Exists(oldPath))
+            {
+                return oldPath;
+            }
+            else if (File.Exists(newPath))
+            {
+                return newPath;
+            }
+            else
+            {
+                throw new FileNotFoundException("Card image not found.");
+            }
         }
 
         // Calculate the total value of a hand
@@ -124,4 +140,3 @@ namespace blackjack_by_PR7BZ
         }
     }
 }
-
