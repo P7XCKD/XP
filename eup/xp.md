@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using AxWMPLib;
+using blackjack_by_PR7BZ;
 using blackjax; // include this for blackjack logic
 
 namespace Probz_Blackjack
@@ -30,8 +32,8 @@ namespace Probz_Blackjack
             roundCount = 0; // Initialize round count
 
             // Define clickable areas for blackjack actions
-            hitArea = new Rectangle(new Point(100, 100), new Size(150, 50)); // Example coordinates
-            standArea = new Rectangle(new Point(100, 200), new Size(150, 50)); // Example coordinates
+            hitArea = new Rectangle(new Point(580, 600), new Size(868 - 580, 737 - 600));
+            standArea = new Rectangle(new Point(1001, 597), new Size(1311 - 1001, 736 - 597));
 
             // Configure labels
             ConfigureLabels();
