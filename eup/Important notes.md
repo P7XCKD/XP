@@ -110,3 +110,6 @@ likewise for other ranks
 for example Queen of club will be = QC
 and so on, this are the names of cards on how they are saved , follow this naming system
 also all are .jpg files
+
+***
+![image](.attachments/80fef528f4ee09f3b6346b6fa190e7c6dddb675f.png) 
