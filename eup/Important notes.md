@@ -1,7 +1,6 @@
-> [!caution] button mechanism
+> [!caution] Mappin Mechanism
 > tested screen resolution: 1366 * 768
-> [Photopea | Online Photo Editor](https://www.photopea.com/)
-go back working mechanics failed" left to experiment
+> authroize all folder permission to all. not tested in college pc yet"
 
 
 PRIORITY FAST WORK
