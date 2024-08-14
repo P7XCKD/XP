@@ -27,5 +27,5 @@ form4
    - **End Point**: (531, 600)
 
 7. **Quit Button Area (Updated)**
-   - **Start Point**: (608, 102)
-   - **End Point**: (929, 240)
+  647,144 start point
+910,227 end poin
