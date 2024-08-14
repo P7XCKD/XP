@@ -71,7 +71,7 @@ namespace blackjax
 ***
 risk point 
 
-```chsarp
+```csharp
 using System;
 using System.Drawing;
 using System.IO;
