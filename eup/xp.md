@@ -23,6 +23,7 @@ namespace Probz_Blackjack
             this.KeyDown += Form4_KeyDown; // Subscribe to the KeyDown event
             this.KeyPreview = true; // Ensure the form captures key events
         }
+
         private void Form4_Resize(object sender, EventArgs e)
         {
             // Adjust overlay or other elements as needed when the form is resized
@@ -52,7 +53,7 @@ namespace Probz_Blackjack
                 this.FormBorderStyle = FormBorderStyle.None; // Remove form border
                 this.WindowState = FormWindowState.Maximized; // Maximize the form
 
-                // Define clickable areas after a delay
+                // Define clickable areas and set PictureBox size
                 Timer timer = new Timer();
                 timer.Interval = 1000; // 1 second delay
                 timer.Tick += Timer_Tick;
@@ -81,9 +82,58 @@ namespace Probz_Blackjack
                 dealerUpcardArea = new Rectangle(new Point(101, 422), new Size(531 - 101, 600 - 422));
                 quitArea = new Rectangle(new Point(647, 144), new Size(910 - 647, 227 - 144));
 
+                // Set pictureBox1 to cover userHandArea
+                pictureBox1.Size = userHandArea.Size;
+                pictureBox1.Location = userHandArea.Location;
+
                 // Hook up the click event
                 axWindowsMediaPlayer1.ClickEvent += axWindowsMediaPlayer1_ClickEvent;
+
+                // Start displaying cards
+                DisplayCards();
             }
+        }
+
+        private void DisplayCards()
+        {
+            string[] suits = { "H", "D", "C", "S" }; // Hearts, Diamonds, Clubs, Spades
+            string[] ranks = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A" };
+
+            int delay = 1000; // 1 second delay between cards
+
+            Timer cardTimer = new Timer();
+            cardTimer.Interval = delay;
+            cardTimer.Tick += (sender, e) =>
+            {
+                Timer timer = sender as Timer;
+                int cardIndex = (int)timer.Tag;
+
+                if (cardIndex < suits.Length * ranks.Length)
+                {
+                    string suit = suits[cardIndex / ranks.Length];
+                    string rank = ranks[cardIndex % ranks.Length];
+                    string cardName = $"{rank}{suit}";
+                    string imagePath = Path.Combine(Application.StartupPath, "inventory", "images", $"{cardName}.jpg");
+
+                    if (File.Exists(imagePath))
+                    {
+                        pictureBox1.Image = Image.FromFile(imagePath);
+                    }
+                    else
+                    {
+                        pictureBox1.Image = null; // Handle missing image case
+                    }
+
+                    timer.Tag = cardIndex + 1; // Update card index
+                }
+                else
+                {
+                    timer.Stop(); // Stop the timer when all cards are displayed
+                    pictureBox1.Image = null; // Clear the PictureBox after displaying all cards
+                }
+            };
+            cardTimer.Tag = 0; // Initialize card index
+            cardTimer.Start();
         }
 
         private void axWindowsMediaPlayer1_ClickEvent(object sender, _WMPOCXEvents_ClickEvent e)
