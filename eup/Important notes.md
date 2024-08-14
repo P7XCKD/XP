@@ -11,7 +11,7 @@ DESGINING CANVA TUTORIAL
 - [ ] need to clear geneate card array after every round in form4
 - [ ]  test relative path working in another pc
 - [ ]  add images for card and readjust code again
-- [ ]  presentation for tuotiral working in canva
+- [x]  presentation for tuotiral working in canva
 
 ***
 
