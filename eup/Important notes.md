@@ -66,7 +66,25 @@ this is where we will use label to display number of rounds inside this specific
 
 991,163 start point
 1112,216 end point of rectangle C
-this is where the user total card value
+this is where the user total card value label will be used
+
+105,405 start point
+529,615 end point of rectangle D
+this is where, we will show the dealer upcard inside this specific coordinates
 
 
 
+
+
+604.245 start point
+1276,610 end point of rectangle E
+this is where we will show user all cards as they update inside this specific coordinates
+
+
+603,624 start point
+818,738 end point of rectangle F
+this is where the hit button is located, when click it will perform the hit work
+
+1012,612 start point
+1311,736 end point of  rectangle G
+this is where the stand button is located, when click it will perform the stand work
