@@ -15,7 +15,8 @@ DESGINING CANVA TUTORIAL
 
 ***
 
-take notes for the following inforamation about form4
+take notes for the following inforamation about form5
+which wille be called as result window
 
 ## this is for final result window 
 this part remember it for total card value for dealer
@@ -26,5 +27,27 @@ whatever result it is, we will use label to display it, as this specified coordi
 
 1104,671  start point
 1239,705  end point of rectangle B
-whatecer result it is,we will use label to display it , as this specified cooridnates
+whatever result it is, we will use label to display it, as this specified coordinates
+
+76,393 start point
+649,640 end point of rectangle C
+this is where we will display all the cards that dealer had inside this coordinates
+
+694,392 start point
+1266,641 end point of rectangle D
+this is where we will display all the cards that player had inside this coordinates
+
+0,0 start point 
+299,125 end point of rectangle E
+this is where quit button is located, which will exit the game back to main menu (i.e is form2)
+
+1048,0 start point
+1361,149 end point of rectangle F
+this is where we will abandon form5 operations and then go back to form4, with round++ 
+***
+
+
+
+
+
 
