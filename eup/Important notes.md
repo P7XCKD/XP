@@ -1,6 +1,6 @@
 > [!caution] Mappin Mechanism
 > tested screen resolution: 1366 * 768
-> authroize all folder permission to all. not tested in college pc yet"
+
 
 
 PRIORITY FAST WORK
