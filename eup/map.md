@@ -1,19 +1,31 @@
-form4 coords
+form4
 
-580,600 start point of hit
-868,737 end point of hit
+### Updated Coordinates
 
-1001,597 start point for stand
-1311,736 end point for stand
+1. **Hit Button Area**
+   - **Start Point**: (580, 600)
+   - **End Point**: (868, 737)
 
-1222,50 start point for round number
-1274,116 end point for round number 
+2. **Stand Button Area**
+   - **Start Point**: (1001, 597)
+   - **End Point**: (1311, 736)
 
-986,171 start point for total card value
-1033,216  end point or total card value
+3. **Round Number Area**
+   - **Start Point**: (1222, 50)
+   - **End Point**: (1274, 116)
 
-605,248 start point for displaying user hand
-1264,569 end point for displaying user hand
+4. **Total Card Value Area**
+   - **Start Point**: (986, 171)
+   - **End Point**: (1033, 216)
 
-101,422 start point for dealer upcard 
-531,600 end point for dealer upcard
+5. **User Hand Area**
+   - **Start Point**: (605, 248)
+   - **End Point**: (1264, 569)
+
+6. **Dealer Upcard Area**
+   - **Start Point**: (101, 422)
+   - **End Point**: (531, 600)
+
+7. **Quit Button Area (Updated)**
+   - **Start Point**: (608, 102)
+   - **End Point**: (929, 240)
