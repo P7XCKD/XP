@@ -27,7 +27,6 @@ namespace Probz_Blackjack
         private void Form4_Resize(object sender, EventArgs e)
         {
             // Adjust overlay or other elements as needed when the form is resized
-            // For now, this can remain empty or include resizing logic if necessary
         }
 
         private void Form4_Load(object sender, EventArgs e)
@@ -99,7 +98,9 @@ namespace Probz_Blackjack
             string[] suits = { "H", "D", "C", "S" }; // Hearts, Diamonds, Clubs, Spades
             string[] ranks = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A" };
 
+            int totalCards = suits.Length * ranks.Length;
             int delay = 1000; // 1 second delay between cards
+            int cardsShown = 0; // Counter for the number of cards shown
 
             Timer cardTimer = new Timer();
             cardTimer.Interval = delay;
@@ -108,7 +109,7 @@ namespace Probz_Blackjack
                 Timer timer = sender as Timer;
                 int cardIndex = (int)timer.Tag;
 
-                if (cardIndex < suits.Length * ranks.Length)
+                if (cardIndex < totalCards)
                 {
                     string suit = suits[cardIndex / ranks.Length];
                     string rank = ranks[cardIndex % ranks.Length];
@@ -125,11 +126,13 @@ namespace Probz_Blackjack
                     }
 
                     timer.Tag = cardIndex + 1; // Update card index
+                    cardsShown++; // Increment card count
                 }
                 else
                 {
                     timer.Stop(); // Stop the timer when all cards are displayed
                     pictureBox1.Image = null; // Clear the PictureBox after displaying all cards
+                    MessageBox.Show($"All cards shown. Total cards displayed: {cardsShown}", "Card Display Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             };
             cardTimer.Tag = 0; // Initialize card index
