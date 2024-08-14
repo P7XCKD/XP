@@ -17,10 +17,7 @@ DESGINING CANVA TUTORIAL
 
 ***
 
-take notes for the following inforamation about form5
-which wille be called as result window
-
-## this is for final result window 
+## this is for final result window (Form5)
 this part remember it for total card value for dealer
 screen resolution:  1366 * 768 default for all cases
 497,675 START Point
@@ -51,7 +48,7 @@ this is where we will abandon form5 operations and then go back to form4, with r
 ***
 
 
-## form 4 
+## form 4 (gameplay window)
 
 coords part
 tested screen resolution: 1366 * 768
@@ -90,3 +87,26 @@ this is where the hit button is located, when click it will perform the hit work
 1012,612 start point
 1311,736 end point of  rectangle G
 this is where the stand button is located, when click it will perform the stand work
+
+***
+# cards naming order
+
+
+1. Ace of Spades = AS
+2. King of Spades = KS
+3. Queen of Spades =QS
+4. Jack of Spades = JS
+5. 10 of Spades = 10S
+6. 9 of Spades = 9S
+7. 8 of Spades = 8S
+8. 7 of Spades= 7S
+9. 6 of Spades = 6S
+10. 5 of Spades = 5S
+11. 4 of Spades = 4S
+12. 3 of Spades = 3S
+13. 2 of Spades = 2S
+    
+likewise for other ranks
+for example Queen of club will be = QC
+and so on, this are the names of cards on how they are saved , follow this naming system
+also all are .jpg files
