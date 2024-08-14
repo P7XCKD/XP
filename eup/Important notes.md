@@ -2,6 +2,7 @@
 > tested screen resolution: 1366 * 768
 college pc file location format: E:\A5EV5C\blackjax\blackjax\bin\Debug\inventory\intro.mp4
 above is just an example
+### CARDS IMAGES EXTRACTION WORKING PROPERLY NOT TESTED YET
 
 
 PRIORITY FAST WORK
