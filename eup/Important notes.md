@@ -23,11 +23,11 @@ this part remember it for total card value for dealer
 screen resolution:  1366 * 768 default for all cases
 497,675 START Point
 631.703 End point of rectangle A
-whatever result it is, we will use label to display it, as this specified coordinates
+whatever result it is, we will use label to display it, as this specified coordinates (not sure if this was dealer but let assume dealer total card value for now)
 
 1104,671  start point
 1239,705  end point of rectangle B
-whatever result it is, we will use label to display it, as this specified coordinates
+whatever result it is, we will use label to display it, as this specified coordinates(not sure if this was for user but let assume user total card value for now)
 
 76,393 start point
 649,640 end point of rectangle C
@@ -39,7 +39,7 @@ this is where we will display all the cards that player had inside this coordina
 
 0,0 start point 
 299,125 end point of rectangle E
-this is where quit button is located, which will exit the game back to main menu (i.e is form2)
+this is where quit button is located, which will exit the game back to main menu (i.e is form2)(this will also abandon form5 operations and form6 and will reset everything back to normal)
 
 1048,0 start point
 1361,149 end point of rectangle F
@@ -50,6 +50,23 @@ this is where we will abandon form5 operations and then go back to form4, with r
 
 
 ## form 4 
+
+coords part
+tested screen resolution: 1366 * 768
+
+573,28 start point
+906,145 end point of rectangle A
+this is quit button which will exit the game back to main menu (i.e is form2)(this will also abandon form5 operations and form6 and will reset everything back to normal)
+
+
+1218,41 start point
+1295,121 end point of rectangle B
+this is where we will use label to display number of rounds inside this specific coordinates
+
+
+991,163 start point
+1112,216 end point of rectangle C
+this is where the user total card value
 
 
 
