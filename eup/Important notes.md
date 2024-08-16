@@ -108,6 +108,7 @@ this is where the stand button is located, when click it will perform the stand 
 11. 4 of Spades = 4S
 12. 3 of Spades = 3S
 13. 2 of Spades = 2S
+14. HIDDEN CARD = e
     
 likewise for other ranks
 for example Queen of club will be = QC
