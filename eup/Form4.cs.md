@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Reflection.Emit;
 using System.Windows.Forms;
 using AxWMPLib;
 
@@ -11,6 +12,7 @@ namespace Probz_Blackjack
         private Rectangle hitArea;
         private Rectangle standArea;
         private Rectangle quitArea;
+        private int roundNumber = 1; // Initialize round number
 
         public Form4()
         {
@@ -50,12 +52,25 @@ namespace Probz_Blackjack
 
                 // Define clickable areas
                 DefineClickableAreas();
+
+                // Update the round number label
+                UpdateRoundNumber(roundNumber);
+
+                // Set label1 properties
+                label1.BackColor = ColorTranslator.FromHtml("#262624"); // Set background color
+                label1.ForeColor = Color.White; // Set text color
+                label1.Font = new Font(label1.Font.FontFamily, 36, FontStyle.Bold); // Set font size and style
+
+                // Set label1 position and size
+                label1.Location = new Point(1222, 50); // Set the location based on provided coordinates
+                label1.Size = new Size(52, 66); // Set the size based on provided dimensions
             }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
         private void DefineClickableAreas()
         {
@@ -96,6 +111,19 @@ namespace Probz_Blackjack
             {
                 Application.Exit(); // Close the application
             }
+        }
+
+        // Method to update the round number display
+        public void UpdateRoundNumber(int round)
+        {
+            roundNumber = round;
+            label1.Text = roundNumber.ToString();
+        }
+
+        // Overloaded method to handle cases with no arguments
+        public void UpdateRoundNumber()
+        {
+            UpdateRoundNumber(roundNumber);
         }
     }
 }
