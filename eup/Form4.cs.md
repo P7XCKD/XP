@@ -10,10 +10,6 @@ namespace Probz_Blackjack
     {
         private Rectangle hitArea;
         private Rectangle standArea;
-        private Rectangle roundNumberArea;
-        private Rectangle totalCardValueArea;
-        private Rectangle userHandArea;
-        private Rectangle dealerUpcardArea;
         private Rectangle quitArea;
 
         public Form4()
@@ -26,7 +22,7 @@ namespace Probz_Blackjack
 
         private void Form4_Resize(object sender, EventArgs e)
         {
-            // Adjust overlay or other elements as needed when the form is resized
+            // Adjust clickable areas if needed when the form is resized
         }
 
         private void Form4_Load(object sender, EventArgs e)
@@ -52,11 +48,8 @@ namespace Probz_Blackjack
                 this.FormBorderStyle = FormBorderStyle.None; // Remove form border
                 this.WindowState = FormWindowState.Maximized; // Maximize the form
 
-                // Define clickable areas after a delay
-                Timer timer = new Timer();
-                timer.Interval = 1000; // 1 second delay
-                timer.Tick += Timer_Tick;
-                timer.Start();
+                // Define clickable areas
+                DefineClickableAreas();
             }
             catch (Exception ex)
             {
@@ -64,26 +57,15 @@ namespace Probz_Blackjack
             }
         }
 
-        private void Timer_Tick(object sender, EventArgs e)
+        private void DefineClickableAreas()
         {
-            Timer timer = sender as Timer;
-            if (timer != null)
-            {
-                timer.Stop(); // Stop the timer as we no longer need it
-                timer.Tick -= Timer_Tick; // Unsubscribe from the Tick event
+            // Define clickable areas with sample coordinates
+            hitArea = new Rectangle(new Point(580, 600), new Size(288, 137)); // Example coordinates and size
+            standArea = new Rectangle(new Point(1001, 597), new Size(310, 139)); // Example coordinates and size
+            quitArea = new Rectangle(new Point(576, 33), new Size(307, 119)); // Example coordinates and size
 
-                // Define clickable areas
-                hitArea = new Rectangle(new Point(580, 600), new Size(868 - 580, 737 - 600));
-                standArea = new Rectangle(new Point(1001, 597), new Size(1311 - 1001, 736 - 597));
-                roundNumberArea = new Rectangle(new Point(1222, 50), new Size(1274 - 1222, 116 - 50));
-                totalCardValueArea = new Rectangle(new Point(986, 171), new Size(1033 - 986, 216 - 171));
-                userHandArea = new Rectangle(new Point(605, 248), new Size(1264 - 605, 569 - 248));
-                dealerUpcardArea = new Rectangle(new Point(101, 422), new Size(531 - 101, 600 - 422));
-                quitArea = new Rectangle(new Point(576, 33), new Size(883 - 576, 152 - 33)); // Updated quitArea coordinates
-
-                // Hook up the click event
-                axWindowsMediaPlayer1.ClickEvent += axWindowsMediaPlayer1_ClickEvent;
-            }
+            // Hook up the click event
+            axWindowsMediaPlayer1.ClickEvent += axWindowsMediaPlayer1_ClickEvent;
         }
 
         private void axWindowsMediaPlayer1_ClickEvent(object sender, _WMPOCXEvents_ClickEvent e)
@@ -94,26 +76,12 @@ namespace Probz_Blackjack
             if (hitArea.Contains(clickPoint))
             {
                 MessageBox.Show("Hit area clicked");
+                // Handle hit area click
             }
             else if (standArea.Contains(clickPoint))
             {
                 MessageBox.Show("Stand area clicked");
-            }
-            else if (roundNumberArea.Contains(clickPoint))
-            {
-                MessageBox.Show("Round Number area clicked");
-            }
-            else if (totalCardValueArea.Contains(clickPoint))
-            {
-                MessageBox.Show("Total Card Value area clicked");
-            }
-            else if (userHandArea.Contains(clickPoint))
-            {
-                MessageBox.Show("User Hand area clicked");
-            }
-            else if (dealerUpcardArea.Contains(clickPoint))
-            {
-                MessageBox.Show("Dealer Upcard area clicked");
+                // Handle stand area click
             }
             else if (quitArea.Contains(clickPoint))
             {
@@ -126,7 +94,6 @@ namespace Probz_Blackjack
         {
             if (e.KeyCode == Keys.Escape)
             {
-                MessageBox.Show("ESC pressed");
                 Application.Exit(); // Close the application
             }
         }
