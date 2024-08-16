@@ -53,43 +53,47 @@ this is where we will abandon form5 operations and then go back to form4, with r
 
 ## form 4 (gameplay window)
 
-coords part
-tested screen resolution: 1366 * 768
+cHere are the extracted coordinates for each defined area in the code:
+form4
 
-573,28 start point
-906,145 end point of rectangle A
-this is quit button which will exit the game back to main menu (i.e is form2)(this will also abandon form5 operations and form6 and will reset everything back to normal)
+### **Form4 Coordinates:**
 
+- **Hit Area:**
+  - Start Point: (580, 600)
+  - End Point: (868, 737)
+  - Size: Width = 288, Height = 137
 
-1218,41 start point
-1295,121 end point of rectangle B
-this is where we will use label to display number of rounds inside this specific coordinates
+- **Stand Area:**
+  - Start Point: (1001, 597)
+  - End Point: (1311, 736)
+  - Size: Width = 310, Height = 139
 
+- **Round Number Area:**
+  - Start Point: (1222, 50)
+  - End Point: (1274, 116)
+  - Size: Width = 52, Height = 66
 
-991,163 start point
-1112,216 end point of rectangle C
-this is where the user total card value label will be used
+- **Total Card Value Area:**
+  - Start Point: (986, 171)
+  - End Point: (1033, 216)
+  - Size: Width = 47, Height = 45
 
-105,405 start point
-529,615 end point of rectangle D
-this is where, we will show the dealer upcard inside this specific coordinates
+- **User Hand Area:**
+  - Start Point: (605, 248)
+  - End Point: (1264, 569)
+  - Size: Width = 659, Height = 321
 
+- **Dealer Upcard Area:**
+  - Start Point: (101, 422)
+  - End Point: (531, 600)
+  - Size: Width = 430, Height = 178
 
+- **Quit Area:**
+  - Start Point: (576, 33)
+  - End Point: (883, 152)
+  - Size: Width = 307, Height = 119
 
-
-
-604.245 start point
-1276,610 end point of rectangle E
-this is where we will show user all cards as they update inside this specific coordinates
-
-
-603,624 start point
-818,738 end point of rectangle F
-this is where the hit button is located, when click it will perform the hit work
-
-1012,612 start point
-1311,736 end point of  rectangle G
-this is where the stand button is located, when click it will perform the stand work
+These coordinates are derived from the `Rectangle` definitions in the `Timer_Tick` method and represent the clickable areas within the form.
 
 ***
 # cards naming order
