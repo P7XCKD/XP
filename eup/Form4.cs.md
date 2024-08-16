@@ -61,8 +61,12 @@ namespace Probz_Blackjack
                 label1.ForeColor = Color.White; // Set text color
                 label1.Font = new Font(label1.Font.FontFamily, 36, FontStyle.Bold); // Set font size and style
 
+                // Calculate center position
+                int centerX = (1222 + 1274) / 2;
+                int centerY = (50 + 116) / 2;
+
                 // Set label1 position and size
-                label1.Location = new Point(1222, 50); // Set the location based on provided coordinates
+                label1.Location = new Point(centerX - (label1.Width / 2), centerY - (label1.Height / 2)); // Center the label
                 label1.Size = new Size(52, 66); // Set the size based on provided dimensions
             }
             catch (Exception ex)
