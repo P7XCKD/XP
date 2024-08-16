@@ -1,4 +1,3 @@
-```csharp
 using System;
 using System.Drawing;
 using System.IO;
@@ -24,6 +23,7 @@ namespace Probz_Blackjack
             this.KeyDown += Form4_KeyDown; // Subscribe to the KeyDown event
             this.KeyPreview = true; // Ensure the form captures key events
         }
+
         private void Form4_Resize(object sender, EventArgs e)
         {
             // Adjust overlay or other elements as needed when the form is resized
@@ -80,7 +80,7 @@ namespace Probz_Blackjack
                 totalCardValueArea = new Rectangle(new Point(986, 171), new Size(1033 - 986, 216 - 171));
                 userHandArea = new Rectangle(new Point(605, 248), new Size(1264 - 605, 569 - 248));
                 dealerUpcardArea = new Rectangle(new Point(101, 422), new Size(531 - 101, 600 - 422));
-                quitArea = new Rectangle(new Point(647, 144), new Size(910 - 647, 227 - 144));
+                quitArea = new Rectangle(new Point(576, 33), new Size(883 - 576, 152 - 33)); // Updated quitArea coordinates
 
                 // Hook up the click event
                 axWindowsMediaPlayer1.ClickEvent += axWindowsMediaPlayer1_ClickEvent;
