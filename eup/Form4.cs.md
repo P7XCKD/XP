@@ -1,9 +1,9 @@
 using System;
 using System.Drawing;
 using System.IO;
-using System.Reflection.Emit;
 using System.Windows.Forms;
 using AxWMPLib;
+using blackjax;
 
 namespace Probz_Blackjack
 {
@@ -13,6 +13,7 @@ namespace Probz_Blackjack
         private Rectangle standArea;
         private Rectangle quitArea;
         private int roundNumber = 1; // Initialize round number
+        private blackjack game;
 
         public Form4()
         {
@@ -20,6 +21,7 @@ namespace Probz_Blackjack
             this.Resize += Form4_Resize; // Subscribe to the resize event
             this.KeyDown += Form4_KeyDown; // Subscribe to the KeyDown event
             this.KeyPreview = true; // Ensure the form captures key events
+            game = new blackjack();
         }
 
         private void Form4_Resize(object sender, EventArgs e)
@@ -57,17 +59,13 @@ namespace Probz_Blackjack
                 UpdateRoundNumber(roundNumber);
 
                 // Set label1 properties
-                label1.BackColor = ColorTranslator.FromHtml("#262624"); // Set background color
-                label1.ForeColor = Color.White; // Set text color
-                label1.Font = new Font(label1.Font.FontFamily, 36, FontStyle.Bold); // Set font size and style
+                SetLabelProperties(label1, 1222, 1274, 50, 116, "#262624", 36, FontStyle.Bold);
 
-                // Calculate center position
-                int centerX = (1222 + 1274) / 2;
-                int centerY = (50 + 116) / 2;
+                // Set label2 properties with new background color
+                SetLabelProperties(label2, 986, 1033, 171, 216, "#382c5c", 36, FontStyle.Bold);
 
-                // Set label1 position and size
-                label1.Location = new Point(centerX - (label1.Width / 2), centerY - (label1.Height / 2)); // Center the label
-                label1.Size = new Size(52, 66); // Set the size based on provided dimensions
+                // Start a new game round
+                StartNewGameRound();
             }
             catch (Exception ex)
             {
@@ -75,13 +73,12 @@ namespace Probz_Blackjack
             }
         }
 
-
         private void DefineClickableAreas()
         {
-            // Define clickable areas with sample coordinates
-            hitArea = new Rectangle(new Point(580, 600), new Size(288, 137)); // Example coordinates and size
-            standArea = new Rectangle(new Point(1001, 597), new Size(310, 139)); // Example coordinates and size
-            quitArea = new Rectangle(new Point(576, 33), new Size(307, 119)); // Example coordinates and size
+            // Define clickable areas with provided coordinates
+            hitArea = new Rectangle(new Point(603, 624), new Size(215, 114));
+            standArea = new Rectangle(new Point(1012, 612), new Size(299, 124));
+            quitArea = new Rectangle(new Point(573, 28), new Size(333, 117));
 
             // Hook up the click event
             axWindowsMediaPlayer1.ClickEvent += axWindowsMediaPlayer1_ClickEvent;
@@ -94,17 +91,16 @@ namespace Probz_Blackjack
             // Check if the click is within any defined rectangles
             if (hitArea.Contains(clickPoint))
             {
-                MessageBox.Show("Hit area clicked");
-                // Handle hit area click
+                game.PlayerHit();
+                UpdateGameUI();
             }
             else if (standArea.Contains(clickPoint))
             {
-                MessageBox.Show("Stand area clicked");
-                // Handle stand area click
+                game.PlayerStand();
+                UpdateGameUI();
             }
             else if (quitArea.Contains(clickPoint))
             {
-                MessageBox.Show("Quit area clicked");
                 Application.Exit(); // Close the application
             }
         }
@@ -128,6 +124,43 @@ namespace Probz_Blackjack
         public void UpdateRoundNumber()
         {
             UpdateRoundNumber(roundNumber);
+        }
+
+        // Start a new game round and update the UI
+        private void StartNewGameRound()
+        {
+            game.StartNewRound();
+            UpdateGameUI();
+        }
+
+        // Update the game UI based on the current game state
+        private void UpdateGameUI()
+        {
+            var gameState = game.GetGameState();
+            label2.Text = gameState.playerTotal.ToString();
+        }
+
+        // Helper method to set label properties
+        private void SetLabelProperties(Label label, int startX, int endX, int startY, int endY, Color bgColor, int fontSize, FontStyle fontStyle)
+        {
+            label.BackColor = bgColor; // Set background color
+            label.ForeColor = Color.White; // Set text color
+            label.Font = new Font(label.Font.FontFamily, fontSize, fontStyle); // Set font size and style
+
+            // Calculate center position
+            int centerX = (startX + endX) / 2;
+            int centerY = (startY + endY) / 2;
+
+            // Set label position and size
+            label.Location = new Point(centerX - (label.Width / 2), centerY - (label.Height / 2)); // Center the label
+            label.Size = new Size(endX - startX, endY - startY); // Set the size based on provided dimensions
+        }
+
+        // Overloaded method to handle cases with hex color code
+        private void SetLabelProperties(Label label, int startX, int endX, int startY, int endY, string bgColorHex, int fontSize, FontStyle fontStyle)
+        {
+            Color bgColor = ColorTranslator.FromHtml(bgColorHex); // Convert hex to Color
+            SetLabelProperties(label, startX, endX, startY, endY, bgColor, fontSize, fontStyle);
         }
     }
 }
