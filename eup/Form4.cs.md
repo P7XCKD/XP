@@ -58,11 +58,11 @@ namespace Probz_Blackjack
                 // Update the round number label
                 UpdateRoundNumber(roundNumber);
 
-                // Set label1 properties
-                SetLabelProperties(label1, 1222, 1274, 50, 116, "#262624", 36, FontStyle.Bold);
+                // Set label1 properties with increased size
+                SetLabelProperties(label1, 1222, 1274, 50, 116, "#262624", 40, FontStyle.Bold);
 
-                // Set label2 properties with new background color
-                SetLabelProperties(label2, 986, 1033, 171, 216, "#382c5c", 36, FontStyle.Bold);
+                // Shift label2 further to the right and set properties
+                SetLabelProperties(label2, 1075, 1122, 171, 216, "#382c5c", 36, FontStyle.Bold);
 
                 // Start a new game round
                 StartNewGameRound();
