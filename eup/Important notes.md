@@ -112,7 +112,8 @@ These coordinates are derived from the `Rectangle` definitions in the `Timer_Tic
 11. 4 of Spades = 4S
 12. 3 of Spades = 3S
 13. 2 of Spades = 2S
-14. HIDDEN CARD = e
+14. HIDDEN CARD = hidden
+
     
 likewise for other ranks
 for example Queen of club will be = QC
