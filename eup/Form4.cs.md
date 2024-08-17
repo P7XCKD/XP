@@ -34,8 +34,9 @@ namespace Probz_Blackjack
             this.FormBorderStyle = FormBorderStyle.None; // Remove form border
             this.WindowState = FormWindowState.Maximized; // Maximize the form
 
-            // Initialize the PictureBox size
+            // Initialize the PictureBox size and location
             pictureBox1.Size = new Size(103, 203); // Set PictureBox size
+            pictureBox1.Location = new Point(95, 413); // Set PictureBox location
 
             // Start the timer to delay further actions
             loadTimer.Start();
