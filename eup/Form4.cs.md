@@ -14,28 +14,45 @@ namespace Probz_Blackjack
         private Rectangle quitArea;
         private int roundNumber = 1; // Initialize round number
         private blackjack game;
+        private Timer loadTimer; // Timer for delayed operations
 
         public Form4()
         {
             InitializeComponent();
-            this.Resize += Form4_Resize; // Subscribe to the resize event
+            // Initialize and start the timer
+            loadTimer = new Timer();
+            loadTimer.Interval = 1000; // Delay of 1000 milliseconds (1 second)
+            loadTimer.Tick += LoadTimer_Tick;
             this.KeyDown += Form4_KeyDown; // Subscribe to the KeyDown event
             this.KeyPreview = true; // Ensure the form captures key events
             game = new blackjack();
         }
 
-        private void Form4_Resize(object sender, EventArgs e)
+        private void Form4_Load(object sender, EventArgs e)
         {
-            // Adjust clickable areas if needed when the form is resized
+            // Set form properties
+            this.FormBorderStyle = FormBorderStyle.None; // Remove form border
+            this.WindowState = FormWindowState.Maximized; // Maximize the form
+
+            // Initialize the PictureBox size
+            pictureBox1.Size = new Size(103, 203); // Set PictureBox size
+
+            // Start the timer to delay further actions
+            loadTimer.Start();
         }
 
-        private void Form4_Load(object sender, EventArgs e)
+        private void LoadTimer_Tick(object sender, EventArgs e)
+        {
+            loadTimer.Stop(); // Stop the timer after the first tick
+            PerformPostLoadActions();
+        }
+
+        private void PerformPostLoadActions()
         {
             try
             {
                 // Set up the media player with the relative path
                 string mediaFilePath = Path.Combine(Application.StartupPath, "inventory", "gameplay.mp4");
-
                 if (File.Exists(mediaFilePath))
                 {
                     axWindowsMediaPlayer1.URL = mediaFilePath;
@@ -47,10 +64,6 @@ namespace Probz_Blackjack
                 {
                     MessageBox.Show("Media file not found: " + mediaFilePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-
-                // Set form properties
-                this.FormBorderStyle = FormBorderStyle.None; // Remove form border
-                this.WindowState = FormWindowState.Maximized; // Maximize the form
 
                 // Define clickable areas
                 DefineClickableAreas();
@@ -66,6 +79,9 @@ namespace Probz_Blackjack
 
                 // Start a new game round
                 StartNewGameRound();
+
+                // Load a sample card image into the PictureBox
+                LoadCardImage("AS"); // Example: Ace of Spades
             }
             catch (Exception ex)
             {
@@ -76,9 +92,9 @@ namespace Probz_Blackjack
         private void DefineClickableAreas()
         {
             // Define clickable areas with provided coordinates
-            hitArea = new Rectangle(new Point(603, 624), new Size(215, 114));
-            standArea = new Rectangle(new Point(1012, 612), new Size(299, 124));
-            quitArea = new Rectangle(new Point(573, 28), new Size(333, 117));
+            hitArea = new Rectangle(new Point(580, 600), new Size(288, 137));
+            standArea = new Rectangle(new Point(1001, 597), new Size(310, 139));
+            quitArea = new Rectangle(new Point(576, 33), new Size(307, 119));
 
             // Hook up the click event
             axWindowsMediaPlayer1.ClickEvent += axWindowsMediaPlayer1_ClickEvent;
@@ -161,6 +177,36 @@ namespace Probz_Blackjack
         {
             Color bgColor = ColorTranslator.FromHtml(bgColorHex); // Convert hex to Color
             SetLabelProperties(label, startX, endX, startY, endY, bgColor, fontSize, fontStyle);
+        }
+
+        // Method to load a card image into the PictureBox
+        private void LoadCardImage(string cardCode)
+        {
+            try
+            {
+                // Define the path to the card images in the "images" subfolder
+                string cardImagePath = Path.Combine(Application.StartupPath, "inventory", "images", cardCode + ".jpg");
+
+                // Check if the card image file exists
+                if (File.Exists(cardImagePath))
+                {
+                    // Load the card image into the PictureBox
+                    pictureBox1.Image = Image.FromFile(cardImagePath);
+                }
+                else
+                {
+                    // Handle missing card image
+                    pictureBox1.Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png"));
+                    MessageBox.Show("Card image not found: " + cardImagePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+
+                // Set the PictureBox size mode to ensure the image fits properly
+                pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading the card image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
