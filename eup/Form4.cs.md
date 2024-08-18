@@ -81,8 +81,8 @@ namespace Probz_Blackjack
                 // Start a new game round
                 StartNewGameRound();
 
-                // Load a sample card image into the PictureBox
-                LoadCardImage("AS"); // Example: Ace of Spades
+                // Load the dealer's upcard image into the PictureBox
+                LoadDealerUpcardImage();
             }
             catch (Exception ex)
             {
@@ -180,24 +180,26 @@ namespace Probz_Blackjack
             SetLabelProperties(label, startX, endX, startY, endY, bgColor, fontSize, fontStyle);
         }
 
-        // Method to load a card image into the PictureBox
-        private void LoadCardImage(string cardCode)
+        // Method to load the dealer's upcard image into the PictureBox
+        private void LoadDealerUpcardImage()
         {
             try
             {
-                // Define the path to the card images in the "images" subfolder
-                string cardImagePath = Path.Combine(Application.StartupPath, "inventory", "images", cardCode + ".jpg");
+                // Get the dealer's upcard (first card in the dealer's hand)
+                var gameState = game.GetGameState();
+                string dealerUpcard = gameState.dealerCards.Count > 0 ? gameState.dealerCards[0] : "hidden"; // Default to "hidden" if no cards are present
 
-                // Check if the card image file exists
+                // Define the path to the dealer's card image
+                string cardImagePath = Path.Combine(Application.StartupPath, "inventory", "images", dealerUpcard + ".jpg");
+
+                // Load the card image into the PictureBox
                 if (File.Exists(cardImagePath))
                 {
-                    // Load the card image into the PictureBox
                     pictureBox1.Image = Image.FromFile(cardImagePath);
                 }
                 else
                 {
-                    // Handle missing card image
-                    pictureBox1.Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png"));
+                    pictureBox1.Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png")); // Default image
                     MessageBox.Show("Card image not found: " + cardImagePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
