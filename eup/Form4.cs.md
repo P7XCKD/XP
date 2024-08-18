@@ -58,10 +58,18 @@ namespace Probz_Blackjack
             for (int i = 0; i < dealerPictureBoxes.Count; i++)
             {
                 SetPictureBoxProperties(dealerPictureBoxes[i], new Point(95 + i * 120, 413)); // Adjust positions
+                dealerPictureBoxes[i].Visible = false; // Initially hide all dealer PictureBoxes
             }
 
             // Start the timer to delay further actions
             loadTimer.Start();
+        }
+
+        private void SetPictureBoxProperties(PictureBox pictureBox, Point location)
+        {
+            pictureBox.Size = pictureBox1.Size; // Use the size of pictureBox1 for consistency
+            pictureBox.Location = location; // Set location based on the provided point
+            pictureBox.SizeMode = PictureBoxSizeMode.StretchImage; // Ensure the image is stretched to fit the PictureBox
         }
 
         private void LoadTimer_Tick(object sender, EventArgs e)
@@ -145,23 +153,19 @@ namespace Probz_Blackjack
             label1.Text = roundNumber.ToString();
         }
 
-        public void UpdateRoundNumber()
-        {
-            UpdateRoundNumber(roundNumber);
-        }
-
         private void StartNewGameRound()
         {
             game.StartNewRound();
             UpdateGameUI();
-            LoadDealerCards(); // Load dealer cards based on the initial state
         }
 
         private void UpdateGameUI()
         {
             var gameState = game.GetGameState();
             label2.Text = gameState.playerTotal.ToString();
-            LoadDealerCards(true); // Update dealer cards in the UI
+
+            // Ensure all dealer cards are shown
+            LoadDealerCards();
         }
 
         private void SetLabelProperties(Label label, int startX, int endX, int startY, int endY, Color bgColor, int fontSize, FontStyle fontStyle)
@@ -207,35 +211,27 @@ namespace Probz_Blackjack
             }
         }
 
-        // Method to load dealer cards with first card revealed and others hidden
-        private void LoadDealerCards(bool revealAll = false)
+        private void LoadDealerCards()
         {
-            var dealerCards = game.GetDealerCards(); // Get dealer cards from the game
+            var dealerCards = game.GetDealerCards(); // Get the dealer's cards
 
+            // Ensure all dealer PictureBoxes are visible
             for (int i = 0; i < dealerPictureBoxes.Count; i++)
             {
-                if (i < dealerCards.Count)
+                if (i == 0) // Show the dealer's upcard initially
                 {
-                    // Load the dealer's upcard in the first PictureBox and hide others
-                    if (i == 0)
-                    {
-                        LoadDealerCardImage(0, dealerCards[0]); // Reveal the first dealer card
-                    }
-                    else
-                    {
-                        // Load hidden image for remaining cards
-                        dealerPictureBoxes[i].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "hidden.jpg"));
-                    }
+                    LoadDealerCardImage(i, dealerCards[i]); // Load the card image for the PictureBox
+                    dealerPictureBoxes[i].Visible = true; // Ensure PictureBox is visible
                 }
-                else if (revealAll)
+                else // Hide all other dealer cards
                 {
-                    // Hide PictureBox if no card for that index and reveal if necessary
-                    dealerPictureBoxes[i].Image = null;
+                    dealerPictureBoxes[i].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "hidden.jpg"));
+                    dealerPictureBoxes[i].Visible = true; // Ensure PictureBox is visible
                 }
             }
         }
 
-        // Helper method to load a card image into a specific dealer PictureBox
+
         private void LoadDealerCardImage(int index, string cardCode)
         {
             try
@@ -245,28 +241,17 @@ namespace Probz_Blackjack
                 if (File.Exists(cardImagePath))
                 {
                     dealerPictureBoxes[index].Image = Image.FromFile(cardImagePath);
+                    dealerPictureBoxes[index].SizeMode = PictureBoxSizeMode.StretchImage;
                 }
                 else
                 {
-                    dealerPictureBoxes[index].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png"));
-                    MessageBox.Show("Dealer card image not found: " + cardImagePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    dealerPictureBoxes[index].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "hidden.jpg"));
                 }
-
-                dealerPictureBoxes[index].SizeMode = PictureBoxSizeMode.StretchImage;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred while loading the dealer card image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        // Helper method to set PictureBox properties
-        private void SetPictureBoxProperties(PictureBox pictureBox, Point location)
-        {
-            pictureBox.Size = pictureBox1.Size;
-            pictureBox.Location = location;
-            pictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
-        }
     }
 }
-
