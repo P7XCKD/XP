@@ -1,6 +1,6 @@
-using System;
 using System.Collections.Generic;
-using System.Windows.Forms; // For MessageBox
+using System.Windows.Forms;
+using System;
 
 namespace blackjax
 {
@@ -16,6 +16,7 @@ namespace blackjax
         private bool dealer_blackjack;
         private bool player_bust;
         private bool dealer_bust;
+        private string roundMessage;
 
         public blackjack()
         {
@@ -77,6 +78,7 @@ namespace blackjax
             dealer_blackjack = false;
             player_bust = false;
             dealer_bust = false;
+            roundMessage = string.Empty;
 
             deal_initial_cards();
             check_blackjack();
@@ -86,10 +88,8 @@ namespace blackjax
         {
             for (int i = 0; i < 2; i++)
             {
-                string card = generate_card();
-                if (card != null) player_cards.Add(card);
-                card = generate_card();
-                if (card != null) dealer_cards.Add(card);
+                player_cards.Add(generate_card());
+                dealer_cards.Add(generate_card());
             }
 
             update_totals();
@@ -99,8 +99,7 @@ namespace blackjax
         {
             if (!player_bust && !player_blackjack)
             {
-                string card = generate_card();
-                if (card != null) player_cards.Add(card);
+                player_cards.Add(generate_card());
                 update_totals();
 
                 if (player_total > 21)
@@ -121,7 +120,6 @@ namespace blackjax
             if (!player_bust && !player_blackjack)
             {
                 dealer_turn();
-                // After dealer's turn is processed, finalize the round
                 EndRound();
             }
         }
@@ -130,19 +128,18 @@ namespace blackjax
         {
             while (dealer_total < 17)
             {
-                string card = generate_card();
-                if (card != null) dealer_cards.Add(card);
+                dealer_cards.Add(generate_card());
                 update_totals();
 
                 if (dealer_total > 21)
                 {
                     dealer_bust = true;
-                    return; // Exit the method if dealer busts
+                    break;
                 }
                 else if (dealer_total == 21)
                 {
                     dealer_blackjack = true;
-                    return; // Exit the method if dealer has blackjack
+                    break;
                 }
             }
         }
@@ -160,8 +157,6 @@ namespace blackjax
 
             foreach (var card in cards)
             {
-                if (card == null) continue;
-
                 string rank = card.Substring(0, card.Length - 1);
                 int value;
 
@@ -216,31 +211,40 @@ namespace blackjax
         {
             if (!player_bust && !player_blackjack && !dealer_blackjack)
             {
-                if (!dealer_bust) // If dealer didn't bust or get blackjack, determine the winner
+                if (!dealer_bust)
                 {
                     if (player_total > dealer_total)
                     {
-                        EndRound("Player wins!");
+                        roundMessage = "Player wins!";
                     }
                     else if (player_total < dealer_total)
                     {
-                        EndRound("Dealer wins!");
+                        roundMessage = "Dealer wins!";
                     }
                     else
                     {
-                        EndRound("It's a tie!");
+                        roundMessage = "It's a tie!";
                     }
+                }
+                else
+                {
+                    roundMessage = "Dealer busts! Player wins!";
                 }
             }
         }
 
         private void EndRound(string message)
         {
-            // Debugging message box
+            roundMessage = message;
             string playerCards = string.Join(", ", player_cards);
             string dealerCards = string.Join(", ", dealer_cards);
-            string roundMessage = $"{message}\n\nPlayer's cards: {playerCards} (Total: {player_total})\nDealer's cards: {dealerCards} (Total: {dealer_total})";
-            MessageBox.Show(roundMessage, "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string roundMessageDisplay = $"{message}\n\nPlayer's cards: {playerCards} (Total: {player_total})\nDealer's cards: {dealerCards} (Total: {dealer_total})";
+            MessageBox.Show(roundMessageDisplay, "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        public string GetRoundMessage()
+        {
+            return roundMessage;
         }
 
         public int GetPlayerTotal()
