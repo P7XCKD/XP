@@ -16,60 +16,71 @@ namespace Probz_Blackjack
         private int roundNumber = 1;
         private blackjack game;
         private Timer loadTimer;
-        private List<PictureBox> dealerPictureBoxes; // List to manage dealer PictureBoxes
+        private Timer messageBoxTimer; // Timer for delaying message box
+        private List<PictureBox> dealerPictureBoxes;
 
         public Form4()
         {
             InitializeComponent();
+            InitializeGame();
+        }
 
-            // Initialize and start the timer
+        private void InitializeGame()
+        {
             loadTimer = new Timer
             {
-                Interval = 1000 // Delay of 1000 milliseconds (1 second)
+                Interval = 1000
             };
             loadTimer.Tick += LoadTimer_Tick;
-            this.KeyDown += Form4_KeyDown; // Subscribe to the KeyDown event
-            this.KeyPreview = true; // Ensure the form captures key events
-            game = new blackjack();
 
-            // Initialize dealer PictureBoxes
+            messageBoxTimer = new Timer
+            {
+                Interval = 1000 // 1 second delay
+            };
+            messageBoxTimer.Tick += MessageBoxTimer_Tick;
+
+            this.KeyDown += Form4_KeyDown;
+            this.KeyPreview = true;
+
+            game = new blackjack();
             dealerPictureBoxes = new List<PictureBox>
             {
-                pictureBox2, // Dealer card 1
-                pictureBox3, // Dealer card 2
-                pictureBox4, // Dealer card 3
-                pictureBox5, // Dealer card 4
-                pictureBox6, // Dealer card 5
-                pictureBox7  // Dealer card 6
+                pictureBox2, pictureBox3, pictureBox4, pictureBox5, pictureBox6, pictureBox7
             };
         }
 
         private void Form4_Load(object sender, EventArgs e)
         {
+            ConfigureFormAppearance();
+            ConfigurePictureBoxes();
+            loadTimer.Start();
+        }
+
+        private void ConfigureFormAppearance()
+        {
             this.FormBorderStyle = FormBorderStyle.None;
             this.WindowState = FormWindowState.Maximized;
+        }
 
-            // Initialize the PictureBox size and location
-            pictureBox1.Size = new Size(103, 203); // Player card PictureBox
+        private void ConfigurePictureBoxes()
+        {
+            pictureBox1.Size = new Size(103, 203);
             pictureBox1.Location = new Point(95, 413);
 
-            // Set sizes and locations for dealer PictureBoxes
-            SetPictureBoxProperties(pictureBox1, new Point(95, 413)); // Reference position for player cards
+            SetPictureBoxProperties(pictureBox1, new Point(95, 413));
+
             for (int i = 0; i < dealerPictureBoxes.Count; i++)
             {
-                SetPictureBoxProperties(dealerPictureBoxes[i], new Point(95 + i * 120, 413)); // Adjust positions
-                dealerPictureBoxes[i].Visible = false; // Initially hide all dealer PictureBoxes
+                SetPictureBoxProperties(dealerPictureBoxes[i], new Point(95 + i * 120, 413));
+                dealerPictureBoxes[i].Visible = true;
             }
-
-            // Start the timer to delay further actions
-            loadTimer.Start();
         }
 
         private void SetPictureBoxProperties(PictureBox pictureBox, Point location)
         {
-            pictureBox.Size = pictureBox1.Size; // Use the size of pictureBox1 for consistency
-            pictureBox.Location = location; // Set location based on the provided point
-            pictureBox.SizeMode = PictureBoxSizeMode.StretchImage; // Ensure the image is stretched to fit the PictureBox
+            pictureBox.Size = pictureBox1.Size;
+            pictureBox.Location = location;
+            pictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
         }
 
         private void LoadTimer_Tick(object sender, EventArgs e)
@@ -82,31 +93,32 @@ namespace Probz_Blackjack
         {
             try
             {
-                // Set up the media player
-                string mediaFilePath = Path.Combine(Application.StartupPath, "inventory", "gameplay.mp4");
-                if (File.Exists(mediaFilePath))
-                {
-                    axWindowsMediaPlayer1.URL = mediaFilePath;
-                    axWindowsMediaPlayer1.settings.setMode("loop", true);
-                    axWindowsMediaPlayer1.uiMode = "none";
-                    axWindowsMediaPlayer1.stretchToFit = true;
-                }
-                else
-                {
-                    MessageBox.Show("Media file not found: " + mediaFilePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-
+                ConfigureMediaPlayer();
                 DefineClickableAreas();
                 UpdateRoundNumber(roundNumber);
-
-                SetLabelProperties(label1, 1222, 1274, 50, 116, "#262624", 40, FontStyle.Bold);
-                SetLabelProperties(label2, 1075, 1122, 171, 216, "#382c5c", 36, FontStyle.Bold);
+                ConfigureLabels();
 
                 StartNewGameRound();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An error occurred: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowErrorMessage("An error occurred: " + ex.Message);
+            }
+        }
+
+        private void ConfigureMediaPlayer()
+        {
+            string mediaFilePath = Path.Combine(Application.StartupPath, "inventory", "gameplay.mp4");
+            if (File.Exists(mediaFilePath))
+            {
+                axWindowsMediaPlayer1.URL = mediaFilePath;
+                axWindowsMediaPlayer1.settings.setMode("loop", true);
+                axWindowsMediaPlayer1.uiMode = "none";
+                axWindowsMediaPlayer1.stretchToFit = true;
+            }
+            else
+            {
+                ShowErrorMessage("Media file not found: " + mediaFilePath);
             }
         }
 
@@ -126,12 +138,12 @@ namespace Probz_Blackjack
             if (hitArea.Contains(clickPoint))
             {
                 game.PlayerHit();
-                UpdateGameUI();
+                ShowGameStatus();
             }
             else if (standArea.Contains(clickPoint))
             {
                 game.PlayerStand();
-                UpdateGameUI();
+                ShowGameStatus();
             }
             else if (quitArea.Contains(clickPoint))
             {
@@ -149,17 +161,15 @@ namespace Probz_Blackjack
 
         private void ResetAndReturnToForm2()
         {
-            // Reset game and form state
-            game.StartNewRound(); // Start a new round to reset game state
-            UpdateGameUI(); // Update UI to reflect the new game state
+            game.StartNewRound(); // Ensure a new round starts when returning to Form2
+            UpdateGameUI();
 
-            // Hide Form4 and show Form2
             this.Hide();
             Form2 form2 = new Form2();
             form2.Show();
         }
 
-        public void UpdateRoundNumber(int round)
+        private void UpdateRoundNumber(int round)
         {
             roundNumber = round;
             label1.Text = roundNumber.ToString();
@@ -176,12 +186,18 @@ namespace Probz_Blackjack
             var gameState = game.GetGameState();
             label2.Text = gameState.playerTotal.ToString();
 
-            // Ensure all dealer cards are shown
             LoadDealerCards();
         }
 
-        private void SetLabelProperties(Label label, int startX, int endX, int startY, int endY, Color bgColor, int fontSize, FontStyle fontStyle)
+        private void ConfigureLabels()
         {
+            SetLabelProperties(label1, 1222, 1274, 50, 116, "#262624", 40, FontStyle.Bold);
+            SetLabelProperties(label2, 1075, 1122, 171, 216, "#382c5c", 36, FontStyle.Bold);
+        }
+
+        private void SetLabelProperties(Label label, int startX, int endX, int startY, int endY, string bgColorHex, int fontSize, FontStyle fontStyle)
+        {
+            Color bgColor = ColorTranslator.FromHtml(bgColorHex);
             label.BackColor = bgColor;
             label.ForeColor = Color.White;
             label.Font = new Font(label.Font.FontFamily, fontSize, fontStyle);
@@ -193,57 +209,24 @@ namespace Probz_Blackjack
             label.Size = new Size(endX - startX, endY - startY);
         }
 
-        private void SetLabelProperties(Label label, int startX, int endX, int startY, int endY, string bgColorHex, int fontSize, FontStyle fontStyle)
-        {
-            Color bgColor = ColorTranslator.FromHtml(bgColorHex);
-            SetLabelProperties(label, startX, endX, startY, endY, bgColor, fontSize, fontStyle);
-        }
-
-        private void LoadCardImage(string cardCode)
-        {
-            try
-            {
-                string cardImagePath = Path.Combine(Application.StartupPath, "inventory", "images", cardCode + ".jpg");
-
-                if (File.Exists(cardImagePath))
-                {
-                    pictureBox1.Image = Image.FromFile(cardImagePath);
-                }
-                else
-                {
-                    pictureBox1.Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png"));
-                    MessageBox.Show("Card image not found: " + cardImagePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-
-                pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred while loading the card image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
         private void LoadDealerCards()
         {
-            var dealerCards = game.GetDealerCards(); // Get the dealer's cards
+            var dealerCards = game.GetDealerCards();
+            int numberOfCardsToDisplay = Math.Min(dealerCards.Count, dealerPictureBoxes.Count);
 
-            // Ensure all dealer PictureBoxes are visible
-            for (int i = 0; i < dealerPictureBoxes.Count; i++)
+            for (int i = 0; i < numberOfCardsToDisplay; i++)
             {
-                if (i == 0) // Show the dealer's upcard initially
-                {
-                    LoadDealerCardImage(i, dealerCards[i]); // Load the card image for the PictureBox
-                    dealerPictureBoxes[i].Visible = true; // Ensure PictureBox is visible
-                }
-                else // Hide all other dealer cards
-                {
-                    dealerPictureBoxes[i].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "hidden.jpg"));
-                    dealerPictureBoxes[i].Visible = true; // Ensure PictureBox is visible
-                }
+                LoadCardImage(dealerPictureBoxes[i], dealerCards[i]);
+                dealerPictureBoxes[i].Visible = true;
+            }
+
+            for (int i = numberOfCardsToDisplay; i < dealerPictureBoxes.Count; i++)
+            {
+                dealerPictureBoxes[i].Visible = false;
             }
         }
 
-        private void LoadDealerCardImage(int index, string cardCode)
+        private void LoadCardImage(PictureBox pictureBox, string cardCode)
         {
             try
             {
@@ -251,20 +234,88 @@ namespace Probz_Blackjack
 
                 if (File.Exists(cardImagePath))
                 {
-                    dealerPictureBoxes[index].Image = Image.FromFile(cardImagePath);
+                    pictureBox.Image = Image.FromFile(cardImagePath);
                 }
                 else
                 {
-                    dealerPictureBoxes[index].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png"));
-                    MessageBox.Show("Dealer card image not found: " + cardImagePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    pictureBox.Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png"));
+                    ShowErrorMessage("Card image not found: " + cardImagePath);
                 }
 
-                dealerPictureBoxes[index].SizeMode = PictureBoxSizeMode.StretchImage;
+                pictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An error occurred while loading the dealer card image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowErrorMessage("An error occurred while loading the card image: " + ex.Message);
             }
+        }
+
+        private void ShowGameStatus()
+        {
+            UpdateGameUI(); // Ensure UI is updated before showing MessageBox
+
+            var gameState = game.GetGameState();
+
+            // Check if the round has ended and show message box accordingly
+            if (gameState.playerBust || gameState.dealerBust || gameState.playerBlackjack || gameState.dealerBlackjack ||
+                (gameState.playerTotal > 0 && gameState.dealerTotal > 0 && gameState.playerTotal != gameState.dealerTotal))
+            {
+                messageBoxTimer.Start(); // Start the timer to delay the MessageBox
+            }
+            else
+            {
+                // If the round is still ongoing, just update the UI
+                UpdateGameUI();
+            }
+        }
+
+        private void MessageBoxTimer_Tick(object sender, EventArgs e)
+        {
+            // Stop the timer and show the message box
+            messageBoxTimer.Stop();
+
+            var gameState = game.GetGameState();
+            string playerCards = string.Join(", ", gameState.playerCards);
+            string dealerCards = string.Join(", ", gameState.dealerCards);
+
+            string message = $"Player's cards: {playerCards} (Total: {gameState.playerTotal})\n" +
+                             $"Dealer's cards: {dealerCards} (Total: {gameState.dealerTotal})";
+
+            if (gameState.playerBust)
+            {
+                message = "Player busts!\n" + message;
+            }
+            else if (gameState.dealerBust)
+            {
+                message = "Dealer busts!\n" + message;
+            }
+            else if (gameState.playerBlackjack)
+            {
+                message = "Player has blackjack!\n" + message;
+            }
+            else if (gameState.dealerBlackjack)
+            {
+                message = "Dealer has blackjack!\n" + message;
+            }
+            else if (gameState.playerTotal > gameState.dealerTotal)
+            {
+                message = "Player wins!\n" + message;
+            }
+            else if (gameState.playerTotal < gameState.dealerTotal)
+            {
+                message = "Dealer wins!\n" + message;
+            }
+            else
+            {
+                message = "It's a tie!\n" + message;
+            }
+
+            MessageBox.Show(message, "Game Status", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void ShowErrorMessage(string message)
+        {
+            MessageBox.Show(message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }
