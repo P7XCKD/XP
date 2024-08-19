@@ -26,11 +26,10 @@ namespace blackjax
             initialize_deck();
         }
 
-        // Initialize deck with all cards using the new naming system
         private void initialize_deck()
         {
             deck = new List<string>();
-            string[] suits = { "H", "D", "C", "S" }; // Hearts, Diamonds, Clubs, Spades
+            string[] suits = { "H", "D", "C", "S" };
             string[] ranks = { "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" };
 
             foreach (string suit in suits)
@@ -42,18 +41,16 @@ namespace blackjax
             }
         }
 
-        // Reset the deck to its initial state
         public void ResetDeck()
         {
             initialize_deck();
         }
 
-        // Generate a random card and remove it from the deck
         private string generate_card()
         {
             if (deck.Count == 0)
             {
-                ResetDeck(); // Reset the deck if it's empty
+                ResetDeck();
                 if (deck.Count == 0)
                 {
                     throw new InvalidOperationException("Deck is empty and could not be reset.");
@@ -66,13 +63,11 @@ namespace blackjax
             return card;
         }
 
-        // Get the image path for a card
         public string get_card_image(string card)
         {
             return $"images/{card}.jpg";
         }
 
-        // Start a new round
         public void StartNewRound()
         {
             player_cards.Clear();
@@ -88,7 +83,6 @@ namespace blackjax
             check_blackjack();
         }
 
-        // Deal initial cards to player and dealer
         private void deal_initial_cards()
         {
             for (int i = 0; i < 2; i++)
@@ -102,7 +96,6 @@ namespace blackjax
             update_totals();
         }
 
-        // Player hits
         public void PlayerHit()
         {
             if (!player_bust && !player_blackjack)
@@ -124,7 +117,6 @@ namespace blackjax
             }
         }
 
-        // Player stands
         public void PlayerStand()
         {
             if (!player_bust && !player_blackjack)
@@ -133,7 +125,6 @@ namespace blackjax
             }
         }
 
-        // Dealer's turn to hit until reaching 17 or more
         private void dealer_turn()
         {
             if (!dealer_bust && !dealer_blackjack)
@@ -158,14 +149,12 @@ namespace blackjax
             }
         }
 
-        // Update the totals for player and dealer
         private void update_totals()
         {
             player_total = calculate_total(player_cards);
             dealer_total = calculate_total(dealer_cards);
         }
 
-        // Calculate the total value of a hand
         private int calculate_total(List<string> cards)
         {
             int total = 0;
@@ -206,7 +195,6 @@ namespace blackjax
             return total;
         }
 
-        // Check for blackjack at the start of the round
         private void check_blackjack()
         {
             player_blackjack = player_total == 21;
@@ -226,7 +214,6 @@ namespace blackjax
             }
         }
 
-        // End the round and determine the winner
         public void EndRound()
         {
             if (!player_blackjack && !player_bust)
@@ -255,27 +242,31 @@ namespace blackjax
                 end_round("It's a tie!");
             }
         }
+
         public int GetPlayerTotal()
         {
             return player_total;
         }
 
-        // Add this method to get the dealer's total hand value
         public int GetDealerTotal()
         {
             return dealer_total;
         }
 
-        // Handle the end of the round with a message
         private void end_round(string message)
         {
             Console.WriteLine(message);
         }
 
-        // Get the current state of the game
         public (List<string> playerCards, List<string> dealerCards, int playerTotal, int dealerTotal, bool playerBust, bool dealerBust, bool playerBlackjack, bool dealerBlackjack) GetGameState()
         {
             return (new List<string>(player_cards), new List<string>(dealer_cards), player_total, dealer_total, player_bust, dealer_bust, player_blackjack, dealer_blackjack);
+        }
+
+        // Get the dealer's cards
+        public List<string> GetDealerCards()
+        {
+            return new List<string>(dealer_cards);
         }
     }
 }
