@@ -1,5 +1,3 @@
-  > [!warning]  blackjack.cs does not need a desginer file
-```csharp
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms; // For MessageBox
@@ -123,29 +121,28 @@ namespace blackjax
             if (!player_bust && !player_blackjack)
             {
                 dealer_turn();
+                // After dealer's turn is processed, finalize the round
+                EndRound();
             }
         }
 
         private void dealer_turn()
         {
-            if (!dealer_bust && !dealer_blackjack)
+            while (dealer_total < 17)
             {
-                while (dealer_total < 17)
-                {
-                    string card = generate_card();
-                    if (card != null) dealer_cards.Add(card);
-                    update_totals();
-                }
+                string card = generate_card();
+                if (card != null) dealer_cards.Add(card);
+                update_totals();
 
                 if (dealer_total > 21)
                 {
                     dealer_bust = true;
-                    EndRound("Dealer busts!");
+                    return; // Exit the method if dealer busts
                 }
                 else if (dealer_total == 21)
                 {
                     dealer_blackjack = true;
-                    EndRound("Dealer has blackjack!");
+                    return; // Exit the method if dealer has blackjack
                 }
             }
         }
@@ -217,30 +214,23 @@ namespace blackjax
 
         public void EndRound()
         {
-            if (!player_blackjack && !player_bust)
+            if (!player_bust && !player_blackjack && !dealer_blackjack)
             {
-                dealer_turn();
-            }
-
-            if (player_bust)
-            {
-                EndRound("Player busts!");
-            }
-            else if (dealer_bust)
-            {
-                EndRound("Dealer busts!");
-            }
-            else if (player_total > dealer_total)
-            {
-                EndRound("Player wins!");
-            }
-            else if (player_total < dealer_total)
-            {
-                EndRound("Dealer wins!");
-            }
-            else
-            {
-                EndRound("It's a tie!");
+                if (!dealer_bust) // If dealer didn't bust or get blackjack, determine the winner
+                {
+                    if (player_total > dealer_total)
+                    {
+                        EndRound("Player wins!");
+                    }
+                    else if (player_total < dealer_total)
+                    {
+                        EndRound("Dealer wins!");
+                    }
+                    else
+                    {
+                        EndRound("It's a tie!");
+                    }
+                }
             }
         }
 
