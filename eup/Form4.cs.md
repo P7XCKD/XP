@@ -143,7 +143,7 @@ namespace Probz_Blackjack
             else if (standArea.Contains(clickPoint))
             {
                 game.PlayerStand();
-                ShowGameStatus();
+                ShowGameStatus(); // Ensure this is called after PlayerStand
             }
             else if (quitArea.Contains(clickPoint))
             {
@@ -161,7 +161,7 @@ namespace Probz_Blackjack
 
         private void ResetAndReturnToForm2()
         {
-            game.StartNewRound(); // Ensure a new round starts when returning to Form2
+            game.StartNewRound();
             UpdateGameUI();
 
             this.Hide();
@@ -253,20 +253,7 @@ namespace Probz_Blackjack
         private void ShowGameStatus()
         {
             UpdateGameUI(); // Ensure UI is updated before showing MessageBox
-
-            var gameState = game.GetGameState();
-
-            // Check if the round has ended and show message box accordingly
-            if (gameState.playerBust || gameState.dealerBust || gameState.playerBlackjack || gameState.dealerBlackjack ||
-                (gameState.playerTotal > 0 && gameState.dealerTotal > 0 && gameState.playerTotal != gameState.dealerTotal))
-            {
-                messageBoxTimer.Start(); // Start the timer to delay the MessageBox
-            }
-            else
-            {
-                // If the round is still ongoing, just update the UI
-                UpdateGameUI();
-            }
+            messageBoxTimer.Start(); // Start the timer to delay the MessageBox
         }
 
         private void MessageBoxTimer_Tick(object sender, EventArgs e)
@@ -280,35 +267,6 @@ namespace Probz_Blackjack
 
             string message = $"Player's cards: {playerCards} (Total: {gameState.playerTotal})\n" +
                              $"Dealer's cards: {dealerCards} (Total: {gameState.dealerTotal})";
-
-            if (gameState.playerBust)
-            {
-                message = "Player busts!\n" + message;
-            }
-            else if (gameState.dealerBust)
-            {
-                message = "Dealer busts!\n" + message;
-            }
-            else if (gameState.playerBlackjack)
-            {
-                message = "Player has blackjack!\n" + message;
-            }
-            else if (gameState.dealerBlackjack)
-            {
-                message = "Dealer has blackjack!\n" + message;
-            }
-            else if (gameState.playerTotal > gameState.dealerTotal)
-            {
-                message = "Player wins!\n" + message;
-            }
-            else if (gameState.playerTotal < gameState.dealerTotal)
-            {
-                message = "Dealer wins!\n" + message;
-            }
-            else
-            {
-                message = "It's a tie!\n" + message;
-            }
 
             MessageBox.Show(message, "Game Status", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
