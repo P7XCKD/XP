@@ -2,6 +2,7 @@
 ```csharp
 using System;
 using System.Collections.Generic;
+using System.Windows.Forms; // For MessageBox
 
 namespace blackjax
 {
@@ -107,12 +108,12 @@ namespace blackjax
                 if (player_total > 21)
                 {
                     player_bust = true;
-                    end_round("Player busts!");
+                    EndRound("Player busts!");
                 }
                 else if (player_total == 21)
                 {
                     player_blackjack = true;
-                    end_round("Player has blackjack!");
+                    EndRound("Player has blackjack!");
                 }
             }
         }
@@ -139,12 +140,12 @@ namespace blackjax
                 if (dealer_total > 21)
                 {
                     dealer_bust = true;
-                    end_round("Dealer busts!");
+                    EndRound("Dealer busts!");
                 }
                 else if (dealer_total == 21)
                 {
                     dealer_blackjack = true;
-                    end_round("Dealer has blackjack!");
+                    EndRound("Dealer has blackjack!");
                 }
             }
         }
@@ -202,15 +203,15 @@ namespace blackjax
 
             if (player_blackjack && dealer_blackjack)
             {
-                end_round("Both player and dealer have blackjack! It's a tie.");
+                EndRound("Both player and dealer have blackjack! It's a tie.");
             }
             else if (player_blackjack)
             {
-                end_round("Player has blackjack!");
+                EndRound("Player has blackjack!");
             }
             else if (dealer_blackjack)
             {
-                end_round("Dealer has blackjack!");
+                EndRound("Dealer has blackjack!");
             }
         }
 
@@ -223,24 +224,33 @@ namespace blackjax
 
             if (player_bust)
             {
-                end_round("Player busts!");
+                EndRound("Player busts!");
             }
             else if (dealer_bust)
             {
-                end_round("Dealer busts!");
+                EndRound("Dealer busts!");
             }
             else if (player_total > dealer_total)
             {
-                end_round("Player wins!");
+                EndRound("Player wins!");
             }
             else if (player_total < dealer_total)
             {
-                end_round("Dealer wins!");
+                EndRound("Dealer wins!");
             }
             else
             {
-                end_round("It's a tie!");
+                EndRound("It's a tie!");
             }
+        }
+
+        private void EndRound(string message)
+        {
+            // Debugging message box
+            string playerCards = string.Join(", ", player_cards);
+            string dealerCards = string.Join(", ", dealer_cards);
+            string roundMessage = $"{message}\n\nPlayer's cards: {playerCards} (Total: {player_total})\nDealer's cards: {dealerCards} (Total: {dealer_total})";
+            MessageBox.Show(roundMessage, "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public int GetPlayerTotal()
@@ -253,20 +263,14 @@ namespace blackjax
             return dealer_total;
         }
 
-        private void end_round(string message)
+        public List<string> GetDealerCards()
         {
-            Console.WriteLine(message);
+            return new List<string>(dealer_cards);
         }
 
         public (List<string> playerCards, List<string> dealerCards, int playerTotal, int dealerTotal, bool playerBust, bool dealerBust, bool playerBlackjack, bool dealerBlackjack) GetGameState()
         {
             return (new List<string>(player_cards), new List<string>(dealer_cards), player_total, dealer_total, player_bust, dealer_bust, player_blackjack, dealer_blackjack);
-        }
-
-        // Get the dealer's cards
-        public List<string> GetDealerCards()
-        {
-            return new List<string>(dealer_cards);
         }
     }
 }
