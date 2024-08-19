@@ -135,7 +135,7 @@ namespace Probz_Blackjack
             }
             else if (quitArea.Contains(clickPoint))
             {
-                Application.Exit();
+                ResetAndReturnToForm2();
             }
         }
 
@@ -143,8 +143,20 @@ namespace Probz_Blackjack
         {
             if (e.KeyCode == Keys.Escape)
             {
-                Application.Exit();
+                ResetAndReturnToForm2();
             }
+        }
+
+        private void ResetAndReturnToForm2()
+        {
+            // Reset game and form state
+            game.StartNewRound(); // Start a new round to reset game state
+            UpdateGameUI(); // Update UI to reflect the new game state
+
+            // Hide Form4 and show Form2
+            this.Hide();
+            Form2 form2 = new Form2();
+            form2.Show();
         }
 
         public void UpdateRoundNumber(int round)
@@ -231,7 +243,6 @@ namespace Probz_Blackjack
             }
         }
 
-
         private void LoadDealerCardImage(int index, string cardCode)
         {
             try
@@ -241,12 +252,14 @@ namespace Probz_Blackjack
                 if (File.Exists(cardImagePath))
                 {
                     dealerPictureBoxes[index].Image = Image.FromFile(cardImagePath);
-                    dealerPictureBoxes[index].SizeMode = PictureBoxSizeMode.StretchImage;
                 }
                 else
                 {
-                    dealerPictureBoxes[index].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "hidden.jpg"));
+                    dealerPictureBoxes[index].Image = Image.FromFile(Path.Combine(Application.StartupPath, "inventory", "images", "labelbg.png"));
+                    MessageBox.Show("Dealer card image not found: " + cardImagePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+
+                dealerPictureBoxes[index].SizeMode = PictureBoxSizeMode.StretchImage;
             }
             catch (Exception ex)
             {
