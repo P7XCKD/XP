@@ -18,8 +18,11 @@ namespace Probz_Blackjack
         private Timer loadTimer;
         private Timer messageBoxTimer; // Timer for delaying message box
         private Timer dealerUpdateTimer; // Timer for dealer card updates
+        private Timer userUpdateTimer; // Timer for user card updates
         private List<PictureBox> dealerPictureBoxes;
-        private int dealerCardIndex = 0; // To keep track of which card to display next
+        private List<PictureBox> userPictureBoxes;
+        private int dealerCardIndex = 0; // To keep track of which card to display next for dealer
+        private int userCardIndex = 0; // To keep track of which card to display next for user
         private bool isMessageBoxDisplayed = false; // Flag to control MessageBox display
 
         public Form4()
@@ -48,6 +51,12 @@ namespace Probz_Blackjack
             };
             dealerUpdateTimer.Tick += DealerUpdateTimer_Tick;
 
+            userUpdateTimer = new Timer
+            {
+                Interval = 1000 // Adjust as needed for the delay between user card updates
+            };
+            userUpdateTimer.Tick += UserUpdateTimer_Tick;
+
             this.KeyDown += Form4_KeyDown;
             this.KeyPreview = true;
 
@@ -55,6 +64,10 @@ namespace Probz_Blackjack
             dealerPictureBoxes = new List<PictureBox>
             {
                 pictureBox2, pictureBox3, pictureBox4, pictureBox5, pictureBox6, pictureBox7
+            };
+            userPictureBoxes = new List<PictureBox>
+            {
+                pictureBox8, pictureBox9, pictureBox10, pictureBox11, pictureBox12, pictureBox13, pictureBox14
             };
         }
 
@@ -79,7 +92,7 @@ namespace Probz_Blackjack
             SetPictureBoxProperties(pictureBox1, new Point(95, 413));
 
             int originalSpacing = 120;
-            int shiftAmount = (int)(originalSpacing * -0.83); // -83% of 120
+            int shiftAmount = (int)(originalSpacing * -0.83); // -83% of 120 for dealer
 
             for (int i = 0; i < dealerPictureBoxes.Count; i++)
             {
@@ -87,10 +100,20 @@ namespace Probz_Blackjack
                 SetPictureBoxProperties(dealerPictureBoxes[i], new Point(newX, 413));
                 dealerPictureBoxes[i].Visible = false; // Initially hidden
             }
+
+            // Configure user PictureBoxes with the specified coordinates
+            Point userStartPoint = new Point(606, 278);
+            Point userEndPoint = new Point(770, 581);
+            int userOriginalSpacing = 120;
+            int userShiftAmount = (int)(userOriginalSpacing * -0.83); // -83% of 120
+
+            for (int i = 0; i < userPictureBoxes.Count; i++)
+            {
+                int newX = userStartPoint.X + (i * userOriginalSpacing) + (i > 0 ? (i * userShiftAmount) : 0);
+                SetPictureBoxProperties(userPictureBoxes[i], new Point(newX, userStartPoint.Y));
+                userPictureBoxes[i].Visible = false; // Initially hidden
+            }
         }
-
-
-
 
         private void SetPictureBoxProperties(PictureBox pictureBox, Point location)
         {
@@ -203,7 +226,9 @@ namespace Probz_Blackjack
             label2.Text = gameState.playerTotal.ToString();
 
             dealerCardIndex = 0; // Reset the dealer card index
+            userCardIndex = 0; // Reset the user card index
             dealerUpdateTimer.Start(); // Start updating dealer's cards one by one
+            userUpdateTimer.Start(); // Start updating user's cards one by one
         }
 
         private void ConfigureLabels()
@@ -244,6 +269,28 @@ namespace Probz_Blackjack
             else
             {
                 dealerUpdateTimer.Stop();
+                ShowGameStatus();
+            }
+        }
+
+        private void UserUpdateTimer_Tick(object sender, EventArgs e)
+        {
+            LoadNextUserCard();
+        }
+
+        private void LoadNextUserCard()
+        {
+            var userCards = game.GetUserCards();
+
+            if (userCardIndex < userCards.Count)
+            {
+                LoadCardImage(userPictureBoxes[userCardIndex], userCards[userCardIndex]);
+                userPictureBoxes[userCardIndex].Visible = true;
+                userCardIndex++;
+            }
+            else
+            {
+                userUpdateTimer.Stop();
                 ShowGameStatus();
             }
         }
