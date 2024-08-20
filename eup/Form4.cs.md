@@ -17,7 +17,10 @@ namespace Probz_Blackjack
         private blackjack game;
         private Timer loadTimer;
         private Timer messageBoxTimer; // Timer for delaying message box
+        private Timer dealerUpdateTimer; // Timer for dealer card updates
         private List<PictureBox> dealerPictureBoxes;
+        private int dealerCardIndex = 0; // To keep track of which card to display next
+        private bool isMessageBoxDisplayed = false; // Flag to control MessageBox display
 
         public Form4()
         {
@@ -38,6 +41,12 @@ namespace Probz_Blackjack
                 Interval = 1000 // 1 second delay
             };
             messageBoxTimer.Tick += MessageBoxTimer_Tick;
+
+            dealerUpdateTimer = new Timer
+            {
+                Interval = 1000 // Adjust as needed for the delay between dealer card updates
+            };
+            dealerUpdateTimer.Tick += DealerUpdateTimer_Tick;
 
             this.KeyDown += Form4_KeyDown;
             this.KeyPreview = true;
@@ -72,7 +81,7 @@ namespace Probz_Blackjack
             for (int i = 0; i < dealerPictureBoxes.Count; i++)
             {
                 SetPictureBoxProperties(dealerPictureBoxes[i], new Point(95 + i * 120, 413));
-                dealerPictureBoxes[i].Visible = true;
+                dealerPictureBoxes[i].Visible = false; // Initially hidden
             }
         }
 
@@ -186,7 +195,8 @@ namespace Probz_Blackjack
             var gameState = game.GetGameState();
             label2.Text = gameState.playerTotal.ToString();
 
-            LoadDealerCards();
+            dealerCardIndex = 0; // Reset the dealer card index
+            dealerUpdateTimer.Start(); // Start updating dealer's cards one by one
         }
 
         private void ConfigureLabels()
@@ -209,20 +219,25 @@ namespace Probz_Blackjack
             label.Size = new Size(endX - startX, endY - startY);
         }
 
-        private void LoadDealerCards()
+        private void DealerUpdateTimer_Tick(object sender, EventArgs e)
+        {
+            LoadNextDealerCard();
+        }
+
+        private void LoadNextDealerCard()
         {
             var dealerCards = game.GetDealerCards();
-            int numberOfCardsToDisplay = Math.Min(dealerCards.Count, dealerPictureBoxes.Count);
 
-            for (int i = 0; i < numberOfCardsToDisplay; i++)
+            if (dealerCardIndex < dealerCards.Count)
             {
-                LoadCardImage(dealerPictureBoxes[i], dealerCards[i]);
-                dealerPictureBoxes[i].Visible = true;
+                LoadCardImage(dealerPictureBoxes[dealerCardIndex], dealerCards[dealerCardIndex]);
+                dealerPictureBoxes[dealerCardIndex].Visible = true;
+                dealerCardIndex++;
             }
-
-            for (int i = numberOfCardsToDisplay; i < dealerPictureBoxes.Count; i++)
+            else
             {
-                dealerPictureBoxes[i].Visible = false;
+                dealerUpdateTimer.Stop();
+                ShowGameStatus();
             }
         }
 
@@ -252,8 +267,14 @@ namespace Probz_Blackjack
 
         private void ShowGameStatus()
         {
-            UpdateGameUI(); // Ensure UI is updated before showing MessageBox
-            messageBoxTimer.Start(); // Start the timer to delay the MessageBox
+            if (!isMessageBoxDisplayed)
+            {
+                isMessageBoxDisplayed = true; // Set the flag to true to prevent multiple MessageBox
+
+                UpdateGameUI(); // Ensure UI is updated before showing MessageBox
+                messageBoxTimer.Stop(); // Stop any previous timer
+                messageBoxTimer.Start(); // Start the timer to delay the MessageBox
+            }
         }
 
         private void MessageBoxTimer_Tick(object sender, EventArgs e)
@@ -304,6 +325,9 @@ namespace Probz_Blackjack
 
             // Show the message box
             MessageBox.Show(message, "Game Status", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Reset the flag after displaying the MessageBox
+            isMessageBoxDisplayed = false;
         }
 
         private void ShowErrorMessage(string message)
