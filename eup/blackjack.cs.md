@@ -8,25 +8,25 @@ namespace blackjax
     {
         private List<string> deck;
         private Random random;
-        private List<string> player_cards;
-        private List<string> dealer_cards;
-        private int player_total;
-        private int dealer_total;
-        private bool player_blackjack;
-        private bool dealer_blackjack;
-        private bool player_bust;
-        private bool dealer_bust;
+        private List<string> playerCards;
+        private List<string> dealerCards;
+        private int playerTotal;
+        private int dealerTotal;
+        private bool playerBlackjack;
+        private bool dealerBlackjack;
+        private bool playerBust;
+        private bool dealerBust;
         private string roundMessage;
 
         public blackjack()
         {
             random = new Random();
-            player_cards = new List<string>();
-            dealer_cards = new List<string>();
-            initialize_deck();
+            playerCards = new List<string>();
+            dealerCards = new List<string>();
+            InitializeDeck();
         }
 
-        private void initialize_deck()
+        private void InitializeDeck()
         {
             deck = new List<string>();
             string[] suits = { "H", "D", "C", "S" };
@@ -43,18 +43,14 @@ namespace blackjax
 
         public void ResetDeck()
         {
-            initialize_deck();
+            InitializeDeck();
         }
 
-        private string generate_card()
+        private string GenerateCard()
         {
             if (deck.Count == 0)
             {
                 ResetDeck();
-                if (deck.Count == 0)
-                {
-                    throw new InvalidOperationException("Deck is empty and could not be reset.");
-                }
             }
 
             int index = random.Next(deck.Count);
@@ -63,53 +59,53 @@ namespace blackjax
             return card;
         }
 
-        public string get_card_image(string card)
+        public string GetCardImage(string card)
         {
             return $"images/{card}.jpg";
         }
 
         public void StartNewRound()
         {
-            player_cards.Clear();
-            dealer_cards.Clear();
-            player_total = 0;
-            dealer_total = 0;
-            player_blackjack = false;
-            dealer_blackjack = false;
-            player_bust = false;
-            dealer_bust = false;
+            playerCards.Clear();
+            dealerCards.Clear();
+            playerTotal = 0;
+            dealerTotal = 0;
+            playerBlackjack = false;
+            dealerBlackjack = false;
+            playerBust = false;
+            dealerBust = false;
             roundMessage = string.Empty;
 
-            deal_initial_cards();
-            check_blackjack();
+            DealInitialCards();
+            CheckBlackjack();
         }
 
-        private void deal_initial_cards()
+        private void DealInitialCards()
         {
             for (int i = 0; i < 2; i++)
             {
-                player_cards.Add(generate_card());
-                dealer_cards.Add(generate_card());
+                playerCards.Add(GenerateCard());
+                dealerCards.Add(GenerateCard());
             }
 
-            update_totals();
+            UpdateTotals();
         }
 
         public void PlayerHit()
         {
-            if (!player_bust && !player_blackjack)
+            if (!playerBust && !playerBlackjack)
             {
-                player_cards.Add(generate_card());
-                update_totals();
+                playerCards.Add(GenerateCard());
+                UpdateTotals();
 
-                if (player_total > 21)
+                if (playerTotal > 21)
                 {
-                    player_bust = true;
+                    playerBust = true;
                     EndRound("Player busts!");
                 }
-                else if (player_total == 21)
+                else if (playerTotal == 21)
                 {
-                    player_blackjack = true;
+                    playerBlackjack = true;
                     EndRound("Player has blackjack!");
                 }
             }
@@ -117,43 +113,43 @@ namespace blackjax
 
         public void PlayerStand()
         {
-            if (!player_bust && !player_blackjack)
+            if (!playerBust && !playerBlackjack)
             {
-                dealer_turn();
+                DealerTurn();
                 EndRound();
             }
         }
 
-        private void dealer_turn()
+        private void DealerTurn()
         {
-            while (dealer_total < 17)
+            while (dealerTotal < 17)
             {
-                dealer_cards.Add(generate_card());
-                update_totals();
+                dealerCards.Add(GenerateCard());
+                UpdateTotals();
 
-                if (dealer_total > 21)
+                if (dealerTotal > 21)
                 {
-                    dealer_bust = true;
+                    dealerBust = true;
                     break;
                 }
-                else if (dealer_total == 21)
+                else if (dealerTotal == 21)
                 {
-                    dealer_blackjack = true;
+                    dealerBlackjack = true;
                     break;
                 }
             }
         }
 
-        private void update_totals()
+        private void UpdateTotals()
         {
-            player_total = calculate_total(player_cards);
-            dealer_total = calculate_total(dealer_cards);
+            playerTotal = CalculateTotal(playerCards);
+            dealerTotal = CalculateTotal(dealerCards);
         }
 
-        private int calculate_total(List<string> cards)
+        private int CalculateTotal(List<string> cards)
         {
             int total = 0;
-            int ace_count = 0;
+            int aceCount = 0;
 
             foreach (var card in cards)
             {
@@ -169,6 +165,7 @@ namespace blackjax
                         break;
                     case "A":
                         value = 11;
+                        aceCount++;
                         break;
                     default:
                         value = int.Parse(rank);
@@ -176,32 +173,31 @@ namespace blackjax
                 }
 
                 total += value;
-                if (rank == "A") ace_count++;
             }
 
-            while (total > 21 && ace_count > 0)
+            while (total > 21 && aceCount > 0)
             {
                 total -= 10;
-                ace_count--;
+                aceCount--;
             }
 
             return total;
         }
 
-        private void check_blackjack()
+        private void CheckBlackjack()
         {
-            player_blackjack = player_total == 21;
-            dealer_blackjack = dealer_total == 21;
+            playerBlackjack = playerTotal == 21;
+            dealerBlackjack = dealerTotal == 21;
 
-            if (player_blackjack && dealer_blackjack)
+            if (playerBlackjack && dealerBlackjack)
             {
                 EndRound("Both player and dealer have blackjack! It's a tie.");
             }
-            else if (player_blackjack)
+            else if (playerBlackjack)
             {
                 EndRound("Player has blackjack!");
             }
-            else if (dealer_blackjack)
+            else if (dealerBlackjack)
             {
                 EndRound("Dealer has blackjack!");
             }
@@ -209,15 +205,15 @@ namespace blackjax
 
         public void EndRound()
         {
-            if (!player_bust && !player_blackjack && !dealer_blackjack)
+            if (!playerBust && !playerBlackjack && !dealerBlackjack)
             {
-                if (!dealer_bust)
+                if (!dealerBust)
                 {
-                    if (player_total > dealer_total)
+                    if (playerTotal > dealerTotal)
                     {
                         roundMessage = "Player wins!";
                     }
-                    else if (player_total < dealer_total)
+                    else if (playerTotal < dealerTotal)
                     {
                         roundMessage = "Dealer wins!";
                     }
@@ -230,15 +226,22 @@ namespace blackjax
                 {
                     roundMessage = "Dealer busts! Player wins!";
                 }
+
+                DisplayEndRoundMessage(roundMessage);
             }
         }
 
         private void EndRound(string message)
         {
             roundMessage = message;
-            string playerCards = string.Join(", ", player_cards);
-            string dealerCards = string.Join(", ", dealer_cards);
-            string roundMessageDisplay = $"{message}\n\nPlayer's cards: {playerCards} (Total: {player_total})\nDealer's cards: {dealerCards} (Total: {dealer_total})";
+            DisplayEndRoundMessage(roundMessage);
+        }
+
+        private void DisplayEndRoundMessage(string message)
+        {
+            string playerCardsDisplay = string.Join(", ", playerCards);
+            string dealerCardsDisplay = string.Join(", ", dealerCards);
+            string roundMessageDisplay = $"{message}\n\nPlayer's cards: {playerCardsDisplay} (Total: {playerTotal})\nDealer's cards: {dealerCardsDisplay} (Total: {dealerTotal})";
             MessageBox.Show(roundMessageDisplay, "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
@@ -249,22 +252,22 @@ namespace blackjax
 
         public int GetPlayerTotal()
         {
-            return player_total;
+            return playerTotal;
         }
 
         public int GetDealerTotal()
         {
-            return dealer_total;
+            return dealerTotal;
         }
 
         public List<string> GetDealerCards()
         {
-            return new List<string>(dealer_cards);
+            return new List<string>(dealerCards);
         }
 
         public (List<string> playerCards, List<string> dealerCards, int playerTotal, int dealerTotal, bool playerBust, bool dealerBust, bool playerBlackjack, bool dealerBlackjack) GetGameState()
         {
-            return (new List<string>(player_cards), new List<string>(dealer_cards), player_total, dealer_total, player_bust, dealer_bust, player_blackjack, dealer_blackjack);
+            return (new List<string>(playerCards), new List<string>(dealerCards), playerTotal, dealerTotal, playerBust, dealerBust, playerBlackjack, dealerBlackjack);
         }
     }
 }
