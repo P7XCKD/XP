@@ -86,9 +86,9 @@ namespace Probz_Blackjack
 
         private void ConfigurePictureBoxes()
         {
+            // Configure dealer PictureBoxes
             pictureBox1.Size = new Size(103, 203);
             pictureBox1.Location = new Point(95, 413);
-
             SetPictureBoxProperties(pictureBox1, new Point(95, 413));
 
             int originalSpacing = 120;
@@ -105,14 +105,24 @@ namespace Probz_Blackjack
             Point userStartPoint = new Point(606, 278);
             Point userEndPoint = new Point(770, 581);
             int userOriginalSpacing = 120;
-            int userShiftAmount = (int)(userOriginalSpacing * -0.83); // -83% of 120
+            int userShiftAmount = (int)(userOriginalSpacing * -0.79); // 79 of 120
+
+            int userPictureBoxWidth = userEndPoint.X - userStartPoint.X;
+            int userPictureBoxHeight = userEndPoint.Y - userStartPoint.Y;
 
             for (int i = 0; i < userPictureBoxes.Count; i++)
             {
                 int newX = userStartPoint.X + (i * userOriginalSpacing) + (i > 0 ? (i * userShiftAmount) : 0);
-                SetPictureBoxProperties(userPictureBoxes[i], new Point(newX, userStartPoint.Y));
+                SetPictureBoxProperties(userPictureBoxes[i], new Point(newX, userStartPoint.Y), new Size(userPictureBoxWidth, userPictureBoxHeight));
                 userPictureBoxes[i].Visible = false; // Initially hidden
             }
+        }
+
+        private void SetPictureBoxProperties(PictureBox pictureBox, Point location, Size? size = null)
+        {
+            pictureBox.Location = location;
+            pictureBox.Size = size ?? pictureBox1.Size;
+            pictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
         }
 
         private void SetPictureBoxProperties(PictureBox pictureBox, Point location)
