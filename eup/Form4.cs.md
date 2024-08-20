@@ -78,12 +78,19 @@ namespace Probz_Blackjack
 
             SetPictureBoxProperties(pictureBox1, new Point(95, 413));
 
+            int originalSpacing = 120;
+            int shiftAmount = (int)(originalSpacing * -0.83); // -83% of 120
+
             for (int i = 0; i < dealerPictureBoxes.Count; i++)
             {
-                SetPictureBoxProperties(dealerPictureBoxes[i], new Point(95 + i * 120, 413));
+                int newX = 95 + (i * originalSpacing) + (i > 0 ? (i * shiftAmount) : 0); // Shift by -83% more for i > 0
+                SetPictureBoxProperties(dealerPictureBoxes[i], new Point(newX, 413));
                 dealerPictureBoxes[i].Visible = false; // Initially hidden
             }
         }
+
+
+
 
         private void SetPictureBoxProperties(PictureBox pictureBox, Point location)
         {
