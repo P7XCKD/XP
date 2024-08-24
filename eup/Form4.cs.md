@@ -343,56 +343,14 @@ namespace Probz_Blackjack
 
         private void MessageBoxTimer_Tick(object sender, EventArgs e)
         {
-            // Stop the timer and show the message box
+            // Stop the timer
             messageBoxTimer.Stop();
-
-            // Retrieve the final game state
-            var gameState = game.GetGameState();
-            string playerCards = string.Join(", ", gameState.playerCards);
-            string dealerCards = string.Join(", ", gameState.dealerCards);
-
-            string message = "";
-
-            // Determine the game outcome
-            if (gameState.playerBust)
-            {
-                message = "Player busts!\n";
-            }
-            else if (gameState.dealerBust)
-            {
-                message = "Dealer busts!\n";
-            }
-            else if (gameState.playerBlackjack)
-            {
-                message = "Player has blackjack!\n";
-            }
-            else if (gameState.dealerBlackjack)
-            {
-                message = "Dealer has blackjack!\n";
-            }
-            else if (gameState.playerTotal > gameState.dealerTotal)
-            {
-                message = "Player wins!\n";
-            }
-            else if (gameState.playerTotal < gameState.dealerTotal)
-            {
-                message = "Dealer wins!\n";
-            }
-            else
-            {
-                message = "It's a tie!\n";
-            }
-
-            // Append card details to the message
-            message += $"\nPlayer's cards: {playerCards} (Total: {gameState.playerTotal})\n" +
-                       $"Dealer's cards: {dealerCards} (Total: {gameState.dealerTotal})";
-
-            // Show the message box
-            MessageBox.Show(message, "Game Status", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // Reset the flag after displaying the MessageBox
+            // xperiment of all case scenarios using message box done no need to keep unncesary code part
+            
             isMessageBoxDisplayed = false;
         }
+
+
 
         private void ShowErrorMessage(string message)
         {
