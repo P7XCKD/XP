@@ -6,3 +6,8 @@ so need to test more with more cards scenarios
 
 ### user side
 
+
+
+
+### logic side
+![image](.attachments/6903e88775c0750ae4b20c30dd27f16c2d8df0c8.png) 
