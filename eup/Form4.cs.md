@@ -100,6 +100,7 @@ namespace Probz_Blackjack
                 int newX = 95 + (i * originalSpacing) + (i > 0 ? (i * shiftAmount) : 0); // Shift by -83% more for i > 0
                 SetPictureBoxProperties(dealerPictureBoxes[i], new Point(newX, 413));
                 dealerPictureBoxes[i].Visible = false; // Initially hidden
+                dealerPictureBoxes[i].BringToFront(); // Ensure correct layering
             }
 
             // Configure user PictureBoxes with the specified coordinates
@@ -116,8 +117,13 @@ namespace Probz_Blackjack
                 int newX = userStartPoint.X + (i * userOriginalSpacing) + (i > 0 ? (i * userShiftAmount) : 0);
                 SetPictureBoxProperties(userPictureBoxes[i], new Point(newX, userStartPoint.Y), new Size(userPictureBoxWidth, userPictureBoxHeight));
                 userPictureBoxes[i].Visible = false; // Initially hidden
+                userPictureBoxes[i].BringToFront(); // Ensure correct layering
             }
+
+            // Ensure all PictureBoxes are above the media player
+            axWindowsMediaPlayer1.SendToBack();
         }
+
 
         private void SetPictureBoxProperties(PictureBox pictureBox, Point location, Size? size = null)
         {
@@ -347,7 +353,7 @@ namespace Probz_Blackjack
             // Stop the timer
             messageBoxTimer.Stop();
             // xperiment of all case scenarios using message box done no need to keep unncesary code part
-            
+
             isMessageBoxDisplayed = false;
         }
 
