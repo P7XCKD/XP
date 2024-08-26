@@ -1,4 +1,4 @@
-## images vs label ambiguity
+## current issues
 ### dealer side
 dealer side first 2 cards shown at start
 in end if more than 3 cards 4th cards 
@@ -6,7 +6,7 @@ so need to test more with more cards scenarios
 
 ### user side
 
-
+same as dealer, but 3rd cards onwards. images does not load in time
 
 
 ### logic side
