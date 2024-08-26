@@ -10,4 +10,5 @@ same as dealer, but 3rd cards onwards. images does not load in time
 
 
 ### logic side
+still some errors need to run all possibilities 
 ![image](.attachments/6903e88775c0750ae4b20c30dd27f16c2d8df0c8.png) 
