@@ -3,7 +3,12 @@
 college pc file location format: E:\A5EV5C\blackjax\blackjax\bin\Debug\inventory\intro.mp4
 above is just an example
 quit button no work in form4 reason unknown, esc button functionality instead of quit
+
+
+
 >## CURRENT ISUSUE: DEALER TAKES CARD AS GO ON BUT FOR TESTING PURPOSE, THOSE CARDS DONT GET UPDATED, ONCE WE CHECK THIS WORKS WE WILL REUPDATE
+and also optimization for sync between images and label
+
 ### CARDS IMAGES EXTRACTION WORKING PROPERLY NOT TESTED YET
 
 
