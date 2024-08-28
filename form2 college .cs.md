@@ -29,8 +29,15 @@ namespace Probz_Blackjack
         {
             try
             {
-                // set up the media player with the new absolute path
-                string mediaFilePath = @"C:\A6EV6C\blackjax\bin\Debug\inventory\f2.mp4";
+                // Attempt to use the relative path
+                string mediaFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"inventory\f2.mp4");
+
+                if (!File.Exists(mediaFilePath))
+                {
+                    // If the relative path does not work, try the absolute path
+                    mediaFilePath = @"E:\\A5EV5C\\a5ev5c-main\\blackjax\\blackjax\\bin\\Debug\\inventory\\f2..mp4";
+                }
+
                 if (File.Exists(mediaFilePath))
                 {
                     axWindowsMediaPlayer1.URL = mediaFilePath;
@@ -43,7 +50,7 @@ namespace Probz_Blackjack
                     MessageBox.Show("Media file not found: " + mediaFilePath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
-                // set form properties
+                // Set form properties
                 this.FormBorderStyle = FormBorderStyle.None; // remove form border
                 this.WindowState = FormWindowState.Maximized; // maximize the form
             }
@@ -52,6 +59,7 @@ namespace Probz_Blackjack
                 MessageBox.Show("An error occurred: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
         private void Form2_Resize(object sender, EventArgs e)
         {
