@@ -87,17 +87,17 @@ private Color[][] well;
 
 // Creates a border around the well and initializes the dropping piece
 private void init() {
-	well = new Color[12][24];
-	for (int i = 0; i < 12; i++) {
-		for (int j = 0; j < 23; j++) {
-			if (i == 0 || i == 11 || j == 22) {
-				well[i][j] = Color.GRAY;
-			} else {
-				well[i][j] = Color.BLACK;
-			}
-		}
-	}
-	newPiece();
+    well = new Color[14][26]; // Updated board size
+    for (int i = 0; i < 14; i++) {
+        for (int j = 0; j < 25; j++) { // Updated height to 25 (one extra row for border)
+            if (i == 0 || i == 13 || j == 24) { // Updated borders
+                well[i][j] = Color.GRAY;
+            } else {
+                well[i][j] = Color.BLACK;
+            }
+        }
+    }
+    newPiece();
 }
 
 // Put a new, random piece into the dropping position
@@ -216,47 +216,38 @@ private void drawPiece(Graphics g) {
 				   25, 25);
 	}
 }
-
 @Override 
-public void paintComponent(Graphics g)
-{
-	// Paint the well
-	g.fillRect(0, 0, 26*12, 26*23);
-	for (int i = 0; i < 12; i++) {
-		for (int j = 0; j < 23; j++) {
-			g.setColor(well[i][j]);
-			g.fillRect(26*i, 26*j, 25, 25);
-		}
-	}
-	
-	// Display the score
-	g.setColor(Color.WHITE);
-	g.drawString("" + score, 19*12, 25);
-	
-	// Draw the currently falling piece
-	drawPiece(g);
+public void paintComponent(Graphics g) {
+    super.paintComponent(g); // Call the superclass method
+    
+    // Paint the well
+    g.fillRect(0, 0, 26*14, 26*25); // Updated width and height
+    for (int i = 0; i < 14; i++) {
+        for (int j = 0; j < 25; j++) {
+            g.setColor(well[i][j]);
+            g.fillRect(26*i, 26*j, 25, 25);
+        }
+    }
+    
+    // Display the score
+    g.setColor(Color.WHITE);
+    g.drawString("" + score, 19*14, 25); // Adjusted position based on new width
+    
+    // Draw the currently falling piece
+    drawPiece(g);
 }
-
 public static void main(String[] args) {
     JFrame f = new JFrame("Tetris");
     f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     
-    // Define the width and height based on your requirement
-    int width = 1366;
-    int height = 705;
+    // Define the new width and height based on the updated board size
+    int width = 14 * 26 + 10; // Width: 14 blocks * 26 pixels + padding
+    int height = 25 * 26 + 35; // Height: 25 blocks * 26 pixels + padding
     
     // Set the size of the JFrame
     f.setSize(width, height);
     
-    // Center the JFrame on the screen (Optional: you can adjust this if needed)
-    // Uncomment the following lines if you want to center the window
-    // Toolkit toolkit = Toolkit.getDefaultToolkit();
-    // Dimension screenSize = toolkit.getScreenSize();
-    // int x = (screenSize.width - width) / 2;
-    // int y = (screenSize.height - height) / 2;
-    // f.setLocation(x, y);
-    
-    // Set the position of the JFrame at the top-left corner of the specified area
+    // Position the JFrame at the top-left corner of the specified area
     f.setLocation(0, 0);
     
     f.setVisible(true);
@@ -305,5 +296,6 @@ public static void main(String[] args) {
         }
     }.start();
 }
+
 
 }
