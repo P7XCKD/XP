@@ -73,7 +73,13 @@ public class Tetris extends JPanel {
 	};
 	
 	private final Color[] tetraminoColors = {
-		Color.cyan, Color.blue, Color.orange, Color.yellow, Color.green, Color.pink, Color.red
+		Color.cyan,   // I-Piece
+		Color.blue,   // J-Piece
+		Color.orange, // L-Piece
+		Color.yellow, // O-Piece
+		Color.green,  // S-Piece
+		Color.white,  // T-Piece (changed from Color.pink to Color.white)
+		Color.red     // Z-Piece
 	};
 	
 	private Point pieceOrigin;
