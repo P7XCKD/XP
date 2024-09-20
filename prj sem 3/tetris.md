@@ -241,25 +241,29 @@ public class Tetris extends JPanel {
         }
     }
 
-    @Override 
-    public void paintComponent(Graphics g) {
-        // Paint the well
-        g.fillRect(0, 0, 26 * 12, 26 * 23);
-        for (int i = 0; i < 12; i++) {
-            for (int j = 0; j < 23; j++) {
-                g.setColor(well[i][j]);
-                g.fillRect(26 * i, 26 * j, 25, 25);
-            }
+	@Override 
+public void paintComponent(Graphics g) {
+    super.paintComponent(g); // Call to the superclass method
+
+    // Paint the well
+    g.fillRect(0, 0, 26 * 12, 26 * 23);
+    for (int i = 0; i < 12; i++) {
+        for (int j = 0; j < 23; j++) {
+            g.setColor(well[i][j]);
+            g.fillRect(26 * i, 26 * j, 25, 25);
         }
-
-        // Display the score
-        g.setColor(Color.WHITE);
-        g.drawString("" + score, 19 * 12, 25);
-
-        // Draw the currently falling piece
-        drawPiece(g);
     }
 
+    // Increase font size by 90% (60% + additional 30%)
+    g.setFont(g.getFont().deriveFont(g.getFont().getSize() * 1.9f)); // Adjust the size
+    g.setColor(Color.WHITE);
+    g.drawString("" + score, 19 * 12, 25);
+
+    // Draw the currently falling piece
+    drawPiece(g);
+}
+
+	
     public static void main(String[] args) {
         JFrame f = new JFrame("Tetris");
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
