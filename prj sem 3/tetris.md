@@ -6,7 +6,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.Collections;
-
+import javax.swing.JOptionPane;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -103,6 +103,23 @@ public class Tetris extends JPanel {
 	public void newPiece() {
 		pieceOrigin = new Point(5, 2);
 		rotation = 0;
+	
+		// Check for game over
+		if (collidesAt(pieceOrigin.x, pieceOrigin.y, rotation)) {
+			// Display Game Over message
+			int option = JOptionPane.showConfirmDialog(this, "Game Over! Do you want to restart?", "Game Over", JOptionPane.YES_NO_OPTION);
+	
+			if (option == JOptionPane.YES_OPTION) {
+				// Restart the game
+				resetGame();
+			} else {
+				// Exit the game
+				System.exit(0);
+			}
+			return; // Return to prevent placing a new piece if game is over
+		}
+	
+		// Shuffle and assign a new piece
 		if (nextPieces.isEmpty()) {
 			Collections.addAll(nextPieces, 0, 1, 2, 3, 4, 5, 6);
 			Collections.shuffle(nextPieces);
@@ -111,6 +128,13 @@ public class Tetris extends JPanel {
 		nextPieces.remove(0);
 	}
 	
+	// Reset the game to the initial state
+	public void resetGame() {
+		score = 0;
+		nextPieces.clear();
+		init(); // Reset the well and start a new game
+		repaint();
+	}
 	// Collision test for the dropping piece
 	private boolean collidesAt(int x, int y, int rotation) {
 		for (Point p : Tetraminos[currentPiece][rotation]) {
