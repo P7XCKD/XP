@@ -6,8 +6,8 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.Collections;
-import javax.swing.JOptionPane;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 public class Tetris extends JPanel {
@@ -79,7 +79,7 @@ public class Tetris extends JPanel {
     private Point pieceOrigin;
     private int currentPiece;
     private int rotation;
-    private ArrayList<Integer> nextPieces = new ArrayList<Integer>();
+    private final ArrayList<Integer> nextPieces = new ArrayList<>();
 
     private long score;
     private Color[][] well;
@@ -217,18 +217,10 @@ public class Tetris extends JPanel {
         }
 
         switch (numClears) {
-            case 1:
-                score += 100;
-                break;
-            case 2:
-                score += 300;
-                break;
-            case 3:
-                score += 500;
-                break;
-            case 4:
-                score += 800;
-                break;
+            case 1 -> score += 100;
+            case 2 -> score += 300;
+            case 3 -> score += 500;
+            case 4 -> score += 800;
         }
     }
 
@@ -277,52 +269,56 @@ public void paintComponent(Graphics g) {
 
         // Keyboard controls
         f.addKeyListener(new KeyListener() {
+            @Override
             public void keyTyped(KeyEvent e) {}
 
+            @Override
             public void keyPressed(KeyEvent e) {
                 if (game.isPaused) {
-                    if (e.getKeyCode() == KeyEvent.VK_R) {
-                        game.resetGame();
-                        game.isPaused = false;
-                    } else if (e.getKeyCode() == KeyEvent.VK_Q) {
-                        System.exit(0);
-                    } else if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                        game.isPaused = false;
+                    switch (e.getKeyCode()) {
+                        case KeyEvent.VK_R:
+                            game.resetGame();
+                            game.isPaused = false;
+                            break;
+                        case KeyEvent.VK_Q:
+                            System.exit(0);
+                        case KeyEvent.VK_ESCAPE:
+                            game.isPaused = false;
+                            break;
+                        default:
+                            break;
                     }
                 } else {
                     switch (e.getKeyCode()) {
-                        case KeyEvent.VK_UP:
-                            game.rotate(-1);
-                            break;
-                        case KeyEvent.VK_DOWN:
-                            game.dropDown(); // Change functionality to down arrow
-                            break;
-                        case KeyEvent.VK_LEFT:
-                            game.move(-1);
-                            break;
-                        case KeyEvent.VK_RIGHT:
-                            game.move(+1);
-                            break;
-                        case KeyEvent.VK_SPACE:
+                        case KeyEvent.VK_UP -> game.rotate(-1);
+                        case KeyEvent.VK_DOWN -> game.dropDown(); // Change functionality to down arrow
+                        case KeyEvent.VK_LEFT -> game.move(-1);
+                        case KeyEvent.VK_RIGHT -> game.move(+1);
+                        case KeyEvent.VK_SPACE -> {
                             // Pause the game
                             game.isPaused = true;
-                            int option = JOptionPane.showOptionDialog(game, 
-                                "Paused. Choose an option:", "Pause Menu", 
-                                JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE, 
-                                null, new Object[] {"Resume", "Restart", "Quit"}, null);
-                            if (option == 1) {
-                                game.resetGame();
-                                game.isPaused = false;
-                            } else if (option == 2) {
-                                System.exit(0);
-                            } else {
-                                game.isPaused = false;
+                            int option = JOptionPane.showOptionDialog(game,
+                                    "Paused. Choose an option:", "Pause Menu",
+                                    JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE,
+                                    null, new Object[] {"Resume", "Restart", "Quit"}, null);
+                            switch (option) {
+                                case 1:
+                                    game.resetGame();
+                                    game.isPaused = false;
+                                    break;
+                                case 2:
+                                    System.exit(0);
+                                default:
+                                    game.isPaused = false;
+                                    break;
                             }
-                            break;
+                        }
+
                     }
                 }
             }
 
+            @Override
             public void keyReleased(KeyEvent e) {}
         });
 
@@ -342,3 +338,6 @@ public void paintComponent(Graphics g) {
         }.start();
     }
 }
+
+
+```
