@@ -33,3 +33,6 @@ E:\A5EV5C\java project tetris\java project tetris\test\test\Main.java:8: error: 
 6 errors
 error: compilation failed
 User program finished
+
+***
+it willl show all this errors to resolve it just run using command prompt
