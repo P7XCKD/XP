@@ -1,3 +1,6 @@
+
+https://www.loom.com/share/178cf43a9b00434ba46c280edba9fd25?sid=d9b0a202-3f5b-4cfc-b224-5ecaacc5ddd8
+
 ## current issues
 ### dealer side
 dealer side first 2 cards shown at start
