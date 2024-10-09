@@ -4,6 +4,15 @@ college pc file location format: E:\A5EV5C\blackjax\blackjax\bin\Debug\inventory
 above is just an example
 quit button no work in form4 reason unknown, esc button functionality instead of quit
 
+
+![image](.attachments/8cc84c6446d1077aed08e1302d0f085da52a2814.png) 
+
+Severity	Code	Description	Project	File	Line	Suppression State
+Error		Unable to copy file "obj\Debug\blackjax.exe" to "bin\Debug\blackjax.exe". The process cannot access the file 'bin\Debug\blackjax.exe' because it is being used by another process.	blackjax			
+Severity	Code	Description	Project	File	Line	Suppression State
+Error		Could not copy "obj\Debug\blackjax.exe" to "bin\Debug\blackjax.exe". Exceeded retry count of 10. Failed. The file is locked by: "blackjax (3996)"	blackjax			
+
+
 > [!checklist] testing
 CURRENT ISUSUE: DEALER TAKES CARD AS GO ON BUT FOR TESTING PURPOSE, THOSE CARDS DONT GET UPDATED, ONCE WE CHECK THIS WORKS WE WILL REUPDATE
 and also optimization for sync between images and label
