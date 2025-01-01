@@ -1,0 +1,1 @@
+go directly to GitHub instead of noteshub to view files
