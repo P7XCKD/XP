@@ -1,5 +1,6 @@
+not working ciphers
+
 keyword
-multi shift 
 polygraphic
 monographic
 vigenere
@@ -8,3 +9,13 @@ vigenere
 ***
 
 Fibonacci working but not showing the table
+***
+
+working ciphers
+caeser
+rot13
+random shift
+
+multi shift
+atbash
+atbash + caeser
