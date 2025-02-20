@@ -1,145 +1,130 @@
 ```python
 import tkinter as tk
-from tkinter import messagebox
-import ciphers  # Ensure this matches the filename `ciphers.py`
-
-selected_cipher = None  # Store the last used cipher type
-highlighted_labels = []  # Store references to highlighted table cells
-
-def encrypt_text(cipher_type):
-    global selected_cipher
-    selected_cipher = cipher_type  # Store cipher type for decryption
-    text = entry_text.get().upper()
-    keyword = entry_keyword.get()
-    shift = entry_shift.get()
-
-    if not text:
-        messagebox.showerror("Error", "Please enter text to encrypt")
-        return
-
-    if cipher_type in ["Caesar", "Multi-Shift", "Atbash+Caesar", "Random Shift"]:
-        if cipher_type == "Random Shift":
-            encrypted_text, shift_used = ciphers.random_shift(text)
-            entry_shift.delete(0, tk.END)
-            entry_shift.insert(0, str(shift_used))
-            entry_shift.config(bg="yellow")  # Highlight shift box
-        else:
-            if not shift.isdigit():
-                messagebox.showerror("Error", "Shift value must be a number")
-                return
-            shift = int(shift)
-            encrypted_text, shift_used = cipher_functions[cipher_type](text, shift)
-    else:
-        shift_used = None
-        encrypted_text, _ = cipher_functions[cipher_type](text, None)
-
-    output_text.delete(0, tk.END)
-    output_text.insert(0, encrypted_text)
-    update_cipher_table(cipher_type, shift_used, text, encrypted_text)
+from tkinter import ttk
+import cipher
+import string
 
 
 
-  
+def apply_all_ciphers():
+    text = text_entry.get().upper()
+    shift = int(shift_entry.get()) if shift_entry.get().isdigit() else 3
+    keyword = keyword_entry.get().upper() or "KEYWORD"
+    vigenere_key = vigenere_key_entry.get().upper() or "VIGENERE"
 
-def update_cipher_table(cipher_type, shift, input_text="", encrypted_text=""):
-    global highlighted_labels
-    for widget in table_frame.winfo_children():
-        widget.destroy()
-    highlighted_labels.clear()
+    # Generate a single random shift for this execution
+    random_cipher, rand_shift = cipher.random_shift_cipher(text)
 
-    alphabet = [chr(i) for i in range(65, 91)]  # A-Z
-    transformed_alphabet = []
+    # Update output fields
+    caesar_output_var.set(cipher.caesar_cipher(text, shift))
+    rot13_output_var.set(cipher.rot13(text))
+    random_output_var.set(f"{random_cipher} (Shift {rand_shift})")  # Ensure single shift
+    keyword_output_var.set(cipher.keyword_cipher(text, keyword))
+    atbash_output_var.set(cipher.atbash_cipher(text))
+    atbash_caesar_output_var.set(cipher.atbash_caesar_cipher(text, shift))
+    vigenere_output_var.set(cipher.vigenere_cipher(text, vigenere_key))
 
-    if cipher_type == "Caesar":
-        transformed_alphabet = [ciphers.caesar_cipher(c, shift) for c in alphabet]
-    elif cipher_type == "ROT13":
-        transformed_alphabet = [ciphers.rot13(c) for c in alphabet]
-    elif cipher_type == "Atbash":
-        transformed_alphabet = [ciphers.atbash_cipher(c) for c in alphabet]
-    elif cipher_type == "Atbash+Caesar":
-        transformed_alphabet = [ciphers.atbash_caesar(c, shift) for c in alphabet]
-    elif cipher_type == "Random Shift" and shift is not None:
-        transformed_alphabet = [ciphers.caesar_cipher(c, shift) for c in alphabet]
+    # Clear previous table data
+    for row in cipher_table.get_children():
+        cipher_table.delete(row)
 
-    letter_map = dict(zip(alphabet, transformed_alphabet))
+    # Use the same random shift for all characters in the table
+    for char in string.ascii_uppercase:
+        caesar_mapping = cipher.caesar_cipher(char, shift)
+        rot13_mapping = cipher.rot13(char)
+        random_mapping = cipher.caesar_cipher(char, rand_shift)  # Apply same shift to all letters
+        keyword_mapping = cipher.keyword_cipher(char, keyword)
+        atbash_mapping = cipher.atbash_cipher(char)
+        atbash_caesar_mapping = cipher.atbash_caesar_cipher(char, shift)
+        vigenere_mapping = cipher.vigenere_cipher(char, vigenere_key)
 
-    for row, (letter, transformed) in enumerate(zip(alphabet, transformed_alphabet)):
-        letter_label = tk.Label(table_frame, text=letter, width=4, borderwidth=1, relief="solid", bg="lightgray")
-        letter_label.grid(row=row, column=0, padx=5, pady=2)
+        values = [char, caesar_mapping, rot13_mapping, random_mapping,
+                  keyword_mapping, atbash_mapping, atbash_caesar_mapping, vigenere_mapping]
+        item = cipher_table.insert("", "end", values=values)
 
-        transformed_label = tk.Label(table_frame, text=transformed, width=4, borderwidth=1, relief="solid", bg="white")
-        transformed_label.grid(row=row, column=1, padx=5, pady=2)
+        # Highlight characters that exist in the input
+        if char in text:
+            cipher_table.tag_configure("highlight", background="lightblue")
+            cipher_table.item(item, tags=("highlight",))
 
-        if letter in input_text and letter_map.get(letter, '') in encrypted_text:
-            transformed_label.config(bg="yellow")
-            highlighted_labels.append(transformed_label)
 
-# Cipher function mapping
-cipher_functions = {
-    "Caesar": lambda t, s: (ciphers.caesar_cipher(t, s), s),
-    "ROT13": lambda t, _: (ciphers.rot13(t), 13),
-    "Keyword": lambda t, _: (ciphers.keyword_cipher(t, entry_keyword.get()), None),
-    "Multi-Shift": lambda t, s: (ciphers.multi_level_cipher(t, [s, s+1]), s),
-    "Atbash": lambda t, _: (ciphers.atbash_cipher(t), None),
-    "Atbash+Caesar": lambda t, s: (ciphers.atbash_caesar(t, s), s),
-    "Polygraphic": lambda t, _: (ciphers.polygraphic_cipher(t, entry_keyword.get()), None),
-    "Monographic": lambda t, _: (ciphers.monographic_cipher(t, entry_keyword.get()), None),
-    "Fibonacci": lambda t, _: (ciphers.fibonacci_shift(t), None),
-    "Vigenère": lambda t, _: (ciphers.vigenere_cipher(t, entry_keyword.get()), None)
-}
-
-# Create main window
+# Create the main window
 root = tk.Tk()
-root.title("Cipher Encryptor")
-root.state("zoomed")
+root.title("Cipher Toolkit By PR7BZ")
 
-# Main Layout Frames
-frame_left = tk.Frame(root)
-frame_left.pack(side="left", padx=20, pady=20, anchor="nw")
+# Configure grid layout
+root.columnconfigure(0, weight=1)
+root.columnconfigure(1, weight=2)
 
-frame_right = tk.Frame(root)
-frame_right.pack(side="right", padx=20, pady=20, anchor="ne")
+# Left Frame: User Inputs & Output
+left_frame = ttk.Frame(root, padding=10)
+left_frame.grid(row=0, column=0, sticky="nsew")
 
-# Cipher Buttons
-tk.Label(frame_left, text="Select Cipher:").pack()
-cipher_list = [
-    "Caesar", "ROT13", "Random Shift", "Keyword", "Multi-Shift",
-    "Atbash", "Atbash+Caesar", "Polygraphic", "Monographic",
-    "Fibonacci", "Vigenère"
+# Right Frame: Cipher Mapping Table
+right_frame = ttk.Frame(root, padding=10)
+right_frame.grid(row=0, column=1, sticky="nsew")
+
+# === LEFT SIDE === (User Input)
+ttk.Label(left_frame, text="Text:").grid(column=0, row=0, sticky="w", pady=5)
+text_entry = ttk.Entry(left_frame, width=50)
+text_entry.grid(column=1, row=0, pady=5)
+
+ttk.Label(left_frame, text="Shift:").grid(column=0, row=1, sticky="w", pady=5)
+shift_entry = ttk.Entry(left_frame, width=10)
+shift_entry.grid(column=1, row=1, pady=5)
+
+ttk.Label(left_frame, text="Keyword:").grid(column=0, row=2, sticky="w", pady=5)
+keyword_entry = ttk.Entry(left_frame, width=20)
+keyword_entry.grid(column=1, row=2, pady=5)
+
+ttk.Label(left_frame, text="Vigenere Key:").grid(column=0, row=3, sticky="w", pady=5)
+vigenere_key_entry = ttk.Entry(left_frame, width=20)
+vigenere_key_entry.grid(column=1, row=3, pady=5)
+
+# Apply Button
+ttk.Button(left_frame, text="Apply All", command=apply_all_ciphers).grid(column=0, row=4, columnspan=2, pady=10)
+
+# === OUTPUT FIELDS ===
+caesar_output_var = tk.StringVar()
+rot13_output_var = tk.StringVar()
+random_output_var = tk.StringVar()
+keyword_output_var = tk.StringVar()
+atbash_output_var = tk.StringVar()
+atbash_caesar_output_var = tk.StringVar()
+vigenere_output_var = tk.StringVar()
+
+output_fields = [
+    ("Caesar Cipher:", caesar_output_var),
+    ("ROT13:", rot13_output_var),
+    ("Random Shift Cipher:", random_output_var),
+    ("Keyword Cipher:", keyword_output_var),
+    ("Atbash Cipher:", atbash_output_var),
+    ("Atbash + Caesar:", atbash_caesar_output_var),
+    ("Vigenere Cipher:", vigenere_output_var),
 ]
 
-cipher_frame = tk.Frame(frame_left)
-cipher_frame.pack(pady=10)
+# Create labels and read-only entry fields
+for i, (label, var) in enumerate(output_fields, start=5):
+    ttk.Label(left_frame, text=label).grid(column=0, row=i, sticky="w", pady=3)
+    output_entry = ttk.Entry(left_frame, textvariable=var, state="readonly", width=50)
+    output_entry.grid(column=1, row=i, pady=3)
 
-for i, cipher in enumerate(cipher_list):
-    tk.Button(cipher_frame, text=cipher, width=15, command=lambda c=cipher: encrypt_text(c)).grid(row=i // 3, column=i % 3, padx=5, pady=5)
+# === RIGHT SIDE === (Cipher Mapping Table)
+cipher_table = ttk.Treeview(right_frame, columns=("Letter", "Caesar", "ROT13", "Random", "Keyword", "Atbash", "Atbash+Caesar", "Vigenere"), show="headings", height=26)
 
-# Input Fields
-tk.Label(frame_left, text="Enter Text:").pack(anchor="w")
-entry_text = tk.Entry(frame_left, width=40)
-entry_text.pack(anchor="w")
+# Define column headings
+for col in ("Letter", "Caesar", "ROT13", "Random", "Keyword", "Atbash", "Atbash+Caesar", "Vigenere"):
+    cipher_table.heading(col, text=col)
+    cipher_table.column(col, width=100, anchor="center")
 
-tk.Label(frame_left, text="Enter Shift (if applicable):").pack(anchor="w")
-entry_shift = tk.Entry(frame_left, width=10)
-entry_shift.pack(anchor="w")
+# Place the table in a scrollable frame
+table_scroll = ttk.Scrollbar(right_frame, orient="vertical", command=cipher_table.yview)
+cipher_table.configure(yscrollcommand=table_scroll.set)
 
-tk.Label(frame_left, text="Enter Keyword (if applicable):").pack(anchor="w")
-entry_keyword = tk.Entry(frame_left, width=20)
-entry_keyword.pack(anchor="w")
+cipher_table.grid(column=0, row=0, sticky="nsew")
+table_scroll.grid(column=1, row=0, sticky="ns")
 
-# Output Field
-output_frame = tk.Frame(frame_right)
-output_frame.pack(anchor="e")
-
-tk.Label(output_frame, text="Encrypted Text:").grid(row=0, column=0, sticky="e")
-output_text = tk.Entry(output_frame, width=40, fg="blue")
-output_text.grid(row=0, column=1, padx=5)
-
-
-# Cipher Table
-table_frame = tk.Frame(frame_right)
-table_frame.pack(anchor="e", pady=10)
-
+# Run the application
 root.mainloop()
 
 
