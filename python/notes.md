@@ -115,8 +115,10 @@ def vigenere_cipher(text: str, key: str) -> str:
     return ciphertext
   ```
     
-    
+
 ***
+## main.py 
+contains gui of the code and imports cipher.py 
 ```python
 import tkinter as tk
 from tkinter import ttk
