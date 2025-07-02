@@ -80,3 +80,70 @@ This project is:
 
 ---
 
+
+
+# 📁 Secure LAN-Based File Transfer System (Project Plan with Task Priorities)
+
+## 🧠 Project Summary
+
+A web-based file transfer system using **Flask + HTTPS** that enables secure and fast sharing of files across devices on the **same Wi-Fi LAN**, without the need for internet. The system is built to be cross-platform, mobile-friendly, and usable directly via browser.
+
+---
+
+## 🚀 Project Goals (Prioritized)
+
+### 🥇 CORE PRIORITY – **Secure File Transfer via HTTPS (Mandatory)**
+
+| Task | Description | Status |
+|------|-------------|--------|
+| ✅ Setup Flask project | Base Flask server with folder structure | Planned |
+| ✅ Enable LAN access | Configure server to run on local IP (`0.0.0.0`) | Planned |
+| ✅ HTTPS support (self-signed) | Generate self-signed SSL certs and run Flask via HTTPS | Planned |
+| ✅ File upload route | POST route to receive files and save securely | Planned |
+| ✅ File download system | UI to list and download uploaded files | Planned |
+| ✅ Mobile browser support | Use responsive design (Tailwind or Bootstrap) | Planned |
+| ✅ Upload progress feedback | Show basic status bar for uploads (AJAX) | Optional |
+
+---
+
+### 🥈 SECOND PRIORITY – **Enhancements & Usability Boosters**
+
+| Task | Description | Status |
+|------|-------------|--------|
+| 📷 Generate QR code for file upload/download link | Device-friendly quick access (LAN IP) | Optional |
+| 🕘 Recent file list or file history | Show latest N uploads with timestamps | Optional |
+| 📎 Clipboard sharing over LAN | Send short text or copied messages across devices | Optional |
+| 🔐 Password-protect file download | Add simple security for each file (optional pass) | Optional |
+| 📱 PWA-like icon (Add to Home Screen) | Make app behave like native on mobile | Optional |
+
+---
+
+### 🧪 ADVANCED PRIORITY – **(Only If Time Allows)**
+
+| Task | Description | Status |
+|------|-------------|--------|
+| 💬 LAN Chat System | Real-time chat using Flask-SocketIO (over HTTPS) | Stretch Goal |
+| 🧪 Multiple user roles (admin/client) | Admin-only file control / broadcast access | Stretch Goal |
+| 🔔 File push notification (if possible) | Alert connected devices when a new file arrives | Stretch Goal |
+
+---
+
+## ✅ Summary of What Gets Done First
+
+> Focus first on **secure file upload + download** over HTTPS — with full mobile/browser support. Once that’s solid, only then move into QR codes, clipboard sharing, and finally chat as an add-on if time allows.
+
+---
+
+## 🧱 Suggested Development Milestones
+
+1. **Week 1–2:** Setup Flask, file transfer, LAN hosting, self-signed HTTPS  
+2. **Week 3:** File listing UI + download support + basic styling  
+3. **Week 4:** Add QR code + recent file list (if possible)  
+4. **Week 5+:** Optional chat, clipboard, file protection features  
+5. **Week 6:** Testing, packaging, and final demo
+
+---
+
+## 🔁 Final Call
+
+Say `start base code now` and I’ll generate your secure file transfer Flask app scaffold (including HTTPS support) immediately.
