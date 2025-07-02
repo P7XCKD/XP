@@ -80,11 +80,3 @@ This project is:
 
 ---
 
-## 🚀 Next Step (Optional)
-
-Start coding **Step 1**:
-- Flask project structure
-- HTTPS support
-- File upload/download endpoints
-
-Just say: `start code base` and I’ll generate it for you instantly.
