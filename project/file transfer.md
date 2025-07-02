@@ -82,15 +82,9 @@ This project is:
 
 
 
-# 📁 Secure LAN-Based File Transfer System (Project Plan with Task Priorities)
+# Project Plan with Task Priorities
 
-## 🧠 Project Summary
 
-A web-based file transfer system using **Flask + HTTPS** that enables secure and fast sharing of files across devices on the **same Wi-Fi LAN**, without the need for internet. The system is built to be cross-platform, mobile-friendly, and usable directly via browser.
-
----
-
-## 🚀 Project Goals (Prioritized)
 
 ### 🥇 CORE PRIORITY – **Secure File Transfer via HTTPS (Mandatory)**
 
