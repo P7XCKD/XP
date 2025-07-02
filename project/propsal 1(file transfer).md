@@ -50,6 +50,16 @@ For this project, we plan to focus mainly on building the core features first, a
 - We may also try to make the app feel more like a mobile app with PWA-style support.
 
 ---
+### Boundaries and Limitations
+
+- The system will **only operate within a Local Area Network (LAN)** and will not support file transfers over the internet or external networks.
+- **Self-signed SSL certificates** will be used, which may cause browsers to show security warnings. Users will need to manually accept these certificates.
+- The project will **not include user authentication or role-based access control**. The focus is on encrypted file transfer only.
+- Optional features like **chat, clipboard sync, QR access, or recent file history** may be skipped or partially implemented based on available time.
+- The application will be **web-based and accessed via browser**, not a native mobile or desktop app.
+- Testing and compatibility will be focused mainly on **modern desktop browsers and Android devices**; iOS or other platforms may not be fully supported.
+- Due to the time-bound nature of the project, **performance tuning and large-scale scalability** will not be prioritized.
+
 
 
 
