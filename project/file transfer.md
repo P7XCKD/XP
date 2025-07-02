@@ -139,4 +139,64 @@ This project is:
 5. **Week 6:** Testing, packaging, and final demo
 
 ---
-immediately.
+# ⚙️ Core Tech Stack – Secure File Transfer over LAN (HTTPS)
+
+## 🧠 1. Programming Language
+
+- **Python**
+  - For backend logic and server-side operations.
+  - Flask will handle routes, file processing, and HTTPS configuration.
+
+---
+
+## 💻 2. Platform
+
+- **Platform**: Cross-platform (Windows/Linux)  
+  - Project can be developed and run on any OS with Python.
+  - Runs in the browser over LAN, accessible from any device on the same network.
+  - No mobile-specific support included in core.
+
+---
+
+## 🌐 3. Application Type
+
+- **Web-based Application (LAN only)**
+  - Hosted via Flask on a local IP (`0.0.0.0`)
+  - Accessed from browser using LAN IP + HTTPS port.
+  - No need for domain or cloud services.
+
+---
+
+## 🛠️ 4. Core Tools & Technologies
+
+| Tool/Tech                 | Purpose                                      |
+|---------------------------|----------------------------------------------|
+| **Flask (Python)**        | Web framework for server, routes, logic     |
+| **Flask-SSLify / HTTPS**  | To serve content securely over HTTPS        |
+| **OpenSSL**               | To generate self-signed SSL certificates    |
+| **HTML, CSS (Tailwind/Bootstrap)** | Frontend for file upload/download UI     |
+| **JavaScript (AJAX)**     | Upload progress bar, minor interactivity    |
+| **Werkzeug (Flask dependency)** | Secure handling of file uploads             |
+
+---
+
+## 🧩 5. Optional Tools (for Future Add-ons)
+
+| Feature                     | Tool/Tech                             |
+|-----------------------------|----------------------------------------|
+| **QR Code for LAN Access**  | `qrcode` (Python library)             |
+| **Recent File History**     | JSON / TinyDB / SQLite                |
+| **Clipboard Sharing**       | Flask-SocketIO + JS Clipboard API     |
+| **LAN Chat System**         | Flask-SocketIO + WebSockets           |
+| **Add to Home Screen (PWA)**| Web manifest + meta tags (frontend)   |
+
+---
+
+## ✅ Summary for Core Development
+
+- **Language**: Python  
+- **Framework**: Flask  
+- **Platform**: Browser-based, accessed via LAN  
+- **Security**: HTTPS via self-signed SSL certs  
+- **UI**: HTML + CSS (Bootstrap/Tailwind)  
+- **File Handling**: Flask routes + AJAX frontend
