@@ -139,7 +139,4 @@ This project is:
 5. **Week 6:** Testing, packaging, and final demo
 
 ---
-
-## 🔁 Final Call
-
-Say `start base code now` and I’ll generate your secure file transfer Flask app scaffold (including HTTPS support) immediately.
+immediately.
