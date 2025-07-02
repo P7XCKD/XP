@@ -1,8 +1,3 @@
-# Shri Vile Parle Kelavani Mandal’s  
-## Shri Bhagubhai Mafatlal Polytechnic & College of Engineering  
-### Program: Computer Engineering  
-
----
 
 ## 📄 Project Proposal #1
 
