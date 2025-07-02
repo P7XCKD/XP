@@ -29,13 +29,45 @@ Most of the current file transfer solutions that work over LAN either lack prope
 ---
 
 ## 📌 Project Scope  
-- ✔️ File sharing over LAN through a browser interface  
-- ❌ No support for cloud storage or internet-based sharing  
-- ✔️ HTTPS encryption with self-signed certificates  
-- ❌ No clipboard sharing, chatting, or mobile apps in the core version  
-- ✔️ Option to expand features later (e.g. QR sharing, recent file history)
+Absolutely! Here's the 📌 Project Scope section rewritten in your college proposal format with a student-friendly tone, while still clearly separating core and optional features:
+
 
 ---
+
+📌 Project Scope
+
+For this project, we plan to focus mainly on building the core features first, and then, if time allows, we'll try to add a few optional enhancements to improve usability.
+
+✅ Core Features (Main Focus – Must-Have):
+
+The system will let users transfer files over LAN using a browser, without needing internet.
+
+We'll make sure all file transfers are secured using HTTPS, by setting up self-signed SSL certificates.
+
+The app will be accessible from any device (laptop or phone) on the same LAN.
+
+A simple user interface will allow users to upload and download files easily.
+
+The project will focus on security, speed, and usability, especially in classroom or lab environments.
+
+
+⚙️ Optional Features (If Time Permits):
+
+We’ll try to add a QR code feature so users can easily open the file-sharing page on their phones.
+
+If possible, we’ll include a chat system so users can send short messages over LAN.
+
+A recent files list to keep track of uploaded/downloaded files may be added.
+
+Features like clipboard sharing and password-protected downloads could also be explored.
+
+We may also try to make the app feel more like a mobile app with PWA-style support.
+
+
+
+---
+
+
 
 ## 📦 Deliverables  
 - A fully working Flask web app for HTTPS file transfer over LAN  
