@@ -56,8 +56,25 @@ A recent files list to keep track of uploaded/downloaded files may be added.
 Features like clipboard sharing and password-protected downloads could also be explored.
 
 We may also try to make the app feel more like a mobile app with PWA-style support.
+### 📌 Project Scope
 
+For this project, we plan to focus mainly on building the core features first, and then, if time allows, we'll try to add a few optional enhancements to improve usability.
 
+#### ✅ Core Features (Main Focus – Must-Have):
+
+- [x] The system will let users transfer files over LAN using a browser, without needing internet.  
+- [x] We'll make sure all file transfers are secured using HTTPS, by setting up self-signed SSL certificates.  
+- [x] The app will be accessible from any device (laptop or phone) on the same LAN.  
+- [x] A simple user interface will allow users to upload and download files easily.  
+- [x] The project will focus on security, speed, and usability.
+
+#### ⚙️ Optional Features (If Time Permits):
+
+- We’ll try to add a QR code feature so users can easily open the file-sharing page on their phones.  
+- If possible, we’ll include a chat system so users can send short messages over LAN.  
+- A recent files list to keep track of uploaded/downloaded files may be added.  
+- Features like clipboard sharing and password-protected downloads could also be explored.  
+- We may also try to make the app feel more like a mobile app with PWA-style support.
 
 ---
 
