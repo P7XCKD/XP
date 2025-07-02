@@ -29,12 +29,7 @@ Most of the current file transfer solutions that work over LAN either lack prope
 ---
 
 ## 📌 Project Scope  
-Absolutely! Here's the 📌 Project Scope section rewritten in your college proposal format with a student-friendly tone, while still clearly separating core and optional features:
 
-
----
-
-📌 Project Scope
 
 For this project, we plan to focus mainly on building the core features first, and then, if time allows, we'll try to add a few optional enhancements to improve usability.
 
@@ -48,8 +43,7 @@ The app will be accessible from any device (laptop or phone) on the same LAN.
 
 A simple user interface will allow users to upload and download files easily.
 
-The project will focus on security, speed, and usability, especially in classroom or lab environments.
-
+The project will focus on security, speed, and usability.
 
 ⚙️ Optional Features (If Time Permits):
 
