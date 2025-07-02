@@ -11,12 +11,12 @@ Sharing files between devices on the same network is something we all do regular
 ---
 
 ## 🔎 Background and Context of the Project  
-Even today, people still depend on tools like pen drives to transfer files from one system to another. While that works, it’s not always efficient—pen drives can carry viruses, have limited storage, and are inconvenient when working with multiple systems. On the other hand, many modern file-sharing tools require internet access or account logins, which isn't always available or ideal. With this project, we aim to provide a simple and secure LAN-based alternative that doesn't rely on physical storage or internet connectivity.
+In day-to-day situations like classrooms, labs, or offices, file sharing is often done using basic tools such as pen drives or external hard drives. While these physical methods are familiar, they come with limitations—risk of malware, limited storage, and slower transfer speeds. On the flip side, modern tools like cloud drives or file-sharing apps usually require internet connectivity or user accounts, which can be inconvenient or restricted in certain environments. So, there's a need for a better way to share files offline that doesn't rely on hardware or internet.
 
 ---
 
 ## ❗ Problem Statement or Opportunity  
-There aren’t many easy-to-use and secure file transfer tools available that work entirely within a local network. A lot of existing LAN-sharing apps don’t provide encryption, and those that do often involve complicated setups. Our idea is to develop a simple, browser-based system that allows encrypted file transfer over LAN using HTTPS—without needing cloud services, extra software, or an internet connection.
+Most of the current file transfer solutions that work over LAN either lack proper encryption or involve complicated setup procedures. Tools that offer good security are often meant for advanced users, while simpler ones usually skip encryption entirely. This project addresses that gap by creating a secure, browser-accessible LAN-based file transfer system that is both easy to use and safe. It gives users a private, fast, and encrypted method to share files without needing the internet, third-party apps, or advanced configuration.
 
 ---
 
