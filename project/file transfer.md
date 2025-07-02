@@ -1,4 +1,5 @@
-# Domain : Networking
+# Domain : Networking (50%) Cybersecurity (30%) Web Development (20%)
+
 # 📁 Secure LAN-Based File Transfer & Chat System (Project Feasibility Report)
 
 ## 🧠 Project Summary
