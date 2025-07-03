@@ -13,7 +13,7 @@ Our system will use self-signed SSL certificates to ensure encrypted and safe fi
 
 Optional features like QR code access, LAN-based chat, or clipboard sharing can be added if time permits.
 
-In short, this project blends web development, cybersecurity, and networking to create a practical offline tool — ideal for controlled environments where speed, privacy, and ease of use really matter.
+In short, this project blends networking , cybersecurity, and   web development to create a practical offline tool — ideal for controlled environments where speed, privacy, and ease of use really matter.
 
 > The idea was inspired by my own current situation, where secure file sharing without internet became a need — and also by apps like FV File Explorer and LocalSend from the Play Store, which offer powerful offline capabilities.”
 
