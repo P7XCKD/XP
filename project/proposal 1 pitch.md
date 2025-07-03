@@ -1,5 +1,5 @@
 
-## Project Title: Secure LAN-Based File Transfer System Using HTTPS
+## English Version
 
 
 
@@ -18,5 +18,31 @@ In short, this is a balanced project which blends networking , cybersecurity, an
 > The idea was inspired by my own current situation, where secure file sharing without internet became a need — and also by apps like FV File Explorer and LocalSend from the Play Store, which offer powerful offline capabilities.”
 
 
+
+***
+
+## Hybrid version (Final)
+
+
+
+
+“We often transfer files in labs, classrooms, or even offices — but have you ever realized that the process you might be using can actually be frustrating?”
+
+Kuch log pen drives ka use karte hain — jo costly hoti hain, restricted storage deti hain, aur kabhi-kabhi corrupt ho jaati hain ya system ko risk me daal sakti hain. Cables bhi convenient option nahi hain — sab devices me port compatible nahi hota, aur use karna bhi messy ho sakta hai. Dusri taraf, Gmail ya Google Drive jaise tools se file bhejne ke liye sign-in karna padta hai — jo time-consuming hai aur shared systems pe logout na karne ka privacy risk bhi hota hai.
+
+Toh in sab hurdles ko solve karne ke liye, hum propose kar rahe hain ek Secure LAN-Based File Transfer System.
+
+Ye system pure local area network pe kaam karega, bina kisi internet ke. Built using Flask and Python, it allows users to access the tool via any browser and securely upload/download files. We’ll use self-signed SSL certificates to enable HTTPS encryption — ensuring private and safe transfers.
+
+Iska UI hoga responsive, mobile-friendly, aur simple to use — jise koi bhi user asaani se operate kar sakega. Aur agar time mila, toh hum QR-based access, LAN chat aur clipboard sync jaise additional features bhi add karne ka plan rakhte hain.
+
+In short, ye project combine karta hai networking, web development, and cybersecurity to deliver a practical, offline solution — perfect for situations jahan speed, security, aur ease of use sabse zyada important hai.
+
+> Aur honestly, is idea ki inspiration meri khud ki situation se aayi hai — jab mujhe khud urgently ek fast aur secure LAN sharing tool ki zarurat padi. Uske saath hi, FV File Explorer aur LocalSend jaise Play Store apps ne bhi mujhe inspire kiya ki main apna custom, browser-based version banaun — tailored for local needs.”
+
+
+
+
+---
 
 
