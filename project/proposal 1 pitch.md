@@ -33,6 +33,9 @@ Cables bhi convenient option nahi hain — use ke wires ko thik se sambhal na , 
 
 Dusri taraf, Gmail ya Google Drive jaise cloud based tools hai usme login ki dikkat rehti hai.. password dalo verification karo internet chaiye .... logout  karna bhul gaye toh privacy risk bhi hota hai.
 
+bluetooth ka bhi file transfer use karte hai lekin usme half duplex ka system hai aur speed bhi bahut kam hoti hai
+
+
 Toh in sab hurdles ko solve karne ke liye, hum propose kar rahe hain ek Secure LAN-Based File Transfer System.
 
 Ye system pure local area network pe kaam karega, bina kisi internet ke. Built using Flask and Python, it allows users to access the tool via any browser and securely upload/download files. We’ll use self-signed SSL certificates to enable HTTPS encryption — ensuring private and safe transfers.
