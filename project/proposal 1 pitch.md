@@ -27,7 +27,7 @@ In short, this is a balanced project which blends networking , cybersecurity, an
 Hum sab aksar files transfer karte hain labs, classrooms, ya offices mein - 
 
 sabke alag-alag tarike rehte hai 
-Kuch log pen drives ka use karte hain — jo costly ho sakti hain , usme limited restricted storage ki dikat ho sakti hai , ya file transfer ki speed mai limit hoti hai ..aur kabhi-kabhi corrupt ho jaati hain ya system ko risk me daal sakti hain.
+Kuch log pen drives ka use karte hain — jo costly ho sakti hain , usme bhi limited  storage ke restrictions hote hai , ya file transfer ki speed mai limit hoti hai ..kabhi kabhi file corrupt hone ke chances rehte hai
 
 
 
