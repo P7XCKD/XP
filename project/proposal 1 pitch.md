@@ -3,7 +3,7 @@
 
 
 
-“Sharing files in labs, classrooms, or offices often sounds simple — but in reality, it's full of friction.
+We often transfer files in labs, classrooms, or even offices — but have you ever realized that the process you might be using can actually be frustrating?
 
 Pen drives can be costly, easily corrupted, or pose security risks. Data cables aren’t always compatible or convenient. And logging into services like Gmail just to send a file can be time-consuming — or worse, lead to accidentally leaving accounts logged in.
 
@@ -24,9 +24,8 @@ In short, this is a balanced project which blends networking , cybersecurity, an
 ## Hybrid version (Final)
 
 
+Hum sab aksar files transfer karte hain labs, classrooms, ya offices mein - lekin kya aapne kabhi socha hai ki jis process ka use aap kar rahe ho, wo kabhi-kabhi kaafi frustrating ho sakta hai
 
-
-“We often transfer files in labs, classrooms, or even offices — but have you ever realized that the process you might be using can actually be frustrating?”
 
 Kuch log pen drives ka use karte hain — jo costly hoti hain, restricted storage deti hain, aur kabhi-kabhi corrupt ho jaati hain ya system ko risk me daal sakti hain. Cables bhi convenient option nahi hain — sab devices me port compatible nahi hota, aur use karna bhi messy ho sakta hai. Dusri taraf, Gmail ya Google Drive jaise tools se file bhejne ke liye sign-in karna padta hai — jo time-consuming hai aur shared systems pe logout na karne ka privacy risk bhi hota hai.
 
