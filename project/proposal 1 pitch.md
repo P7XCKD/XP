@@ -24,10 +24,14 @@ In short, this is a balanced project which blends networking , cybersecurity, an
 ## Hybrid version (Final)
 
 
-Hum sab aksar files transfer karte hain labs, classrooms, ya offices mein - lekin kya aapne kabhi socha hai ki jis process ka use aap kar rahe ho, wo kabhi-kabhi kaafi frustrating ho sakta hai
+Hum sab aksar files transfer karte hain labs, classrooms, ya offices mein - 
+
+sabke alag-alag tarike rehte hai 
+Kuch log pen drives ka use karte hain — jo costly ho sakti hain , usme limited restricted storage ki dikat ho sakti hai , ya file transfer ki speed mai limit hoti hai ..aur kabhi-kabhi corrupt ho jaati hain ya system ko risk me daal sakti hain.
 
 
-Kuch log pen drives ka use karte hain — jo costly hoti hain, restricted storage deti hain, aur kabhi-kabhi corrupt ho jaati hain ya system ko risk me daal sakti hain. Cables bhi convenient option nahi hain — sab devices me port compatible nahi hota, aur use karna bhi messy ho sakta hai. Dusri taraf, Gmail ya Google Drive jaise tools se file bhejne ke liye sign-in karna padta hai — jo time-consuming hai aur shared systems pe logout na karne ka privacy risk bhi hota hai.
+
+Cables bhi convenient option nahi hain — sab devices me port compatible nahi hota, aur use karna bhi messy ho sakta hai. Dusri taraf, Gmail ya Google Drive jaise tools se file bhejne ke liye sign-in karna padta hai — jo time-consuming hai aur shared systems pe logout na karne ka privacy risk bhi hota hai.
 
 Toh in sab hurdles ko solve karne ke liye, hum propose kar rahe hain ek Secure LAN-Based File Transfer System.
 
