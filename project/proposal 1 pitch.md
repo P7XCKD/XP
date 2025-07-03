@@ -31,7 +31,7 @@ Kuch log pen drives ka use karte hain — jo costly ho sakti hain , usme bhi lim
 
 Cables bhi convenient option nahi hain — use ke wires ko thik se sambhal na , mostly mera sath toh cable joh rehete hai voh tuth hi jate hai . 
 
-Dusri taraf, Gmail ya Google Drive jaise tools se file bhejne ke liye sign-in karna padta hai — jo time-consuming hai aur shared systems pe logout na karne ka privacy risk bhi hota hai.
+Dusri taraf, Gmail ya Google Drive jaise cloud based tools hai usme login ki dikkat rehti hai.. password dalo verification karo internet chaiye .... logout  karna bhul gaye toh privacy risk bhi hota hai.
 
 Toh in sab hurdles ko solve karne ke liye, hum propose kar rahe hain ek Secure LAN-Based File Transfer System.
 
