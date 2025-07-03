@@ -29,9 +29,9 @@ Hum sab aksar files transfer karte hain labs, classrooms, ya offices mein -
 sabke alag-alag tarike rehte hai 
 Kuch log pen drives ka use karte hain — jo costly ho sakti hain , usme bhi limited  storage ke restrictions hote hai , ya file transfer ki speed mai limit hoti hai ..kabhi kabhi file corrupt hone ke chances rehte hai
 
+Cables bhi convenient option nahi hain — use ke wires ko thik se sambhal na , mostly mera sath toh cable joh rehete hai voh tuth hi jate hai . 
 
-
-Cables bhi convenient option nahi hain — sab devices me port compatible nahi hota, aur use karna bhi messy ho sakta hai. Dusri taraf, Gmail ya Google Drive jaise tools se file bhejne ke liye sign-in karna padta hai — jo time-consuming hai aur shared systems pe logout na karne ka privacy risk bhi hota hai.
+Dusri taraf, Gmail ya Google Drive jaise tools se file bhejne ke liye sign-in karna padta hai — jo time-consuming hai aur shared systems pe logout na karne ka privacy risk bhi hota hai.
 
 Toh in sab hurdles ko solve karne ke liye, hum propose kar rahe hain ek Secure LAN-Based File Transfer System.
 
