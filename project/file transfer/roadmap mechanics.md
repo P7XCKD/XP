@@ -368,3 +368,117 @@ It’s **100% student-feasible**, and you won’t be reinventing the wheel — j
 | UI                          | Manual               | You write HTML/CSS/JS |
 | Upload progress             | Manual               | JS scripting (I’ll give template) |
 | QR code                     | Pre-built            | Use `qrcode` library |
+
+***
+Yes, you absolutely can use Flutter for the Android version while keeping Flask as your backend. This is a common full-stack approach where:
+
+Flutter handles the frontend (Android app UI)
+
+Flask acts as the backend server (running on LAN)
+
+
+
+---
+
+✅ How It Works
+
+Component	Role	Notes
+
+Flask	Hosts APIs and file chat backend	Hosted on a PC, Raspberry Pi, or even Android (via Termux or alternatives)
+Flutter	Android UI (app)	Makes HTTP requests to Flask, handles file upload/download, chat UI
+HTTPS (optional)	Secure communication	Flask server should expose HTTPS endpoint (even with self-signed cert)
+
+
+
+---
+
+🛠️ Integration Mechanics
+
+🧩 1. Use Flask for Backend APIs
+
+Expose endpoints like:
+
+/upload (POST): Receive files
+
+/download/<filename> (GET): Send files
+
+/files (GET): List available files
+
+/message (SocketIO or REST): Handle chat messages
+
+
+
+📱 2. Use Flutter http, dio, or web_socket_channel packages
+
+Use dio for advanced file upload with progress bar
+
+Use http for simple GET/POST API calls
+
+Use web_socket_channel to connect to Flask-SocketIO for real-time chat
+
+
+
+---
+
+🔐 3. HTTPS Setup for Flutter
+
+Since Android (and Flutter) requires HTTPS for production networking:
+
+You can either:
+
+Use self-signed SSL cert + trusted network config (dev setup)
+
+Or host Flask over HTTP temporarily with android:usesCleartextTraffic="true" in AndroidManifest.xml
+
+
+
+
+---
+
+🔁 Typical Request Flow
+
+graph LR
+A[Flutter App (Android)] -->|File Upload| B[Flask Server on LAN]
+A -->|Chat Socket| B
+B -->|Send File List| A
+A -->|Download File| B
+
+
+---
+
+🚦 Difficulty Rating
+
+Task	Difficulty	Notes
+
+Flutter UI (file picker, buttons, chat)	⭐⭐ Medium	Lots of libraries available
+Flutter-Flask API calls (HTTP/SocketIO)	⭐⭐ Medium	Straightforward with dio and web_socket_channel
+HTTPS support on Android	🔧 Medium/Hard	Need to handle self-signed certs or allow HTTP
+LAN IP communication	⭐⭐ Medium	Handle IP discovery via QR or static field
+
+
+
+---
+
+🧠 My Opinion – Should You Add This?
+
+Criteria	Verdict	Reason
+
+Feasible	✅ Yes	Clean separation of frontend/backend
+Time-efficient	⚠️ Maybe	Will increase scope, especially SSL config on mobile
+Adds project value	✅ Definitely	Demonstrates multi-platform integration
+For now (diploma scope)	❌ Not needed	Web frontend is enough; mobile app is bonus stretch goal
+
+
+
+---
+
+✅ Recommendation
+
+Don’t focus on Flutter app for now
+
+Stick to web-based UI accessible from Android browser over LAN (HTTPS)
+
+Add mobile app version as future enhancement or demo concept, not core milestone
+
+
+Would you like a Flutter client starter template that talks to Flask over LAN with file upload & chat support?
