@@ -193,3 +193,5 @@ You are **orchestrating** everything:
 It’s **100% student-feasible**, and you won’t be reinventing the wheel — just assembling it smartly.
 
 ---
+
+## note the current version will require laptop as host to use the application 
