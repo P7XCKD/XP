@@ -1,16 +1,17 @@
-# 📧 SecureMailGate – Project Structure
+# 📧 SecureMailGate – Project Structure (Updated)
 
 ## 🚀 Main Features (Core Functional Goals)
 
 These define the top-level functionalities your app must perform.
 
-| Main Feature               | Description                                                                 |
-|----------------------------|-----------------------------------------------------------------------------|
-| **1. Email Scanning & Filtering** | Analyze incoming/outgoing emails to detect threats like spam or phishing |
-| **2. Email Threat Classification** | Classify and flag spam, phishing, or spoofed emails using AI or rules    |
-| **3. Secure Delivery**         | Forward only verified/clean emails using secure SMTP                        |
-| **4. Logging & Reporting**     | Log all scanned email events and display them via a dashboard              |
-| **5. Rule-based Filtering**    | Apply admin-controlled rules to allow/block senders and patterns            |
+| Main Feature                   | Description                                                                 |
+|-------------------------------|-----------------------------------------------------------------------------|
+| **1. Email Scanning & Filtering**      | Analyze incoming/outgoing emails to detect threats like spam or phishing |
+| **2. Email Threat Classification**     | Classify and flag spam, phishing, or spoofed emails using ML-based techniques |
+| **3. Secure Delivery**                | Forward only verified/clean emails using secure SMTP                        |
+| **4. Logging & Reporting**            | Log all scanned email events and display them via a dashboard              |
+| **5. Rule-based Filtering**           | Apply admin-controlled rules to allow/block senders and patterns            |
+| **6. Attachment Scanning**           | Scan email attachments for malware or risky file types                      |
 
 ---
 
@@ -22,12 +23,12 @@ These modules support the implementation of the main features.
 - ✅ **Email Parsing** – Extract subject, body, headers, and attachments using Python
 - ✅ **Header Analysis** – Inspect SPF, DKIM, DMARC headers
 - ✅ **Blacklist/Whitelist Matching** – Allow/block based on known senders
-- 🔍 (Optional) **Attachment Scan** – Use VirusTotal API or block risky file types
 
 ### 📍 For Main Feature 2: Email Threat Classification
 - ✅ **Spam Detection** – Naive Bayes or keyword-based detection
-- ✅ **Phishing Detection** – Rule-based checks (link mismatch, suspicious keywords)
-- 🧠 (Optional) **ML-Based Phishing Detection** – NLP + Machine Learning model
+- 🧠 **ML-Based Phishing Detection** – NLP + Machine Learning model
+- 🛡️ **Malware Detection** – Detect common malware signatures in email body or links
+- 🚨 **Unauthorized Access Detection** – Detect suspicious senders or login anomalies
 - 🚨 **Alert System** – Tag suspicious emails with “[SECUREMAIL]” in subject
 
 ### 📍 For Main Feature 3: Secure Delivery
@@ -43,18 +44,18 @@ These modules support the implementation of the main features.
 - ✅ **Blacklist/Whitelist Logic** – Store in database or config
 - 🧩 (Optional) **Admin Rule Manager** – UI for managing filters and regex patterns
 
+### 📍 For Main Feature 6: Attachment Scanning
+- ✅ **File Type Filter** – Block risky files (e.g. `.exe`, `.js`)
+- ✅ **VirusTotal API Integration** – Scan attachments for known malware signatures
+
 ---
 
 ## 🌟 Optional Features (Bonus / Innovation)
-
-These aren’t mandatory but can greatly improve the project’s impact.
 
 | Optional Feature             | Description                                                              |
 |------------------------------|--------------------------------------------------------------------------|
 | 🔐 **Email Encryption**        | Encrypt/decrypt emails before forwarding                                 |
 | 🧾 **DLP Module**              | Regex scanning for PII (credit cards, passwords, etc.)                   |
-| 🦠 **Attachment Scanner**      | File type restriction or VirusTotal API integration                     |
-| 🧠 **ML-Based Phishing**       | NLP model for advanced phishing detection                               |
 | 🕹 **Quarantine Inbox**        | Store suspicious emails before final delivery                           |
 | 🚨 **Alert System**            | Mark suspicious subjects or notify admin                                |
 | 📊 **Weekly Reports**          | Auto-generate weekly summaries                                           |
@@ -75,8 +76,10 @@ SecureMailGate
 │
 ├── Main Feature: Threat Classification
 │   ├── Spam Filter (Naive Bayes)
-│   ├── Phishing Detector (rules)
-│   └── (Optional) ML-based Phishing Classifier
+│   ├── ML-based Phishing Classifier (NLP)
+│   ├── Malware Detector (body/link)
+│   ├── Unauthorized Access Detector
+│   └── Alert System (subject prefix)
 │
 ├── Main Feature: Secure Delivery
 │   ├── SMTP Forwarder
@@ -91,12 +94,14 @@ SecureMailGate
 │   ├── Blacklist/Whitelist Logic
 │   └── (Optional) Admin Rule Manager UI
 │
+├── Main Feature: Attachment Scanning
+│   ├── File Type Blocker
+│   └── VirusTotal Integration
+│
 └── Optional Features
-    ├── DLP Module
-    ├── Attachment Scanner (VirusTotal)
-    ├── Alert System (subject prefix)
-    ├── Browser Extension (real-time scanning)
-    └── IMAP Sync (auto-scan inbox)
+    ├── DLP Module (PII Scanner)
+    ├── Quarantine Inbox
+    ├── Alert System
+    ├── Browser Extension (webmail scan)
+    └── IMAP Sync (real-time inbox scan)
 ```
-
----
