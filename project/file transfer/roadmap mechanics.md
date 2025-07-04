@@ -194,4 +194,4 @@ It’s **100% student-feasible**, and you won’t be reinventing the wheel — j
 
 ---
 
-## note the current version will require laptop as host to use the application 
+## note the current version will require laptop acting as host to use the application 
