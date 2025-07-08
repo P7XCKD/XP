@@ -1,274 +1,376 @@
-Absolutely, here's your **expanded and detailed 16-week roadmap** for the project:
+Absolutely! Here's your **complete and updated 16-week roadmap** for the **Secure LAN-Based File Transfer & Chat System**, now with **NFC support (Android-only, fast connect only)** and a **cross-device compatibility test week added**.
 
 ***
 
-## ✅ **PROJECT OVERVIEW**
+## ✅ PROJECT OVERVIEW
 
--   **Name**: Secure LAN-Based File Transfer & Chat System
+-   **Title**: Secure LAN-Based File Transfer & Chat System
     
--   **Backend**: Flask (Python, hosted on PC/Laptop over LAN)
+-   **Type**: Offline Local Network (No Internet)
     
--   **Frontend Web**: HTML/CSS/JS + Flask/Jinja
+-   **Backend**: Flask (Python, HTTPS, runs on PC or Laptop)
     
--   **Mobile App**: Flutter (Client app communicating with Flask server)
+-   **Web Frontend**: HTML/CSS/JavaScript + Jinja (served by Flask)
     
--   **Connectivity**: Local network (Wi-Fi LAN or Hotspot)
+-   **Mobile App**: Flutter (Android client)
     
--   **No Internet required**
+-   **Connection**: Wi-Fi LAN / Hotspot
     
--   **No NFC used**
+-   **Extras**:
     
+    -   ✅ QR Code Support (connect to server)
+        
+    -   ✅ NFC Support (Android-only, for fast connect—not for file transfer)
+        
+    -   ❌ No cloud or online dependency
+        
 
 ***
 
-## 📅 **DETAILED ROADMAP – WEEK BY WEEK**
+## 📅 DETAILED 16-WEEK ROADMAP
 
 ***
 
-### 🟩 PHASE 1: Web-Based App (Flask) – **Weeks 1 to 5**
+### 🟩 PHASE 1: Web-Based App (Flask) – Weeks 1 to 5
+
+***
 
 #### **Week 1: Flask Server Setup + HTTPS + Basic Web UI**
 
--   Setup Flask project folder structure
+-   Initialize Flask project with folder structure (`/routes`, `/static`, `/templates`, `/uploads`)
     
--   Implement self-signed SSL certificate (for HTTPS over LAN)
+-   Implement HTTPS using self-signed SSL certificate
     
--   Create base HTML templates using Jinja2
+-   Create Jinja-based base templates
     
--   Setup routing for:
+-   Add routing:
     
-    -   `/` Home page
+    -   `/` (Home)
         
-    -   `/upload`, `/download`, `/clipboard`
+    -   `/upload`
         
--   Test server over LAN using device IP (e.g., `https://192.168.1.5:5000`)
-    
--   Verify secure LAN access (HTTPS) from other devices
+    -   `/download`
+        
+    -   `/clipboard`
+        
+    -   `/connect`
+        
+-   Test secure LAN access (e.g., `https://192.168.0.x:5000`) from other devices
     
 
-#### **Week 2: File Upload/Download System**
+***
 
--   Implement:
-    
-    -   Secure file upload form (validate size/extensions)
-        
-    -   File storage system (with directory structure)
-        
-    -   File download list with download links
-        
--   Add real-time progress bar (AJAX)
-    
--   Add simple file logs (who uploaded/when)
-    
+#### **Week 2: Secure File Upload/Download**
 
-#### **Week 3: Clipboard Sharing + QR Code Connect**
-
--   Add Flask route to receive/send clipboard text
+-   File upload with:
     
--   Implement JavaScript for clipboard access (via LAN)
+    -   Extension whitelist
+        
+    -   Size limits
+        
+    -   Secure storage folders
+        
+-   File download UI with metadata (filename, size, time)
     
--   Add QR code generation (embed server IP + port + metadata)
+-   Implement upload/download progress indicators (AJAX)
     
--   Mobile devices scan QR to auto-connect
-    
--   Security validation for shared text
+-   File action logs (timestamp, device name/IP)
     
 
-#### **Week 4: Web UI Polish + IP Handling**
+***
 
--   Refactor UI:
+#### **Week 3: Clipboard Share + QR Connect**
+
+-   Create clipboard sharing API (send/receive)
     
-    -   Clean, responsive design
-        
-    -   Mobile view compatibility
-        
--   Auto-fetch device IP for QR link
+-   Add JavaScript clipboard support (copy/paste)
     
--   Improve error handling:
+-   Generate QR code containing:
     
-    -   File type blocked
+    -   Server IP & port
         
-    -   Clipboard timeout
+    -   Optional: Connection metadata
         
--   Minor security validations (max size, filename sanitization)
+-   Android devices can scan to auto-connect to Flask app
     
 
-#### **Week 5: Optimization for Web App**
+***
+
+#### **Week 4: UI Polish + NFC + Error Handling**
+
+-   Responsive web UI design (mobile-first)
+    
+-   Integrate **Web NFC (where supported)** to emulate fast connect
+    
+    -   Fallback: QR always available
+        
+-   Show warnings if:
+    
+    -   File is too large
+        
+    -   Clipboard expired
+        
+    -   Device not on same LAN
+        
+-   Show server IP and status on web page
+    
+
+***
+
+#### **Week 5: Web App Optimization**
 
 -   Optimize upload/download performance
     
--   Folder cleanup, remove test routes
+-   Clean code and remove dummy/test routes
     
--   Add logs of shared content (clipboard or files)
+-   Improve mobile support (touch-friendly buttons, better layout)
     
--   Prepare documentation for web app
-    
--   Final browser/mobile testing across devices
+-   Finalize folder permissions and basic security
     
 
 ***
 
-### 🟧 PHASE 2: Android App (Flutter) – **Weeks 6 to 10**
+#### **✅ Week 5.5: Cross-Device Compatibility Testing**
 
-#### **Week 6: Flutter Project Setup + Basic LAN Communication**
+🔍 Ensure all functionality works between:
 
--   Initialize Flutter app with proper state management (e.g., `provider`)
+-   PC ↔ Android (via browser)
     
--   Set up HTTP & WebSocket packages (`http`, `web_socket_channel`)
+-   PC ↔ PC
     
--   Add permission handling (storage, LAN)
-    
--   Test connecting to Flask server from Android
-    
--   Fetch file list and clipboard from server
+-   Android ↔ Android (browser)
     
 
-#### **Week 7: File Transfer – Upload & Download**
+✅ Test:
 
--   Design file browser UI in Flutter
+-   HTTPS compatibility on Chrome, Firefox, Safari
     
--   File download implementation with progress bar
+-   Clipboard sharing and file handling
     
--   File upload implementation via file picker
+-   QR & NFC quick connect reliability
     
--   LAN address input + QR code scanner for connection
-    
--   File name/size validations
+-   UI responsiveness on multiple screen sizes
     
 
-#### **Week 8: Clipboard Sharing + QR Connect**
+***
 
--   UI for clipboard sharing (send & receive)
+### 🟧 PHASE 2: Android App (Flutter) – Weeks 6 to 10
+
+***
+
+#### **Week 6: Flutter App Setup + Server Connection**
+
+-   Setup Flutter project (`provider` or `riverpod` for state management)
     
--   Integrate mobile camera to scan QR code
+-   Add packages:
     
--   Extract IP & port from QR and auto-connect
+    -   `http`, `qr_code_scanner`, `nfc_manager`, `dio`
+        
+-   Build connection input UI (manual IP entry, QR/NFC scan)
     
--   Background polling for clipboard updates (optional)
+-   Test HTTP GET/POST to Flask server
     
+-   Show server status & connection status in UI
+    
+
+***
+
+#### **Week 7: File Upload/Download**
+
+-   File picker & file list UI
+    
+-   Upload file via HTTP with progress bar
+    
+-   Download and save file with permission handling
+    
+-   Display filename, size, upload time
+    
+-   Validate selected file before sending
+    
+
+***
+
+#### **Week 8: Clipboard + QR/NFC Connect**
+
+-   UI for clipboard text share (send/receive)
+    
+-   QR code scanner to auto-fill IP/port and connect
+    
+-   NFC read tag (server IP + port), then connect
+    
+-   Optional: background polling for clipboard changes
+    
+
+***
 
 #### **Week 9: UI Polish + Error Handling**
 
--   Refactor all screens (Home, Transfer, Clipboard)
+-   Improve animations, transitions, loading states
     
--   Proper error messages for:
+-   Error handling for:
     
-    -   Connection issues
+    -   Server unreachable
+        
+    -   Invalid IP
         
     -   File not found
         
-    -   Large files
+    -   Clipboard not available
         
--   Add retry logic, refresh file list
+-   Retry logic and file list refresh
     
--   Show server status and device IP on app
-    
-
-#### **Week 10: Mobile Performance Tuning**
-
--   Optimize file I/O speed and thread usage
-    
--   Improve QR scanning UI/UX
-    
--   Enhance animations/transitions
-    
--   Reduce battery usage on background file fetches
+-   Dynamic theming or basic dark mode
     
 
 ***
 
-### 🟦 PHASE 3: Optional Features (Highly Recommended) – **Weeks 11 to 14**
+#### **Week 10: Performance Tuning**
 
-#### **Week 11: LAN Chat Feature (Text-only)**
-
--   Add chat room page to Flask (WebSocket-based)
+-   Optimize thread usage and file I/O
     
--   Add Flutter chat UI (send/receive via WebSocket)
+-   Minimize battery use for background tasks
     
--   Usernames per device (e.g., Android-1, PC-1)
+-   Improve QR/NFC UX (faster scanning, UI feedback)
     
--   Basic history log
-    
-
-#### **Week 12: Bulk Upload/Download + Drag Drop UI**
-
--   Web: Allow multiple file selection via drag-drop
-    
--   Android: Allow selecting multiple files for upload
-    
--   Show progress individually for each file
-    
-
-#### **Week 13: Advanced QR Code Modes**
-
--   Encode file previews (name, size) in QR
-    
--   Encode clipboard content preview for secure viewing
-    
--   Display QR in web for “clipboard + file combo share”
-    
-
-#### **Week 14: Optional File Encryption**
-
--   Add option to encrypt file before sending (AES)
-    
--   Decrypt on receiver side after download
-    
--   Password or key exchange over LAN or QR
+-   Polish final Android UI for demonstration
     
 
 ***
 
-### 🟨 PHASE 4: Finalizing & Submission – **Weeks 15 to 16**
+### 🟦 PHASE 3: Optional Features (Advanced Add-ons) – Weeks 11 to 14
 
-#### **Week 15: Final Optimization & Testing**
+***
 
--   Test full workflow across:
+#### **Week 11: LAN Chat (Text Messaging)**
+
+-   Flask WebSocket setup for real-time messaging
+    
+-   Chat UI for Web and Flutter
+    
+-   Device-based usernames
+    
+-   Basic message log (JSON or file-based)
+    
+-   Chat encryption (optional, basic)
+    
+
+***
+
+#### **Week 12: Bulk Upload/Download**
+
+-   Web: drag-drop multiple file upload
+    
+-   Android: multi-file selection & upload
+    
+-   Show multiple progress bars (individual files)
+    
+-   Parallel file transfer or queuing logic
+    
+
+***
+
+#### **Week 13: Smart QR/NFC Modes**
+
+-   QR/NFC contains:
+    
+    -   Server IP, Port
+        
+    -   Timestamp
+        
+    -   Device type (optional)
+        
+-   Preview QR/NFC data before using
+    
+-   Show QR for clipboard+file combo metadata
+    
+-   Export/share server QR as image or link
+    
+
+***
+
+#### **Week 14: File Encryption**
+
+-   Add AES encryption before upload
+    
+-   Store encrypted file on server
+    
+-   Key/password exchange via clipboard or QR
+    
+-   Decrypt file after download (Android or PC)
+    
+-   Option to skip encryption if not needed
+    
+
+***
+
+### 🟨 PHASE 4: Final Touches & Submission – Weeks 15 to 16
+
+***
+
+#### **Week 15: Testing, Bug Fixes, Demo Prep**
+
+-   Test on:
     
     -   PC ↔ Android
         
-    -   Android ↔ Android (via Web)
+    -   Android ↔ Android
         
--   Final UI improvements
+    -   Different browsers and devices
+        
+-   Fix:
     
--   Cross-browser testing for web version
-    
--   Logs cleanup, directory security
-    
-
-#### **Week 16: Documentation & Final Submission**
-
--   Final project documentation (code + report + ER diagram)
-    
--   Make video demo with 2 Androids + PC
-    
--   ZIP source code with README + user guide
-    
--   Submit final report & working app
+    -   File path bugs
+        
+    -   Clipboard timeouts
+        
+    -   QR/NFC misreads
+        
+-   Prepare demo scripts & final UI flow
     
 
 ***
 
-## ✅ Final Architecture Summary
+#### **Week 16: Documentation + Final Submission**
 
-| Component | Tech | Host |
+-   Project report (overview, tech stack, diagrams, logs)
+    
+-   README + Setup guide
+    
+-   Demo video:
+    
+    -   PC + 2 Androids
+        
+    -   Show file transfer, clipboard, QR, NFC
+        
+-   Zip code with documentation and database/logs
+    
+-   Submission-ready folder with screenshots & video
+    
+
+***
+
+## ✅ FINAL ARCHITECTURE SUMMARY
+
+| Component | Technology | Hosted On |
 | --- | --- | --- |
-| Flask Server | Python + WebSockets + HTTPS | PC/Laptop over LAN |
-| Web App | HTML/CSS/JS (Jinja templates) | Access via browser |
-| Android App | Flutter | Accesses Flask server over LAN |
-| Storage | Flask manages uploaded/downloaded files | Server-side |
+| Backend Server | Flask + HTTPS + WebSockets | PC or Laptop (LAN) |
+| Web App | HTML + CSS + JS + Jinja | Served by Flask |
+| Android Client | Flutter App (HTTP + QR/NFC) | Android device |
+| QR Support | `qrcode` in Flask + Scanner | Web & Mobile |
+| NFC Support | `nfc_manager` (read/write tags) | Android only |
+| File System | Flask-managed uploads/downloads | PC (server-side only) |
 
 ***
 
-Let me know if you'd like:
+Would you like help with:
 
--   Folder structure breakdown
+-   🔧 Folder structure suggestion (Flask + Flutter)?
     
--   API routes and parameters list
+-   🔁 API route list with request/response formats?
     
--   QR data format suggestions
+-   📲 QR/NFC data formats?
     
--   Chat or clipboard architecture diagram
+-   🔒 Security plan without overcomplication?
     
 
-Ready to proceed to the next step when you are.
+Just let me know and we’ll continue!
