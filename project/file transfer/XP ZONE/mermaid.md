@@ -1,26 +1,17 @@
 ```mermaid
-flowchart TB
-    subgraph Android_Client [Android Client - Flutter App]
-        A1[UI for Messaging and File Transfer]
-        A2[QR or NFC Device Pairing]
-        A3[WebSocket Communication Module]
-    end
+graph LR
+    A[Device A<br>PC or Android<br><ul><li>Runs Flask backend</li><li>Termux on Android</li></ul>] 
+    B[Device B<br>PC or Android<br><ul><li>Browser Access</li></ul>]
+    LAN[Local Area Network<br>Wi-Fi or Hotspot]
+    QR[QR Code or IP Info]
+    Scanner[QR Code Scanner]
 
-    subgraph Web_Browser_Client [Web Browser Client]
-        W1[Browser UI for Messaging and Files]
-        W2[Clipboard and File Sharing]
-        W3[WebSocket Communication Module]
-    end
+    A -- LAN connection --> LAN
+    B -- LAN connection --> LAN
 
-    subgraph Flask_Backend [Flask Backend Server]
-        B1[Serve Web Interface]
-        B2[Handle WebSocket Connections]
-        B3[Encrypted Message and File Router]
-        B4[QR and NFC Session Management]
-    end
+    A -- Shares --> QR
+    B -- Scans --> Scanner
 
-    Android_Client -->|WebSocket over LAN| Flask_Backend
-    Web_Browser_Client -->|WebSocket over LAN| Flask_Backend
-
+    QR -.-> Scanner
 
 ```
