@@ -4,10 +4,9 @@
 
 
 
+flowchart LR
 
-flowchart TD
-
-  %% INITIATION GROUP (Top Right)
+  %% INITIATION GROUP
   subgraph INITIATION [Server Initialization]
     direction TB
     A1[Start Flask server or Launch app]
@@ -15,7 +14,7 @@ flowchart TD
     A1 --> A2
   end
 
-  %% USER CONNECTION GROUP (Center Left)
+  %% USER CONNECTION GROUP
   subgraph CONNECTION [User Connection]
     direction TB
     B1[User opens browser]
@@ -25,9 +24,11 @@ flowchart TD
     B1 --> B2 --> B3 --> B4
   end
 
-  %% Final Arrow to Test Box
+  %% Flow connections
   A2 --> B1
   B4 --> T1[Test]
+
+
 
 
 
