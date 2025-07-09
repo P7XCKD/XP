@@ -25,7 +25,7 @@ flowchart LR
 
   %% Flow connections
   A2 --> B1
-  B4 --> T1((Test))
+  B4 --> T1((dashboard))
 
 
 
