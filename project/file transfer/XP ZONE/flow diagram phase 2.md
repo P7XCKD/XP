@@ -1,9 +1,11 @@
 ```mermaid
-
 flowchart LR
 
   %% START NODE OUTSIDE ALL GROUPS
+  %% Initial Dashboard Entry
   A0((Dashboard))
+  %% Dashboard return node
+  A1((Dashboard))
 
   %% DASHBOARD GROUP
   subgraph DASHBOARD_GROUP [Dashboard Display]
@@ -30,9 +32,9 @@ flowchart LR
     D1[Process and route files]
     D2[Broadcast chat messages]
     D3[Broadcast clipboard data]
-    C1 --> D1 --> B1
-    C2 --> D2 --> B1
-    C3 --> D3 --> B1
+    C1 --> D1 --> A1
+    C2 --> D2 --> A1
+    C3 --> D3 --> A1
   end
 
   %% SESSION TERMINATION GROUP
@@ -45,7 +47,6 @@ flowchart LR
     E1 -->|Yes| E2 --> E3
     E1 -->|No| B1
   end
-
 
 
 
