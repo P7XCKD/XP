@@ -66,7 +66,7 @@ flowchart TB
   C1((User Connection))
 
   %% USER CONNECTION GROUP (with subgroup name)
-  subgraph CONNECTION [User Connection]
+  subgraph CONNECTION [ ]
     direction TB
     B1[User opens browser] --> B3[Connect via URL or QR]
     B3 --> B2[View connection info page]
