@@ -45,8 +45,9 @@ flowchart LR
     E3[End]
     B1 --> E1
     E1 -->|Yes| E2 --> E3
-    E1 -->|No| B1
+    E1 -->|No| A1
   end
+
 
 
 
