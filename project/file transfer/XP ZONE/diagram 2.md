@@ -2,43 +2,65 @@
 
 
 
-flowchart LR
-  subgraph INIT [Initialization]
-    S[Start Flask server / Launch app] --> I[Server initialization]
+flowchart TD
+  %% INITIATION
+  subgraph INITIATION
+    A[Start Flask server or Launch app]
+    B[Server Initialization]
+    A --> B
   end
 
-  subgraph CONNECT [User Connection]
-    I --> A[Open browser]
-    A --> B[Access connection info page]
-    B --> C[Connect via URL or QR code]
-    C --> D[Session established]
+  %% USER CONNECTION
+  subgraph CONNECTION
+    C[User opens browser]
+    D[View connection info page]
+    E[Connect via URL or QR code]
+    F[Session Established]
+    B --> C
+    C --> D
+    D --> E
+    E --> F
   end
 
-  subgraph DASHBOARD [Dashboard]
-    D --> E[Show dashboard]
-    E --> F{User uses features}
-    F --> G[File transfer]
-    F --> H[Chat messaging]
-    F --> I1[Clipboard sharing]
+  %% DASHBOARD
+  subgraph DASHBOARD
+    G[Display Dashboard]
+    H{Select Feature}
+    F --> G
+    G --> H
   end
 
-  subgraph SERVER [Server Handling]
-    G --> J[Process files]
-    H --> K[Broadcast chat]
-    I1 --> L[Broadcast clipboard]
-
-    J --> E
-    K --> E
-    L --> E
+  %% FEATURES
+  subgraph FEATURES
+    I[File Transfer]
+    J[Chat Messaging]
+    K[Clipboard Sharing]
+    H --> I
+    H --> J
+    H --> K
   end
 
-  subgraph SESSION [Session End]
-    E --> M{End session?}
-    M -->|Yes| N[Disconnect]
-    N --> O[Clean up]
-    O --> P[End]
-    M -->|No| E
+  %% SERVER PROCESSING
+  subgraph SERVER
+    I1[Process & route files]
+    J1[Broadcast chat]
+    K1[Broadcast clipboard]
+    I --> I1 --> G
+    J --> J1 --> G
+    K --> K1 --> G
   end
+
+  %% SESSION TERMINATION
+  subgraph TERMINATION
+    L{End Session?}
+    M[Disconnect from server]
+    N[Clean up session]
+    O[End]
+    G --> L
+    L -->|Yes| M --> N --> O
+    L -->|No| G
+  end
+
 
 
 
