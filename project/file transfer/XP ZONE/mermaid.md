@@ -1,20 +1,23 @@
 ```mermaid
 flowchart TD
-    UserDevice[User Device Browser]
-    ScanQR[Scan QR Code]
-    ViewLink[View Access Link]
-    ConnectServer[Connect to Flask Server]
-    FlaskBackend[Flask Backend on PC or Termux on Android]
-    LAN[Local Area Network]
+    U1[1 Flask Server PC or Termux Android]
+    LAN2[2 Local Area Network Wi-Fi or Hotspot]
+    D3[3 User Device Browser]
+    QR4[4 Scan QR Code]
+    L5[5 View Access Link]
+    C6[6 Connect to Flask Server]
+    F7[7 File Transfer and Messaging]
 
-    UserDevice --> ScanQR
-    UserDevice --> ViewLink
-    ScanQR --> ConnectServer
-    ViewLink --> ConnectServer
-    ConnectServer --> LAN
-    LAN --> FlaskBackend
-    FlaskBackend --> LAN
-    LAN --> UserDevice
+    U1 --> LAN2
+    LAN2 --> D3
+    D3 --> QR4
+    D3 --> L5
+    QR4 --> C6
+    L5 --> C6
+    C6 --> F7
+    F7 <--> U1
+
+
 
 
 ```
