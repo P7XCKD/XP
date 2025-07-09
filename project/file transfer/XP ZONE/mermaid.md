@@ -6,33 +6,25 @@ flowchart TD
   C1 --> D[Connect to Flask server]
   C2 --> D
   D --> E[Session established]
-  E --> F[Display dashboard with options]
-  F --> G{User selects action}
-  G -->|Upload file| H[File uploaded to server]
-  G -->|Download file| I[Request file from server]
-  G -->|Send message| J[Send chat message]
-  G -->|Receive message| K[Receive chat message]
-  G -->|Share clipboard| L[Send clipboard data]
-  G -->|Receive clipboard| M[Receive clipboard data]
-  
-  H --> N[Server processes file]
-  I --> N
-  J --> O[Server broadcasts message to peers]
-  K --> P[Display message on UI]
-  L --> Q[Server broadcasts clipboard data]
-  M --> R[Update clipboard on UI]
+  E --> F[Display dashboard with communication features]
+  F --> G{User uses features}
+  G --> H[File transfer]
+  G --> I[Chat messaging]
+  G --> J[Clipboard sharing]
 
-  N --> S[Notify sender and receivers]
-  S --> F
-  O --> F
-  Q --> F
-  P --> F
-  R --> F
+  H --> K[Server processes and routes files]
+  I --> L[Server broadcasts chat messages]
+  J --> M[Server broadcasts clipboard data]
 
-  F --> T{User ends session?}
-  T -->|Yes| U[Disconnect from server]
-  U --> V[Clean up session]
-  V --> W[End]
-  T -->|No| F
+  K --> F
+  L --> F
+  M --> F
+
+  F --> N{User ends session?}
+  N -->|Yes| O[Disconnect from server]
+  O --> P[Clean up session]
+  P --> Q[End]
+  N -->|No| F
+
 
 ```
