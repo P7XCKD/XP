@@ -60,14 +60,14 @@ flowchart LR
 ```mermaid
 
 
-flowchart LR
+flowchart TB
 
   %% Starting point as a circle
   C1((User Connection))
 
   %% USER CONNECTION GROUP (with subgroup name)
   subgraph CONNECTION [User Connection]
-    direction LR
+    direction TB
     B1[User opens browser] --> B3[Connect via URL or QR]
     B3 --> B2[View connection info page]
     B2 --> B4[Session Established]
@@ -79,6 +79,7 @@ flowchart LR
   %% Flow connections
   C1 --> B1
   B4 --> T1
+
 
 
 
