@@ -1,6 +1,6 @@
 ```mermaid
 flowchart TD
-  S[Start Flask server / Launch app] --> I[Server initialization\n- Listen on LAN IP & Port\n- Generate URL & QR code]
+  S[Start Flask server / Launch app] --> I[Server initialization]
   I --> A[User opens browser on device]
   A --> B[Access connection info page]
   B --> C[Connect to Flask server via URL or QR code]
