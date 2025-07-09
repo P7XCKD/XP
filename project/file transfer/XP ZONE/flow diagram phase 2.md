@@ -1,6 +1,6 @@
 ```mermaid
 
-flowchart TD
+flowchart LR
 
   %% START NODE OUTSIDE ALL GROUPS
   A0((Dashboard))
@@ -15,7 +15,7 @@ flowchart TD
 
   %% FEATURES GROUP
   subgraph FEATURES [Communication Features]
-    direction LR
+    direction TB
     C1[File Transfer]
     C2[Chat Messaging]
     C3[Clipboard Sharing]
@@ -45,6 +45,7 @@ flowchart TD
     E1 -->|Yes| E2 --> E3
     E1 -->|No| B1
   end
+
 
 
 
