@@ -1,15 +1,15 @@
 ```mermaid
 flowchart TD
 
-  %% START FROM DASHBOARD DIRECTLY
-  A1[Open App - Starts at Dashboard]
+  %% START NODE AS CIRCLE OUTSIDE GROUPS
+  Start((Dashboard))
 
   %% DASHBOARD GROUP
-  subgraph DASHBOARD [Dashboard ]
+  subgraph DASHBOARD [Dashboard Display]
     direction TB
     B1[Display dashboard with options]
     B2{Select Feature}
-    A1 --> B1 --> B2
+    Start --> B1 --> B2
   end
 
   %% FEATURES GROUP
@@ -44,5 +44,6 @@ flowchart TD
     E1 -->|Yes| E2 --> E3
     E1 -->|No| B1
   end
+
 
 ```
