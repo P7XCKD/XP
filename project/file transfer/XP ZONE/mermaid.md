@@ -3,7 +3,6 @@
 
 
 
-
 flowchart LR
 
   %% INITIATION GROUP
@@ -26,7 +25,8 @@ flowchart LR
 
   %% Flow connections
   A2 --> B1
-  B4 --> T1[Test]
+  B4 --> T1((Test))
+
 
 
 
