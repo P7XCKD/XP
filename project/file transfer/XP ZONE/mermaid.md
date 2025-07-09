@@ -2,7 +2,6 @@
 
 
 
-
 flowchart LR
 
   %% INITIATION GROUP
@@ -23,9 +22,19 @@ flowchart LR
     B1 --> B2 --> B3 --> B4
   end
 
+  %% WEB CONNECTION GROUP (2x2 Layout)
+  subgraph WEBCONN [Web Connection]
+    direction LR
+    W1[Display QR Code] --> W3[Copy to Clipboard]
+    W2[Show Connect URL] --> W4[Scan via Camera]
+  end
+
   %% Flow connections
   A2 --> B1
-  B4 --> T1((dashboard))
+  B3 --> W1
+  B3 --> W2
+  B4 --> T1((Dashboard))
+
 
 
 
