@@ -3,6 +3,8 @@ flowchart TD
     FlaskServer[Flask Server PC or Termux Android]
     LAN[Local Area Network Wi-Fi or Hotspot]
     UserDevice[User Device Browser]
+    Decision{Scan QR Code 
+or View Link}
     ScanQR[Scan QR Code]
     ViewLink[View Access Link]
     Connect[Connect to Flask Server]
@@ -10,13 +12,13 @@ flowchart TD
 
     FlaskServer --> LAN
     LAN --> UserDevice
-    UserDevice --> ScanQR
-    UserDevice --> ViewLink
+    UserDevice --> Decision
+    Decision --> ScanQR
+    Decision --> ViewLink
     ScanQR --> Connect
     ViewLink --> Connect
     Connect --> FileTransfer
     FileTransfer <--> FlaskServer
-
 
 
 ```
