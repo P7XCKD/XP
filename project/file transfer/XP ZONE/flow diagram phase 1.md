@@ -31,3 +31,28 @@ flowchart LR
 
 
 ```
+
+***
+
+
+```mermaid
+flowchart LR
+
+  %% INITIATION GROUP
+  subgraph INITIATION [Server Initialization]
+    direction TB
+    A1[Start Flask server or Launch app]
+    A2[Initialize Flask server]
+    A1 --> A2
+  end
+
+  %% USER CONNECTION PLACEHOLDER CIRCLE
+
+  C1((User Connection))  
+
+  %% Flow connections
+  A2 --> C1
+ 
+
+
+```
