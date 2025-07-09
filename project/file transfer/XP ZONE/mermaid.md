@@ -1,17 +1,20 @@
 ```mermaid
-graph LR
-    A[Device A<br>PC or Android<br><ul><li>Runs Flask backend</li><li>Termux on Android</li></ul>] 
-    B[Device B<br>PC or Android<br><ul><li>Browser Access</li></ul>]
-    LAN[Local Area Network<br>Wi-Fi or Hotspot]
-    QR[QR Code or IP Info]
-    Scanner[QR Code Scanner]
+flowchart TD
+    UserDevice[User Device Browser]
+    ScanQR[Scan QR Code]
+    ViewLink[View Access Link]
+    ConnectServer[Connect to Flask Server]
+    FlaskBackend[Flask Backend on PC or Termux on Android]
+    LAN[Local Area Network]
 
-    A -- LAN connection --> LAN
-    B -- LAN connection --> LAN
+    UserDevice --> ScanQR
+    UserDevice --> ViewLink
+    ScanQR --> ConnectServer
+    ViewLink --> ConnectServer
+    ConnectServer --> LAN
+    LAN --> FlaskBackend
+    FlaskBackend --> LAN
+    LAN --> UserDevice
 
-    A -- Shares --> QR
-    B -- Scans --> Scanner
-
-    QR -.-> Scanner
 
 ```
