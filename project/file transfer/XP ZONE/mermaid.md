@@ -1,30 +1,28 @@
 ```mermaid
 flowchart TD
   A[User opens browser on device] --> B[Access connection info page]
-  B --> C1[Manually enter displayed URL]
-  B --> C2[Scan QR code]
-  C1 --> D[Connect to Flask server]
-  C2 --> D
-  D --> E[Session established]
-  E --> F[Display dashboard with communication features]
-  F --> G{User uses features}
-  G --> H[File transfer]
-  G --> I[Chat messaging]
-  G --> J[Clipboard sharing]
+  B --> C[Connect to Flask server via URL or QR code]
+  C --> D[Session established]
+  D --> E[Display dashboard with communication features]
+  E --> F{User uses features}
+  F --> G[File transfer]
+  F --> H[Chat messaging]
+  F --> I[Clipboard sharing]
 
-  H --> K[Server processes and routes files]
-  I --> L[Server broadcasts chat messages]
-  J --> M[Server broadcasts clipboard data]
+  G --> J[Server processes and routes files]
+  H --> K[Server broadcasts chat messages]
+  I --> L[Server broadcasts clipboard data]
 
-  K --> F
-  L --> F
-  M --> F
+  J --> E
+  K --> E
+  L --> E
 
-  F --> N{User ends session?}
-  N -->|Yes| O[Disconnect from server]
-  O --> P[Clean up session]
-  P --> Q[End]
-  N -->|No| F
+  E --> M{User ends session?}
+  M -->|Yes| N[Disconnect from server]
+  N --> O[Clean up session]
+  O --> P[End]
+  M -->|No| E
+
 
 
 ```
