@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart LR
 
   %% INITIATION GROUP
@@ -10,19 +9,20 @@ flowchart LR
     A1 --> A2
   end
 
-  %% USER CONNECTION GROUP (2×2 grid, linear flow)
+  %% USER CONNECTION GROUP (Linear flow)
   subgraph CONNECTION [User Connection]
-    direction LR
-    B1[User opens browser] --> B3[Connect via URL or QR]
-    B3 --> B2[View connection info page]
-    B2 --> B4[Session Established]
+    direction TB
+    B1[User opens browser]
+    B2[View connection info page]
+    B3[Connect via URL or QR]
+    B4[Session Established]
+    B5((Dashboard))
+    
+    B1 --> B2 --> B3 --> B4 --> B5
   end
 
-  %% Flow connections
+  %% Flow connection from server init to browser access
   A2 --> B1
-  B4 --> T1((Dashboard))
-
-
 
 
 
