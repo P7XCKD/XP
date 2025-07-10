@@ -1,8 +1,6 @@
 ## ✅ PROJECT OVERVIEW
-## ✅ OVERVIEW
 
-
-
+***
 
 -   **Title**: Secure LAN-Based File Transfer & Chat System
     
@@ -23,341 +21,248 @@
     -   Headless Flask server runs in Termux
         
     -   Access via browser (Chrome/Firefox)
-
-    
+        
 -   **Control (Android)**: Via Termux + Shortcuts (MacroDroid / Quick Launch)
     
 -   **Cross-device**: Android ↔ Android / PC ↔ Android / PC ↔ PC (browser-based)
     
 -   **No Flutter app**, no cloud, **pure local web app**
     
-        
 -   **Extras**:
     
     -   ✅ QR Code support for connection info
         
- 
-        
     -   ✅ Cross-device compatible UI
         
 
-***
-
-## 📅 UPDATED 16-WEEK ROADMAP
+## 🗓️ UPDATED 16-WEEK ROADMAP WITH GUI & TESTING PHASES
 
 ***
 
 ### 🟩 PHASE 1: Core Flask App (Web UI & Backend) – Weeks 1 to 5
 
-***
-
 #### **Week 1: Flask Server Core Setup**
 
--   Create Flask project with folder structure:
+-   Create Flask folder structure: `/routes`, `/static`, `/templates`, `/uploads`, `/logs`
     
-    -   `/routes`, `/static`, `/templates`, `/uploads`, `/logs`
-        
--   Implement HTTP + optional HTTPS with self-signed certificate
+-   Implement HTTP + optional HTTPS (OpenSSL self-signed)
     
--   Base routes:
+-   Add routes: `/`, `/upload`, `/download`, `/clipboard`, `/connect`
     
-    -   `/` (Home), `/upload`, `/download`, `/clipboard`, `/connect`
-        
--   Test local LAN access via:
+-   Test local LAN access (PC & Android)
     
-    -   PC: `http://192.168.x.x:5000`
-        
-    -   Android-Termux: `http://localhost:5000` (browser)
-        
-
-***
+-   ✅ Begin **Basic GUI** (homepage, upload form)
+    
+-   ✅ **Testing:** Server access + route validation
+    
 
 #### **Week 2: File Upload/Download System**
 
--   Uploads:
+-   Upload validation: file size limit, extension check
     
-    -   File size limit, extension check, filename sanitization
-        
--   Downloads:
+-   Download interface: file list with metadata
     
-    -   File list with metadata (size, timestamp)
-        
--   Upload/download progress via JavaScript (AJAX)
+-   Progress bars via JavaScript (AJAX)
     
--   Maintain basic logs of transfers (IP, time)
+-   Add file transfer logs
     
-
-***
+-   ✅ Expand **GUI** (progress bars, file list)
+    
+-   ✅ **Testing:** File transfer + upload stability
+    
 
 #### **Week 3: Clipboard Sharing + QR Connect**
 
--   Clipboard send/receive API (as JSON)
+-   Implement clipboard API and JS copy/paste
     
--   JavaScript clipboard support for browser clients
+-   Add QR code generator (IP, port, HTTP/HTTPS)
     
--   Generate QR code containing:
+-   Web UI scans QR for device connection
     
-    -   IP address, port, and flags (HTTP/HTTPS)
-        
--   Web page auto-scans QR to connect devices
+-   ✅ Update **GUI** (QR code page, clipboard input)
     
-
-***
+-   ✅ **Testing:** QR scan + clipboard exchange
+    
 
 #### **Week 4: UI Improvements + Error Handling**
 
--   Mobile-first responsive UI
+-   Responsive mobile UI
     
--   Show server status, IP, and mode (HTTP/HTTPS)
+-   Display server status, IP, mode
     
--   Error alerts:
+-   Handle errors (e.g. too large file, invalid QR)
     
-    -   File too large
+-   Browser compatibility test
+    
+-   ✅ Improve **GUI** design responsiveness
+    
+-   ✅ **Testing:** UI on Android/PC (various browsers)
+    
+
+#### **Week 5: Secure Defaults + Code Cleanup**
+
+-   Toggle HTTPS via CLI/config
+    
+-   Refactor and separate upload/download permissions
+    
+-   Mobile layout enhancements
+    
+-   ✅ Finish **Basic GUI Phase**
+    
+-   ✅ **Testing:** All features, LAN transfer
+    
+
+#### ✅ **Midpoint Testing: Week 5.5**
+
+-   Cross-device full functionality test:
+    
+    -   PC ↔ Android
         
-    -   Clipboard expired
+    -   Android ↔ Android
         
-    -   Not on same network
+    -   HTTPS toggle
         
--   Browser compatibility testing
-    
+    -   File, clipboard, QR flow
+        
 
 ***
 
-#### **Week 5: Flask App Polish & Secure Defaults**
-
--   HTTPS toggle using CLI flag or config file
-    
--   Permissions:
-    
-    -   Uploads/Downloads folder separation
-        
--   Code cleanup, refactor routes
-    
--   Mobile browser layout polish
-    
-
-***
-
-#### ✅ **Week 5.5: Cross-Device Compatibility Testing**
-
-Test on:
-
--   PC ↔ Android (Termux server, browser client)
-    
--   PC ↔ PC
-    
--   Android ↔ Android (Termux server + browser)
-    
-
-Test scenarios:
-
--   File transfers (both ways)
-    
--   Clipboard sync
-    
--   QR connection (LAN IP)
-    
--   HTTPS toggling on Android/PC
-    
--   Browser support: Chrome, Firefox, Brave
-    
-
-***
-
-### 🟧 PHASE 2: Termux Automation & Integration – Weeks 6 to 10
-
-***
+### 🟪 PHASE 2: Termux Automation & Integration – Weeks 6 to 10
 
 #### **Week 6: Termux Flask Setup**
 
--   Install:
+-   Install Python, Flask, pip, termux-api
     
-    -   Python, Flask, pip, termux-api
-        
--   Write Termux startup script:
+-   Start Flask server via shell script
     
-    -   Starts Flask in HTTP or HTTPS mode
-        
--   Test server on:
+-   Test localhost and LAN IP access
     
-    -   `localhost:5000`
-        
-    -   `192.168.x.x:5000` (other device access)
-        
-
-***
+-   ✅ **Testing:** Server run/restart
+    
 
 #### **Week 7: Android Launch Integration**
 
--   Create launcher:
+-   Setup MacroDroid or Termux Widget
     
-    -   MacroDroid, Termux Widget, or Shortcut Creator
-        
--   User flow:
+-   Auto-open browser after server launch
     
-    -   Tap shortcut → Flask starts → Browser auto-opens
-        
--   Background run settings:
+-   Add wake lock or background flag
     
-    -   Wake lock, prevent sleep, optional Toast notification
-        
-
-***
+-   ✅ **Testing:** One-tap shortcut flow
+    
 
 #### **Week 8: QR Integration on Android**
 
--   Add QR generation route on server
+-   Flask route for QR code with metadata
     
--   QR includes:
+-   Display on browser for scan
     
-    -   IP, port, mode (HTTPS or HTTP)
-        
--   Display on Web UI for other devices to scan
+-   Bonus: Tap shortcut → auto browser open
     
--   Bonus: auto-open browser with link on shortcut click
+-   ✅ **Testing:** QR reliability, auto-connection
     
-
-***
 
 #### **Week 9: Termux Reliability Testing**
 
--   Run server after reboot (optional)
+-   Handle reboot, crash, SSL errors, port conflict
     
--   Test shutdown and restart safety
+-   Create fallback log system
     
--   Error logs for:
+-   ✅ **Testing:** Multiple restarts, failover cases
     
-    -   Port already in use
-        
-    -   Python crash
-        
-    -   Missing SSL cert
-        
-
-***
 
 #### **Week 10: Mobile Optimization**
 
--   Optimize touch interactions, large buttons
+-   Improve button spacing, layout on small screens
     
--   Visuals for file size, status, logs
+-   Add visual feedback (upload success, clipboard sent)
     
--   Shortcut toggles:
+-   Add toggle for HTTP/HTTPS, light/dark mode
     
-    -   HTTP/HTTPS
-        
-    -   Light/dark mode (browser)
-        
+-   ✅ **Testing:** UI stability, touch usability
+    
 
 ***
 
-### 🟦 PHASE 3: Advanced Features (Optional) – Weeks 11 to 14
-
-***
+### 🗭 PHASE 3: Advanced Features (Optional) – Weeks 11 to 14
 
 #### **Week 11: LAN Chat System**
 
--   Add WebSocket support to Flask
+-   Add Flask-SocketIO (WebSocket support)
     
--   Chat page: real-time messages
+-   Real-time chat UI with sender tag (IP/device)
     
--   Device name/IP tagging
+-   Persist recent messages
     
--   Minimal persistent log (JSON)
+-   ✅ **Testing:** Real-time chat stability
     
-
-***
 
 #### **Week 12: Bulk File Handling**
 
--   Web UI:
+-   Drag-drop upload in web UI
     
-    -   Drag-drop multiple files
-        
--   Termux server:
+-   Multiple upload bars
     
-    -   Multi-file accept loop
-        
--   JS:
+-   Backend: multiple file processing loop
     
-    -   Multiple upload bars
-        
--   Ensure stability on mobile
+-   ✅ **Testing:** Bulk + mobile compatibility
     
-
-***
 
 #### **Week 13: Smart QR Mode**
 
--   QR now includes:
+-   QR now includes metadata: device type, timestamp
     
-    -   Device type (Android/PC)
-        
-    -   Timestamp
-        
--   Display QR preview info
+-   Show QR content preview before scan
     
--   “Share server QR” as image
+-   Add QR image download button
     
-
-***
+-   ✅ **Testing:** Metadata handling in QR scan
+    
 
 #### **Week 14: File Encryption (Optional)**
 
--   AES-256 encryption before saving
+-   AES-256 encryption (pycryptodome)
     
--   User provides key (shared via clipboard or QR)
+-   User-provided password via clipboard or QR
     
--   Download triggers decryption
+-   Auto decrypt on download
     
--   Optional toggle for each upload
+-   ✅ **Testing:** Encrypted transfer flow
     
 
 ***
 
 ### 🟨 PHASE 4: Finalization & Submission – Weeks 15 to 16
 
+#### **Week 15: Final Full Testing**
+
+-   Re-run all LAN + QR + clipboard tests
+    
+-   Finalize browser/device compatibility
+    
+-   Checklist-based feature validation
+    
+-   ✅ **Testing:** All edge cases, port crashes, bad QR
+    
+
+#### **Week 16: Packaging + Final GUI Polish**
+
+-   Complete clean & styled GUI with:
+    
+    -   Animations, transitions
+        
+    -   Icons, guides
+        
+    -   Tooltip hints
+        
+-   Write guide pages + help overlays
+    
+-   Create ZIP: code + docs + screenshots
+    
+-   Prepare video demo + screenshots
+    
+
 ***
-
-#### **Week 15: End-to-End Testing**
-
--   Termux + browser flow validation
-    
--   PC ↔ Android ↔ Android tests
-    
--   Real LAN/hotspot simulations
-    
--   Bugs:
-    
-    -   Port errors
-        
-    -   Upload fails
-        
-    -   QR not loading
-        
-
-***
-
-#### **Week 16: Report + Packaging**
-
--   Full documentation:
-    
-    -   Termux instructions
-        
-    -   Flask + UI routes
-        
-    -   Screenshots
-        
-    -   Code structure
-        
--   Demo:
-    
-    -   Android shortcut → server runs → other device connects
-        
--   Create submission ZIP:
-    
-    -   Code, logs, demo, README, instructions
-        
 
 ***
 
