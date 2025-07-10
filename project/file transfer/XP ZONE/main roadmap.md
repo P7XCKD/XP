@@ -361,23 +361,109 @@
 | **Automation** | MacroDroid, Termux Widget, Shortcut apps |
 
 ***
+Here's the updated **“Overall Difficulty Rating”** section, including more detailed notes and breakdowns for each phase. It also includes the **three pending deliverables** as clearly outlined sections.
+
+***
 
 ## ✅ **Overall Difficulty Rating (Per Phase)**
 
-| Phase | Title | Difficulty (1–10) | Notes |
+| Phase | Title | Difficulty | Notes |
 | --- | --- | --- | --- |
-| 🟩 Phase 1 | Flask Web App Core | **5/10** | Very doable. Flask, basic routing, file I/O, and AJAX—all beginner to intermediate level. Great start. |
-| 🟧 Phase 2 | Termux Hosting + Android Integration | **6/10** | Slightly tricky due to Termux nuances and mobile-specific constraints, but well-guided in your roadmap. Still beginner-friendly with patience. |
-| 🟦 Phase 3 | Optional Advanced Features | **7–8/10** | LAN chat via WebSockets, bulk upload, and AES encryption need a bit more depth in Python and JS. Optional, so can skip if time runs short. |
-| 🟨 Phase 4 | Testing + Documentation | **4/10** | Mostly writing, polishing, and organizing. Low difficulty, just time-consuming. |
-
+| 🟩 Phase 1 | Flask Web App Core | **5/10** | Covers Flask routing, file uploads/downloads, clipboard, QR generation, and basic responsive UI. Mostly beginner to intermediate level with AJAX/JS interactions. Well-supported by Flask docs and templates. |
+| 🟪 Phase 2 | Termux Hosting + Android Integration | **6.5/10** | Involves automating Termux scripts, background Flask server, and Android integrations (MacroDroid/shortcuts). Mobile constraints and file permissions slightly tricky. Testing and fallback systems help reduce risk. |
+| 🗭 Phase 3 | Optional Advanced Features | **7–8/10** | WebSockets (real-time chat), bulk uploads, smart QR, and AES-256 encryption raise complexity. Requires deeper JS (for chat/UI), and Python cryptography knowledge. These are modular and can be skipped safely if needed. |
+| 🟨 Phase 4 | Testing + Final Submission | **4/10** | Writing guides, packaging the app, and polishing the UI. Not difficult but time-consuming. Focus is on completeness and stability across platforms. |
 
 ***
--   🔁 Complete list of Flask API routes with request/response format
+
+## 🔁 Flask API Route Spec Sheet (All Core + Optional)
+
+| Route | Method | Description | Request / Params | Response |
+| --- | --- | --- | --- | --- |
+| `/` | GET | Homepage | –   | Renders homepage (Jinja2) |
+| `/upload` | POST | Upload one or more files | FormData (`files[]`) | JSON success/error, file info |
+| `/download/<fn>` | GET | Download file | File name in URL | File stream / 404 |
+| `/clipboard` | GET/POST | Share clipboard content | `POST`: `{ text }``GET`: Returns text | JSON / plain text |
+| `/connect` | GET | Show QR code with connection info | –   | Renders QR template |
+| `/qr-meta` | GET | Smart QR code with device info (Phase 3) | –   | Image (QR) |
+| `/chat` | WS  | WebSocket endpoint for real-time chat | Message payload | JSON/chat stream |
+| `/aes/upload` | POST | Upload encrypted file (Phase 3 optional) | Encrypted file, password via clipboard | JSON status |
+| `/aes/download` | POST | Download + decrypt with password | File ID, password | File or error |
+
+***
+
+## 🧠 Final Security Design + AES Encryption Plan
+
+### 🔒 Basic Security Practices (Default in Core)
+
+-   File size limits, extension allowlist
     
--   🧠 Final security design + encryption plan (simple but effective)
+-   HTTPS support via self-signed certs
     
--   📱 MacroDroid or Tasker logic to automate everything on Android
+-   Separated routes for uploads and downloads
+    
+-   Logs for uploads + user IP (if needed)
     
 
-Let me know, and I’ll prepare those next.
+### 🛡️ AES-256 (Optional)
+
+-   Python `pycryptodome` library
+    
+-   Encrypt on upload using password (PBKDF2)
+    
+-   Store encrypted blob + metadata
+    
+-   Password shared via clipboard or QR code
+    
+-   Decrypt on demand during download
+    
+-   No password = file inaccessible
+    
+
+### 📄 Encrypted File Metadata:
+
+-   Original filename
+    
+-   Upload timestamp
+    
+-   SHA-256 hash (optional for integrity)
+    
+-   Encrypted blob size
+    
+
+***
+
+## 📱 MacroDroid / Tasker Logic Template
+
+> Works on rooted or non-root Android phones using MacroDroid + Termux + Shortcut Creator
+
+### 🔄 Startup Macro
+
+**Trigger:** Home screen shortcut OR charger connected  
+**Actions:**
+
+1.  Run shell: `termux-wake-lock && python /data/data/com.termux/files/home/project/app.py`
+    
+2.  Wait 3–5 sec
+    
+3.  Launch browser with local IP URL: `http://192.168.x.x:5000`
+    
+4.  Optional: Show toast / vibration
+    
+
+### ⚠️ Error Handling
+
+-   Add fallback shell: kill existing Flask instance
+    
+-   Log crash output via `>> log.txt`
+    
+
+### 🔚 Shutdown Macro (optional)
+
+-   Trigger: screen off or disconnect
+    
+-   Action: kill Python/Flask process, release wake-lock
+    
+
+***
+
