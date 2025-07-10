@@ -1,11 +1,31 @@
 ```mermaid
 graph TD
-    User_Browser --> Web_Interface_Module
+    %% Core Modules
+    User[User via Browser] --> Web_Interface_Module
     Web_Interface_Module --> File_Transfer_Module
     Web_Interface_Module --> Clipboard_Sharing_Module
     Web_Interface_Module --> QR_Code_Connection_Module
     Web_Interface_Module --> Flask_Backend
     Flask_Backend --> Android_Automation_Module
-    Flask_Backend --> Local_Storage
+
+    %% Optional Modules
+    Web_Interface_Module --> LAN_Chat_Module
+    Flask_Backend --> Encryption_Module
+
+    %% Grouping
+    subgraph Core_Modules [Core Modules]
+        File_Transfer_Module
+        Clipboard_Sharing_Module
+        QR_Code_Connection_Module
+        Android_Automation_Module
+        Web_Interface_Module
+        Flask_Backend
+    end
+
+    subgraph Optional_Modules [Optional Modules]
+        LAN_Chat_Module
+        Encryption_Module
+    end
+
 
 ```
