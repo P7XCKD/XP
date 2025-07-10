@@ -1,17 +1,12 @@
 ```mermaid
+
+
 graph TD
-    %% User interaction
-    User[User via Browser] --> Web_Interface_Module
-
-    %% UI ↔ Backend (bidirectional)
+    %% Core Module Connections
     Web_Interface_Module <--> Flask_Backend
-
-    %% UI to Feature Modules (core)
     Web_Interface_Module --> File_Transfer_Module
     Web_Interface_Module --> Clipboard_Sharing_Module
     Web_Interface_Module --> QR_Code_Connection_Module
-
-    %% Backend to Integration Modules
     Flask_Backend --> Android_Automation_Module
 
     %% Optional Modules
