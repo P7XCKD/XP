@@ -1,56 +1,36 @@
+### ✅ Secure LAN-Based File Transfer & Chat System – Project Phases
 
-***
+---
 
-### 🔧 Project Setup Checklist
+#### 🧱 Phase 1 – Core Setup (Weeks 1–4)
+- [ ] Flask server base (`main.py`, routes, config)  
+- [ ] LAN accessibility (bind to `0.0.0.0`, test PC ↔ Mobile)  
+- [ ] Basic file upload & download functionality  
+- [ ] Static responsive HTML/CSS frontend  
+- [ ] QR code generation for LAN IP:Port  
+- [ ] Termux automation (MacroDroid / Termux Widget)
 
-Here’s a quick list—tell me where you want to start:
+---
 
-#### 🧱 **Phase 1 – Core Setup (Weeks 1–4)**
+#### 💬 Phase 2 – Communication Features (Weeks 5–8)
+- [ ] Real-time chat system using WebSockets (Flask-SocketIO)  
+- [ ] Clipboard sharing (text copy/paste between devices)  
+- [ ] Chat UI frontend with timestamps and device labels  
+- [ ] Device identity (nickname, IP, timestamp logging)
 
--    Flask server base (main.py, routes, config)
-    
--    LAN accessibility check (using `0.0.0.0`, mobile ↔ PC test)
-    
--    Simple file upload + download
-    
--    Static HTML/CSS layout (responsive)
-    
--    QR code generation for IP:Port
-    
--    Termux automation (shortcut, MacroDroid)
-    
+---
 
-#### 💬 **Phase 2 – Communication Features (Weeks 5–8)**
+#### 🔐 Phase 3 – Security & Smart Features (Weeks 9–12)
+- [ ] AES-256 file encryption before sending  
+- [ ] Smart QR codes with metadata (file type, size, sender info)  
+- [ ] File type previews (image, text, PDF in-browser)  
+- [ ] Secure temp file handling and auto-deletion logic
 
--    Chat system using WebSockets (Flask-SocketIO)
-    
--    Clipboard sharing (text transfer)
-    
--    Chat UI frontend (with bubbles, time, etc.)
-    
--    Device name + timestamp in chat
-    
+---
 
-#### 🔐 **Phase 3 – Security & Smart Features (Weeks 9–12)**
-
--    AES-256 file encryption before sending
-    
--    QR with metadata (e.g., file size, type, sender info)
-    
--    Smart file previews (PDF, image, text)
-    
-
-#### 🚀 **Phase 4 – Final Polish & Testing (Weeks 13–16)**
-
--    Cross-device testing
-    
--    Progress indicators (upload/download)
-    
--    Optional HTTPS setup (self-signed certs)
-    
--    Final UI improvements & packaging
-    
-
-***
-
-### 
+#### 🚀 Phase 4 – Final Polish & Testing (Weeks 13–16)
+- [ ] Cross-device testing (PC ↔ Android, Android ↔ Android)  
+- [ ] File transfer progress bars (upload & download)  
+- [ ] Optional HTTPS with self-signed certificates  
+- [ ] Final UI polishing and responsive refinements  
+- [ ] App launcher script / shortcut creation for Termux
