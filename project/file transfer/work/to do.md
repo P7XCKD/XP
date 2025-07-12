@@ -5,7 +5,7 @@
 #### 🧱 Phase 1 – Core Setup (Weeks 1–4)
 - [x] Flask server base (`main.py`, routes, config)  
 - [ ] LAN accessibility (bind to `0.0.0.0`, test PC ↔ Mobile)  
-- [ ] Basic file upload & download functionality  
+- [x] Basic file upload & download functionality  
 - [ ] Static responsive HTML/CSS frontend  
 - [ ] QR code generation for LAN IP:Port  
 - [ ] Termux automation (MacroDroid / Termux Widget)
