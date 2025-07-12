@@ -53,19 +53,4 @@ Here’s a quick list—tell me where you want to start:
 
 ***
 
-### 📌 What do you want to begin with?
-
--   Server setup?
-    
--   QR integration?
-    
--   Upload/download flow?
-    
--   Termux automation?
-    
--   Chat system?
-    
--   Something else?
-    
-
-Let me know and I’ll walk you through or give the code for that part.
+### 
