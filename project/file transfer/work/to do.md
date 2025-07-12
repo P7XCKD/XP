@@ -3,7 +3,7 @@
 ---
 
 #### 🧱 Phase 1 – Core Setup (Weeks 1–4)
-- [ ] Flask server base (`main.py`, routes, config)  
+- [x] Flask server base (`main.py`, routes, config)  
 - [ ] LAN accessibility (bind to `0.0.0.0`, test PC ↔ Mobile)  
 - [ ] Basic file upload & download functionality  
 - [ ] Static responsive HTML/CSS frontend  
