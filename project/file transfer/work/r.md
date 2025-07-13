@@ -1,36 +1,59 @@
-# ✅ Updated 16-Week Roadmap: Secure LAN-Based File Transfer & Chat System (Hybrid Gunicorn + Waitress Strategy)
-
-| **Phase** | **Week(s)** | **Module**                                                                 | **Difficulty** | **Changes / Notes**                                             |
-|-----------|-------------|-----------------------------------------------------------------------------|----------------|------------------------------------------------------------------|
-| **Phase 1** (Core System) | **Week 1**     | Flask app initialization, folder structure, basic UI setup          | 5/10           | Shared backend across PC and Android (Flask base app)           |
-|           | **Week 2**   | ✅ File upload/download module with basic UI & routing                     | 5.5/10         | 📌 Introduce **Gunicorn (PC)** & **Waitress (Android)** here     |
-|           | **Week 3**   | 🚀 Server performance tuning: download speed, large file limits            | 6.5/10         | Includes chunked response, file size limits, timeout tweaks     |
-|           | **Week 4**   | Clipboard sharing via HTTP POST                                            | 6/10           | Simple JSON clipboard API and UI buttons                        |
-|           | **Week 5**   | QR Code connect (IP:Port sharing using `qrcode` lib)                       | 6/10           | Helpful for cross-device pairing                                |
-|           | **Week 6**   | ⚡ HTTPS + unified production launcher (Gunicorn/Waitress) script           | 6.5/10         | PC: Gunicorn with certs, Android: Waitress with fallback HTTP   |
-
-| **Phase 2** (Mobile & Automation) | **Week 7**   | Mobile-first UI design & responsive layout for phones                   | 5.5/10         | Focus on Android screen fit, dark mode optional                  |
-|           | **Week 8**   | Run Flask server in Termux + MacroDroid/Shortcut automation                | 6.5/10         | Android-specific Waitress launch (via script/alias)             |
-|           | **Week 9**   | PC ↔ PC LAN support + QR scan via browser                                 | 5.5/10         | Add hostname/IP fallback handling                               |
-|           | **Week 10**  | Auto-launch via intent URI, port, & QR integration                         | 6/10           | Uses MacroDroid/Shortcut Creator                                |
-
-| **Phase 3** (Advanced Features) | **Week 11**  | WebSocket-based LAN chat system                                        | 7/10           | Separate Socket thread, integrated into main UI                 |
-|           | **Week 12**  | Multi-file upload/download with UI progress bars                           | 7.5/10         | Drag/drop UI, multiple file form handling                       |
-|           | **Week 13**  | Smart QR codes with metadata (hostname, file size, file type)              | 8/10           | Helpful in bulk or large file scenarios                         |
-|           | **Week 14**  | AES-256 encryption (files + chat messages)                                 | 8/10           | Backend encryption layer, UI key prompt                        |
-
-| **Phase 4** (Polishing & Docs) | **Week 15**  | Final testing, cleanup, security QA                                    | 4/10           | Stress test Gunicorn/Waitress, validate HTTPS fallback          |
-|           | **Week 16**  | Packaging, docs, screenshots, video demo, viva prep                        | 3/10           | Include Gunicorn/Waitress usage instructions                    |
+# ✅ Updated 16-Week Roadmap: Secure LAN-Based File Transfer & Chat System  
+**(With Hybrid Gunicorn + Waitress Server Optimization from Early Phase)**
 
 ---
 
-## 🔀 Server Strategy Summary (Hybrid Mode)
+## 🔹 Phase 1: Core System (Weeks 1–6)
 
-| Platform  | Server       | Start Use From | Reason                                          |
-|-----------|--------------|----------------|--------------------------------------------------|
-| PC (Linux/macOS/WSL) | ✅ Gunicorn   | Week 2        | Industry standard, performant, supports HTTPS    |
-| Android (Termux)     | ✅ Waitress   | Week 2        | Lightweight, stable on Android, better than flask run |
+| **Week** | **Module**                                                              | **Difficulty** | **Notes**                                                                 |
+|----------|--------------------------------------------------------------------------|----------------|---------------------------------------------------------------------------|
+| Week 1   | Flask app initialization, folder structure, base HTML/CSS               | 5/10           | Shared backend for PC and Android (Flask base app)                        |
+| Week 2   | ✅ Single file upload/download + basic UI routing                        | 5.5/10         | 📌 Introduce **Gunicorn (PC)** & **Waitress (Android)** for production use |
+| Week 3   | 🚀 Server optimization (download speed, large file limits, etc.)        | 6.5/10         | Chunked transfer, timeout, memory buffer configs                         |
+| Week 4   | Clipboard sharing via HTTP POST (text-based)                            | 6/10           | Add basic JSON route & UI for pasteboard                                 |
+| Week 5   | QR Code connect (IP:Port sharing via `qrcode`)                          | 6/10           | Dynamic IP detection and QR generation                                   |
+| Week 6   | ⚡ Add HTTPS + launcher scripts (Gunicorn/Waitress per platform)         | 6.5/10         | PC: Gunicorn with SSL, Android: Waitress with fallback HTTP              |
 
-- ✅ Unified backend — same codebase, different runtime per device  
-- ✅ Start optimizing early for file size, chunking, timeout, etc.  
-- 🔐 Wait until Week 14 for encryption (optional, modular backend)
+---
+
+## 🔹 Phase 2: Mobile Integration & Automation (Weeks 7–10)
+
+| **Week** | **Module**                                                              | **Difficulty** | **Notes**                                                                 |
+|----------|--------------------------------------------------------------------------|----------------|---------------------------------------------------------------------------|
+| Week 7   | Mobile-first UI design & responsive layout for small screens             | 5.5/10         | Optimize layout, touch areas, and dark mode (optional)                    |
+| Week 8   | Run Flask in Termux + automation with MacroDroid/Shortcut Creator        | 6.5/10         | Waitress run via shortcut + port configuration                           |
+| Week 9   | PC ↔ PC transfer support + QR scan via browser                           | 5.5/10         | Add PC support for scanning and generating QR                             |
+| Week 10  | Auto-launch via port intent + smart QR sharing                           | 6/10           | Integration with Android URI schemes and deep linking                    |
+
+---
+
+## 🔹 Phase 3: Advanced Features (Weeks 11–14)
+
+| **Week** | **Module**                                                              | **Difficulty** | **Notes**                                                                 |
+|----------|--------------------------------------------------------------------------|----------------|---------------------------------------------------------------------------|
+| Week 11  | LAN Chat system using WebSocket (basic messaging)                        | 7/10           | Use `flask-socketio` or native `websockets` with JS chat UI               |
+| Week 12  | Multi-file upload/download + drag-drop UI                               | 7.5/10         | Form update for multiple files + JS progress bar                         |
+| Week 13  | Smart QR codes (metadata: hostname, file size/type, compression)         | 8/10           | Encode extra data into QR for smart pairing                              |
+| Week 14  | AES-256 encryption for files + chat (optional modular backend)           | 8/10           | Backend encryption/decryption + optional UI toggle                       |
+
+---
+
+## 🔹 Phase 4: Finalization (Weeks 15–16)
+
+| **Week** | **Module**                                                              | **Difficulty** | **Notes**                                                                 |
+|----------|--------------------------------------------------------------------------|----------------|---------------------------------------------------------------------------|
+| Week 15  | Final system testing + security QA (cross-device + stress tests)         | 4/10           | Gunicorn/Waitress comparison + fallback check                            |
+| Week 16  | Packaging, documentation, screenshots, demo video, viva prep             | 3/10           | Usage guide: how to start Gunicorn/Waitress with QR / shortcut etc.      |
+
+---
+
+## ⚙️ Hybrid Server Summary
+
+| **Platform** | **Server Used** | **Introduced In** | **Why**                                                             |
+|--------------|------------------|-------------------|----------------------------------------------------------------------|
+| PC           | ✅ Gunicorn       | Week 2            | Production-ready WSGI server with SSL, multiprocessing               |
+| Android      | ✅ Waitress       | Week 2            | Lightweight, stable alternative to Flask run in Termux               |
+
+> 🧠 Backend stays identical — only startup and performance layer differ per platform.
+>  
+> 💡 By optimizing server early (Week 3), encryption (Week 14) and chat (Week 11) become smoother, without re-tuning file backend later.
