@@ -31,8 +31,6 @@
 | PC (Linux/macOS/WSL) | ✅ Gunicorn   | Week 2        | Industry standard, performant, supports HTTPS    |
 | Android (Termux)     | ✅ Waitress   | Week 2        | Lightweight, stable on Android, better than flask run |
 
-- ✅ Unified backend — same codebase, different runtime per device
-- ✅ Start optimizing early for file size, chunking, timeout, etc.
+- ✅ Unified backend — same codebase, different runtime per device  
+- ✅ Start optimizing early for file size, chunking, timeout, etc.  
 - 🔐 Wait until Week 14 for encryption (optional, modular backend)
-
----
