@@ -1,7 +1,7 @@
 ### ✅ Secure LAN-Based File Transfer & Chat System – Project Phases
 
 ---
-
+![image](.attachments/596572850e225a0529bd3a320066724ab715b2f8.png) 
 #### 🧱 Phase 1 – Core Setup (Weeks 1–4)
 - [x] Flask server base (`main.py`, routes, config)  
 - [ ] LAN accessibility (bind to `0.0.0.0`, test PC ↔ Mobile)  
