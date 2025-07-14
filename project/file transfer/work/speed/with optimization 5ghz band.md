@@ -9,3 +9,8 @@
 ![image](.attachments/8450c013e0e59e0bd04b7a922537c0e365beaeb0.jpg) 
 ***
 ![image](.attachments/057f0f981835ad29f8bf64ccd46f3b6069bf5770.jpg) 
+
+***
+
+## note done on phone to phone with 5ghz hotspot self hosted phone
+![image](.attachments/b8437d0903aa33ec2fda1e8196a00c5326649b16.jpg) 
