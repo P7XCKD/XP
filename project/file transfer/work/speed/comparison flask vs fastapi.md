@@ -102,4 +102,40 @@ With full optimization using `Uvicorn` + `Gunicorn` or `Waitress`, and applying 
 - Flask can match or outperform in narrow cases (e.g., 5 GHz bursts), but requires more manual tweaking.
 - FastAPI shines when optimized and used with hotspot LAN setups, enabling near-maximum theoretical speeds for local file transfer.
 
-Let me know if you want this included in your **Phase 1 optimization documentation**.
+***
+## ⚠️ FastAPI Upload Performance (Guest Device → Server)
+
+During initial testing, **FastAPI showed extremely poor upload speeds from guest devices (phones or secondary PCs)** over LAN, especially via browser uploads:
+
+- **1 MB file** took **over 10–15 seconds**
+- **Multiple files (~20 MB total)** often stalled or failed
+- **Large file uploads (>100 MB)** were near unusable without optimization
+
+### 🚧 Identified Bottlenecks:
+- No streaming support in default FastAPI `UploadFile` handling
+- Buffering issues with large form-data
+- Lack of chunked request handling
+- Uvicorn’s default single-threaded async workers (for sync-heavy I/O like file writes)
+
+---
+
+## ✅ Expected Improvements After Backend Optimization
+
+With backend optimization, **FastAPI upload speeds from guest devices can match or even exceed Flask performance**:
+
+- Implementing **streamed uploads** with async chunk handling
+- Switching to **multi-worker ASGI server** (e.g., `Gunicorn + Uvicorn workers`)
+- Increasing **request size limits**
+- Enabling **direct-to-disk writes with buffer tuning**
+
+### 🔄 Target Post-Optimization Upload Speeds (Expected):
+| File Size | Upload Time (Expected) | Notes |
+|-----------|------------------------|-------|
+| ≤ 50 MB   | 4–6 seconds            | Matches Flask |
+| 100 MB    | 7–10 seconds           | Steady performance |
+| 500 MB    | 15–25 seconds          | With buffer flush logic |
+| 1 GB      | ~40 seconds            | Achievable with chunked writes |
+
+Once optimized, **FastAPI will offer performance on par with Flask** with added async scalability and better resource utilization, especially under multiple connections.
+
+---
