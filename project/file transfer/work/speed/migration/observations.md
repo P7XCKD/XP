@@ -26,3 +26,5 @@ observed speed for download via router on phone 2.4ghz band
 
 
 ***
+
+download speed for 2.4ghz band via hotspot
