@@ -13,5 +13,5 @@ multi file upload for all files took under 10-12s upload
 
 
 
-observed speed for download via router 2.4ghz band
+observed speed for download via router on phone 2.4ghz band
 2-4 MB/s
