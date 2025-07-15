@@ -27,4 +27,14 @@ observed speed for download via router on phone 2.4ghz band
 
 ***
 
-download speed for 2.4ghz band via hotspot
+download speed for 2.4ghz band via hotspot (pc hosted)
+1mb took 3s
+5mb 3s
+10mb 4s
+50mb 6s
+100mb 9s
+250mb 17s
+500mb 44s
+
+***
+
