@@ -1,3 +1,5 @@
+Note: uploading speed for guest device is slower compared to host device upload... and often it fails to upload or it get stuck
+
 ## 🔼 Upload Speed (from Host PC to LANVan Server)
 
 | File Size               | Upload Time   | Notes                                      |
