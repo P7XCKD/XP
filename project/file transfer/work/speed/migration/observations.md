@@ -23,3 +23,6 @@ observed speed for download via router on phone 2.4ghz band
 10mb took 7s
 25mb took 12s
 50mb took 17s
+
+
+***
