@@ -35,6 +35,7 @@ download speed for 2.4ghz band via hotspot (pc hosted)
 100mb 9s
 250mb 17s
 500mb 44s
+i think observed average download speed was 20 MB/s maximum 
 
 ***
 download speed for 5ghz band vua hotspot (mobile hosted)
@@ -42,4 +43,4 @@ download speed for 5ghz band vua hotspot (mobile hosted)
 250mb took 13s
 100mb took 8s
 1gb took 40s
-
+i think observed average download speed was 30 MB/s maximum 
