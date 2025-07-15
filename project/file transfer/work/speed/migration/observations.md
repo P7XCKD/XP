@@ -7,3 +7,6 @@ upload speed for multiple files upto 50 mb under 4-5s
 upload speed for multiple files 100mb and 250mb under 2-3s
 upload speed for 500 mb file under 3s
 upload speed for 1gb file under 7 second
+
+
+multi file upload for all files took under 10-12s upload
