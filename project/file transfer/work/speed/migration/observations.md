@@ -1,1 +1,9 @@
-e
+host device lanvan running
+via router 2.4ghz band
+
+uploaded from host device where lanvan is running
+note: files tested are +/-4kb diffrence
+upload speed for multiple files upto 50 mb under 4-5s
+upload speed for multiple files 100mb and 250mb under 2-3s
+upload speed for 500 mb file
+upload speed for 1gb file under 7 second
