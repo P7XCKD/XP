@@ -10,3 +10,8 @@ upload speed for 1gb file under 7 second
 
 
 multi file upload for all files took under 10-12s upload
+
+
+
+observed speed for download via router 2.4ghz band
+2-4 MB/s
