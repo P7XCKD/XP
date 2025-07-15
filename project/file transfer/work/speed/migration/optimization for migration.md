@@ -1,3 +1,5 @@
+also note i have implemented some kind of trash logic for limiting size 15gb remove that
+
 # 🚀 FastAPI LAN Performance Optimization (1★ Effort Only)
 
 > ✅ Minimal-effort tuning guide to achieve 70–90 MB/s over LAN  
