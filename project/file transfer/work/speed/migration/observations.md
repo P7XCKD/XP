@@ -1,46 +1,49 @@
-note: files tested are +/-4kb diffrence
+## 🔼 Upload Speed (from Host PC to LANVan Server)
 
+| File Size               | Upload Time   | Notes                                      |
+|------------------------|---------------|---------------------------------------------|
+| ≤ 50 MB (multiple)     | 4–5 seconds   | Uploaded from host device (PC) via router  |
+| 100 MB – 250 MB        | 2–3 seconds   |                                             |
+| 500 MB                 | 3 seconds     |                                             |
+| 1 GB                   | 7 seconds     |                                             |
+| All files (multi-upload) | 10–12 seconds | Total upload time for full batch            |
 
-host device lanvan running
-via router 2.4ghz band
+---
 
-uploaded from host device (pc) where lanvan is running
+## 🔽 Download Speed (Phone via Router – 2.4 GHz Band)
 
-upload speed for multiple files upto 50 mb under 4-5s
-upload speed for multiple files 100mb and 250mb under 2-3s
-upload speed for 500 mb file under 3s
-upload speed for 1gb file under 7 second
+| File Size | Download Time | Approx Speed |
+|-----------|----------------|--------------|
+| 1 MB      | 4 seconds       | 0.25 MB/s    |
+| 5 MB      | 5 seconds       | 1 MB/s       |
+| 10 MB     | 7 seconds       | 1.43 MB/s    |
+| 25 MB     | 12 seconds      | 2.08 MB/s    |
+| 50 MB     | 17 seconds      | 2.94 MB/s    |
+| **Average** | —              | **2–4 MB/s** |
 
+---
 
-multi file upload for all files took under 10-12s upload
+## 🔽 Download Speed (Phone via Hotspot – 2.4 GHz, Hosted on PC)
 
-***
+| File Size | Download Time | Approx Speed  |
+|-----------|----------------|---------------|
+| 1 MB      | 3 seconds       | 0.33 MB/s     |
+| 5 MB      | 3 seconds       | 1.67 MB/s     |
+| 10 MB     | 4 seconds       | 2.5 MB/s      |
+| 50 MB     | 6 seconds       | 8.3 MB/s      |
+| 100 MB    | 9 seconds       | 11.1 MB/s     |
+| 250 MB    | 17 seconds      | 14.7 MB/s     |
+| 500 MB    | 44 seconds      | 11.36 MB/s    |
+| **Average** | —              | **~20 MB/s**  |
 
-observed speed for download via router on phone 2.4ghz band
-2-4 MB/s
-1 mb took 4s
-5mb took 5s
-10mb took 7s
-25mb took 12s
-50mb took 17s
+---
 
+## 🔽 Download Speed (PC via Hotspot – 5 GHz, Hosted on Mobile)
 
-***
-
-download speed for 2.4ghz band via hotspot (pc hosted)
-1mb took 3s
-5mb 3s
-10mb 4s
-50mb 6s
-100mb 9s
-250mb 17s
-500mb 44s
-i think observed average download speed was 20 MB/s maximum 
-
-***
-download speed for 5ghz band vua hotspot (mobile hosted)
-500mb took 23s
-250mb took 13s
-100mb took 8s
-1gb took 40s
-i think observed average download speed was 30 MB/s maximum 
+| File Size | Download Time | Approx Speed  |
+|-----------|----------------|---------------|
+| 100 MB    | 8 seconds       | 12.5 MB/s     |
+| 250 MB    | 13 seconds      | 19.2 MB/s     |
+| 500 MB    | 23 seconds      | 21.7 MB/s     |
+| 1 GB      | 40 seconds      | 25 MB/s       |
+| **Average** | —              | **~30 MB/s**  |
