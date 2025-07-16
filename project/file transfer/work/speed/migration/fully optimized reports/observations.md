@@ -15,3 +15,12 @@ obsevered download speed from pc (host) to mobile (download) average approx 3MB/
 250 took 58s
 
 
+upload speed from guest device ( mobile)
+50 mb took 15s approx 
+100 mb took 30s approx
+
+download speed for host device (pc) near instant
+50 mb instantly
+100 mb instantly
+
+
