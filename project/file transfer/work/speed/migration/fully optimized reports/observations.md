@@ -18,9 +18,10 @@ obsevered download speed from pc (host) to mobile (download) average approx 3MB/
 upload speed from guest device ( mobile)
 50 mb took 15s approx 
 100 mb took 30s approx
+(NEW) average upload speed is 2.50 MB/S
 
 download speed for host device (pc) near instant
 50 mb instantly
 100 mb instantly
 
-
+note above readings are from via router only of 2.4ghz band and wifi router is of low-mid power 
