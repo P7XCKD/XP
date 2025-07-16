@@ -5,7 +5,7 @@ self device hosted upload speed for 9 files (multi)
 1mb,5mb,10mb,25mb,100mb,250mb,500mb,1gb all took under 7s to upload
 
 
-obsevered speed average approx 3MB/S-5MB/S larger file = more speed gain as download
+obsevered download speed from pc (host) to mobile (download) average approx 3MB/S-5MB/S larger file = more speed gain as download
 1mb took 4s
 5 took 5s
 10 took 7s
@@ -13,4 +13,5 @@ obsevered speed average approx 3MB/S-5MB/S larger file = more speed gain as down
 50 took 17s
 100 took 27s
 250 took 58s
+
 
