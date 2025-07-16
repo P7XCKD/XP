@@ -29,3 +29,21 @@ note above readings are from via router only of 2.4ghz band and wifi router is o
 ***
 
 same conditons but using pc hosted hotspot  2.4ghz band
+
+
+upload speed from guest device 
+12 MB/S average 
+Minimum 10 MB.s Maximum 13 MB/s
+
+
+download speed for host device (pc) 
+near instant 
+average 130 MB/S
+minimum 110 MB/s
+maximum (not observed properly as it will require 10 gb files which is not needed for now) 163 MB /S 
+
+
+note : above is as per 2.4ghz band hotspot , 5ghz band hotspot will give much higher performace
+
+***
+
