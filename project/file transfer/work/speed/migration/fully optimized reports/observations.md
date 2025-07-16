@@ -1,6 +1,16 @@
-pc hosted app 
+## pc hosted app 
+### via router 2.4ghz band 
 
-
-via router 2.4ghz band 
 self device hosted upload speed for 9 files (multi)
 1mb,5mb,10mb,25mb,100mb,250mb,500mb,1gb all took under 7s to upload
+
+
+obsevered speed average approx 3MB/S-5MB/S larger file = more speed gain as download
+1mb took 4s
+5 took 5s
+10 took 7s
+25 took 10s
+50 took 17s
+100 took 27s
+250 took 58s
+
