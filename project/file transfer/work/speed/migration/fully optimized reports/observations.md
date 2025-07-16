@@ -27,3 +27,5 @@ download speed for host device (pc) near instant
 note above readings are from via router only of 2.4ghz band and wifi router is of low-mid power 
 
 ***
+
+same conditons but using pc hosted hotspot  2.4ghz band
