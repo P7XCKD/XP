@@ -37,3 +37,5 @@ Maximum 75 MB
 
 download speed guest device
 70 MB/S avergae 1gb file
+5gb file 80-100 MB/s  5gb file
+2.5gb file
