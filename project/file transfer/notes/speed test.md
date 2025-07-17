@@ -54,7 +54,7 @@ average speed 8.23 MB/s
 
 
 download speed guest device 
-
+1gb file averge speed is 50 MB/s-75 MB/s
 
 
 
