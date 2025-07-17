@@ -35,6 +35,12 @@ Average 50
 Maximum 75 MB
 
 
+guest device upload speed
+40 MB/s avergae for 2.5gb file
+
+
+
+
 download speed guest device
 70 MB/S avergae 1gb file
 5gb file 80-100 MB/s  5gb file
