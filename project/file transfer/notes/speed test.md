@@ -24,3 +24,10 @@ download :Guest device ( via hotspot 2.4 GHz)
 100 mb -  7 sec MBps  (.mp4)
 600 mb -  MBps (.mp4)
 1 gb -  MBps (.mp4)
+
+
+
+***
+5ghz band hotspot
+
+
