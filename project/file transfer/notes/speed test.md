@@ -29,7 +29,11 @@ download :Guest device ( via hotspot 2.4 GHz)
 
 ***
 5ghz band hotspot
-
+(host device)
 upload speed minimum 45 MB/s
 Average 50
 Maximum 75 MB
+
+
+download speed guest device
+70 MB/S avergae 1gb file
