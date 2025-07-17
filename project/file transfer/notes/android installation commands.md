@@ -27,3 +27,7 @@ pkg install rust -y
 
 > [!attention] Dont Install waitress
 > current setup messed up waitress part for Android termux
+
+
+
+Android App takes 522 MB Excluding termux
