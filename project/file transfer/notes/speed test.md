@@ -17,7 +17,7 @@ upload : Guest device ( via hotspot 2.4 GHz)
 100 mb -  5.71 MBps  (.mp4)
 600 mb -  6.86 MBps (.mp4)
 1 gb - 3.83 MBps (.mp4)
-
+2.5gv - 4.47- 
 download :Guest device ( via hotspot 2.4 GHz)
 
 50 mb -  under 5 sec (near isntant) MBps (.mp4)
