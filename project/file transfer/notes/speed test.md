@@ -30,4 +30,6 @@ download :Guest device ( via hotspot 2.4 GHz)
 ***
 5ghz band hotspot
 
-
+upload speed minimum 45 MB/s
+Average 50
+Maximum 75 MB
