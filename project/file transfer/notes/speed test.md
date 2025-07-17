@@ -59,4 +59,4 @@ download speed guest device
 
 
 ***
-host device upload and download speed are fastest
+host device upload and download speed are fastest  (near instant)
