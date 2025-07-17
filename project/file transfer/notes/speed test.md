@@ -51,3 +51,12 @@ download speed guest device
 upload speed guest device  (checked via 2.5gb file upload)
 minimum 7 MB/s 
 average speed 8.23 MB/s
+
+
+download speed guest device 
+
+
+
+
+***
+host device upload and download speed are fastest
