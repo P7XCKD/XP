@@ -48,6 +48,6 @@ download speed guest device
 
 ***
 2.4ghz band hotspot 
-upload speed guest device 
+upload speed guest device  (checked via 2.5gb file upload)
 minimum 7 MB/s 
 average speed 8.23 MB/s
