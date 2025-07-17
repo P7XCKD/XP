@@ -46,3 +46,7 @@ download speed guest device
 5gb file 80-100 MB/s  5gb file
 2.5gb file average speed 90 MB/s
 
+***
+2.4ghz band hotspot 
+upload speed guest device 
+minimum 7 MB/s
