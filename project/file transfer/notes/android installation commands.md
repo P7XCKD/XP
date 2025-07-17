@@ -23,6 +23,7 @@ pip install werkzeug
 # 8. Install Rust (required for some packages like `pydantic-core`)
 pkg install rust -y
 
-
-
 ```
+
+> [!attention] Dont Install waitress
+> current setup messed up waitress part for Android termux
