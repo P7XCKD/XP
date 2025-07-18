@@ -78,10 +78,4 @@
 
 ---
 
-## ✅ Let Me Know If You Want:
-- Updated `run.py` logic for HTTP/HTTPS control
-- Updated `routes.py` logic to support repeat downloads
-- Updated frontend JS + CSS to display AES lock icon with green theme
-- Partial content (`Range`) support template for resume downloads
-
-**Just say the word and we roll!**
+ignore done stuffs above 
