@@ -1,4 +1,4 @@
-# ✅ LANVan Project Plan – Status + Next Steps
+# ✅ lanvan Project Plan – Status + Next Steps
 
 ---
 
