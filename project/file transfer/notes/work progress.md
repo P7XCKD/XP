@@ -83,4 +83,5 @@ too exhausted to attached screenshots part for current progress
      - Device compatibility checks
      - File integrity verification
 
-
+> [!abstract] Current project progress is saved in github  branch aes stable 
+> also in google drive 
