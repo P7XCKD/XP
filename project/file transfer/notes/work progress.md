@@ -35,3 +35,8 @@ if file over 200 mb is uploaded with aes on then it will block automatically and
 
 due to https and aes there was delayed response when clicking on download and it felt like the server unresponsive so adddd this system to make sure that's it's still working (optimized the aes and https enough now that there is now no delays)
 but still this feature provide better user experience 
+
+***
+
+
+too exhausted to attached screenshot 
