@@ -1,5 +1,6 @@
-#  lanvan Project – Final Technical Components 
+# ✅ LANVan Project – Final Technical Components
 
+---
 
 ### 🕓 Previous Version
 
@@ -9,10 +10,11 @@
 2. **Gunicorn**  
    - Combined with Flask to simulate concurrent requests and test multi-threaded performance.
 
-
+---
 
 ## ⚙️ Current Version
 
+---
 
 ### 🔁 Backend Technologies
 
@@ -42,8 +44,8 @@
    - Supports both single and multiple files with automatic detection and progress bars.
 
 10. **FilePond Library**  
-    - Used to create a clean file display in available file section
-      
+    - Used to create a clean file display in available file section.
+
 ---
 
 ### 🔐 Security & Encryption
@@ -66,22 +68,12 @@
 
 ---
 
-### 📂 Core Functional Features
-
-14. **File Upload & Download**  
-    - Handles both normal and encrypted files.  
-    - Files are properly served and decrypted (if applicable) on-the-fly during download.
-
-
-
----
-
 ### 📱 Android Automation
 
-15. **Termux Shell Script**  
+14. **Termux Shell Script**  
     - Runs the FastAPI backend using Waitress when executed.
 
-17. **MacroDroid Automation**  
+15. **MacroDroid Automation**  
     - **Macro 1 – Launch LANVan:**  
       - Triggers the Termux shell script to start the LANVan server.  
     - **Macro 2 – Stop LANVan:**  
@@ -91,18 +83,18 @@
 
 ### 🔗 LAN-Based Access
 
-18. **Browser-Based UI**  
+16. **Browser-Based UI**  
     - Fully web-based; runs on any device with a browser (mobile/desktop).  
     - No external apps or clients are required.
 
-19. **Offline LAN Transfers**  
+17. **Offline LAN Transfers**  
     - Devices communicate over local Wi-Fi or hotspot (Android ↔ Android, PC ↔ Android, etc.).
 
 ---
 
 ### ⚙️ Execution & Modes
 
-20. **Hybrid Server Engine**
+18. **Hybrid Server Engine**
 
     - **Default Mode (HTTP):**  
       - Runs using plain HTTP for fastest file transfer without any encryption overhead.  
