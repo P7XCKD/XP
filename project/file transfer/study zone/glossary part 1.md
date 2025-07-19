@@ -279,3 +279,65 @@ Perfect for Flask projects where the frontend is **rendered by the server**.
 ---
 
 > 🔁 Use `Jinja2` when your Python backend is in charge of generating HTML — especially in **Flask apps with server-side rendering**.
+
+
+***
+### 🔹 Term Name: `FilePond`
+
+---
+
+#### 📘 Definition & Working:
+
+**FilePond** is a **JavaScript-based file upload library** that provides a **highly customizable, modern UI** for uploading files on the web. It's **frontend-only**, and works well with any backend, including **FastAPI**, Flask, Node.js, etc.
+
+> 🧠 **Library** = Pre-written code you can include in your project to perform common tasks  
+> 🧠 **Frontend-only** = It handles only the client-side (browser), and sends files via HTTP to a backend route (e.g., `/upload`)
+
+**Core features:**
+- Supports drag & drop uploads
+- Handles **multiple files**, **previews**, and **image resizing**
+- Sends files via **AJAX** (`fetch()` under the hood) without page reload
+- Works with **custom headers**, CSRF tokens, and even encrypted files
+
+---
+
+#### 🧩 Why We Use It:
+
+- 📦 **Out-of-the-box UI**: Beautiful upload widget with no extra CSS needed
+- 🔄 **Real-time feedback**: Progress bars, file size, error messages
+- 🧩 **Easily integrates** with FastAPI or any API that accepts `multipart/form-data`
+- ⚙️ Accepts config like:
+  - `server.process` → URL to send uploads to
+  - `server.revert` → Optional delete URL
+  - `allowMultiple: true` → Enables multiple file uploads
+
+**Basic Setup Example:**
+```html
+<input type="file" class="filepond" name="file" multiple>
+<script>
+  FilePond.create(document.querySelector('.filepond'), {
+    server: {
+      process: '/upload',
+      revert: '/delete'
+    },
+    allowMultiple: true
+  });
+</script>
+```
+
+> 🧠 FilePond will automatically send a `POST` request to `/upload` with the file data in `multipart/form-data` format.
+
+---
+
+#### 🔁 Comparison with Alternatives:
+
+| Library           | Pros                                                                 | Cons                                                                  |
+|-------------------|----------------------------------------------------------------------|-----------------------------------------------------------------------|
+| **FilePond**       | ✅ Beautiful UI <br> ✅ Multiple files <br> ✅ Easy integration         | ❌ Slightly heavy (larger JS size) <br> ❌ Requires JS knowledge       |
+| **Dropzone.js**    | ✅ Drag-drop <br> ✅ Extensible <br> ✅ Simple to style manually        | ❌ Older UI <br> ❌ Less feature-rich than FilePond                   |
+| **Plain `<input>`**| ✅ Native <br> ✅ No dependencies                                     | ❌ No styling <br> ❌ No progress tracking                            |
+| **Uppy**           | ✅ Modular <br> ✅ Chunked upload <br> ✅ Dashboard plugin              | ❌ More complex setup <br> ❌ Requires more code to configure         |
+
+---
+
+> 🔁 Use **FilePond** if you want a **plug-and-play file uploader with modern UI**, ideal for FastAPI or Flask-based upload endpoints.
