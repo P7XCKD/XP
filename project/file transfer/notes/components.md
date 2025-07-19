@@ -1,8 +1,7 @@
-# ✅ LANVan Project – Final Technical Components (Clean, Accurate, Viva-Ready)
+#  lanvan Project – Final Technical Components 
 
----
 
-## 🕓 Previous Version
+### 🕓 Previous Version
 
 1. **Flask**  
    - Used in the early prototype to implement basic routing and file handling.
@@ -10,11 +9,10 @@
 2. **Gunicorn**  
    - Combined with Flask to simulate concurrent requests and test multi-threaded performance.
 
----
+
 
 ## ⚙️ Current Version
 
----
 
 ### 🔁 Backend Technologies
 
