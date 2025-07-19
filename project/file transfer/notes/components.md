@@ -72,14 +72,13 @@
     - Handles both normal and encrypted files.  
     - Files are properly served and decrypted (if applicable) on-the-fly during download.
 
-15. **Encrypted File Handling**  
-    - Encrypted files are stored with `.enc` and logically separated using metadata.
+
 
 ---
 
 ### 📱 Android Automation
 
-16. **Termux Shell Script**  
+15. **Termux Shell Script**  
     - Runs the FastAPI backend using Waitress when executed.
 
 17. **MacroDroid Automation**  
