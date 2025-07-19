@@ -1,4 +1,6 @@
-#  lanvan Project – Final Technical Components (current version)
+# ✅ LANVan Project – Final Technical Components (Clean, Accurate, Viva-Ready)
+
+---
 
 ## 🕓 Previous Version
 
@@ -8,11 +10,11 @@
 2. **Gunicorn**  
    - Combined with Flask to simulate concurrent requests and test multi-threaded performance.
 
-
+---
 
 ## ⚙️ Current Version
 
-
+---
 
 ### 🔁 Backend Technologies
 
@@ -41,23 +43,28 @@
 9. **Drag-and-Drop File Upload**  
    - Supports both single and multiple files with automatic detection and progress bars.
 
+10. **FilePond Library**  
+    - Used to create a clean, responsive, and animated file upload UI.  
+    - Handles file validation, previews, and integrates with the drag-and-drop feature.  
+    - Also used to visually separate encrypted vs regular files in the "Available Files" section.
+
 ---
 
 ### 🔐 Security & Encryption
 
-10. **AES-256-CBC File Encryption**  
+11. **AES-256-CBC File Encryption**  
     - Enabled only when frontend toggle is ON.  
     - Encrypts files using a 32-byte key and 16-byte IV (both hardcoded).  
     - Encrypted files are saved with `.enc` extension.  
     - Encrypted file metadata is tracked via a JSON file.  
     - Encryption is only applied to files ≤ 200MB to ensure smooth performance.
 
-11. **Decryption on Download**  
+12. **Decryption on Download**  
     - Automatically decrypts `.enc` files on-the-fly during download.  
     - Decrypted content is streamed directly — not saved on the server.  
     - `.enc` extension is removed to restore original filename during download.
 
-12. **Self-Signed HTTPS Support**  
+13. **Self-Signed HTTPS Support**  
     - TLS support via OpenSSL certificates (`cert.pem`, `key.pem`).  
     - Provides encrypted HTTPS access when enabled manually.
 
@@ -65,21 +72,21 @@
 
 ### 📂 Core Functional Features
 
-13. **File Upload & Download**  
+14. **File Upload & Download**  
     - Handles both normal and encrypted files.  
     - Files are properly served and decrypted (if applicable) on-the-fly during download.
 
-14. **Encrypted File Handling**  
+15. **Encrypted File Handling**  
     - Encrypted files are stored with `.enc` and logically separated using metadata.
 
 ---
 
 ### 📱 Android Automation
 
-15. **Termux Shell Script**  
+16. **Termux Shell Script**  
     - Runs the FastAPI backend using Waitress when executed.
 
-16. **MacroDroid Automation**  
+17. **MacroDroid Automation**  
     - **Macro 1 – Launch LANVan:**  
       - Triggers the Termux shell script to start the LANVan server.  
     - **Macro 2 – Stop LANVan:**  
@@ -89,18 +96,18 @@
 
 ### 🔗 LAN-Based Access
 
-17. **Browser-Based UI**  
+18. **Browser-Based UI**  
     - Fully web-based; runs on any device with a browser (mobile/desktop).  
     - No external apps or clients are required.
 
-18. **Offline LAN Transfers**  
+19. **Offline LAN Transfers**  
     - Devices communicate over local Wi-Fi or hotspot (Android ↔ Android, PC ↔ Android, etc.).
 
 ---
 
 ### ⚙️ Execution & Modes
 
-19. **Hybrid Server Engine**
+20. **Hybrid Server Engine**
 
     - **Default Mode (HTTP):**  
       - Runs using plain HTTP for fastest file transfer without any encryption overhead.  
