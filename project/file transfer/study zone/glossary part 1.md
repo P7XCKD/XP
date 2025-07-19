@@ -138,3 +138,51 @@ You'd use FastAPI when:
 ---
 
 > 🚀 FastAPI is best when you're building **modern, fast, scalable APIs**, especially where async operations, real-time updates, or data validation are important.
+
+***
+### 🔹 Term Name: `Uvicorn`
+
+---
+
+#### 📘 Definition & Working:
+
+**Uvicorn** is a **lightweight, ultra-fast ASGI server** used to run modern Python web frameworks like **FastAPI**, **Starlette**, and **any ASGI-compatible** app.
+
+> 🧠 **ASGI** (Asynchronous Server Gateway Interface) is a newer standard than WSGI. It supports async code, WebSockets, and multiple protocols.
+
+**Uvicorn’s Job:**  
+It listens for HTTP (or WebSocket) requests, runs your FastAPI app, and returns responses efficiently.
+
+**Common Usage Syntax:**
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+- `main:app` → `app` is the FastAPI object inside `main.py`
+- `--reload` → Automatically restarts the server on code changes (for development only)
+- `--host 0.0.0.0` → Exposes the app to the local network
+- `--port` → Defines the port the server will listen on
+
+---
+
+#### 🧩 Why We Use It:
+
+- ⚡ Extremely fast because it's built on **uvloop** and **httptools** (event-driven libraries)
+- 🔄 Supports **async I/O**, which helps handle many requests at once without blocking
+- 🌐 Native support for **WebSockets**, **HTTP/2**, and **keep-alive** connections
+- 🧪 Great for both **development** and **production** when performance is critical
+
+---
+
+#### 🔁 Comparison with Alternatives:
+
+| Server Tool     | Pros                                                                 | Cons                                                                    |
+|------------------|----------------------------------------------------------------------|-------------------------------------------------------------------------|
+| **Uvicorn**      | ✅ Async-ready (ASGI) <br> ✅ Fast & lightweight <br> ✅ WebSocket support | ❌ Not ideal for WSGI apps <br> ❌ Basic CLI compared to Gunicorn        |
+| **Gunicorn**     | ✅ Stable, production-tested <br> ✅ Supports multiple workers        | ❌ No async support <br> ❌ WSGI-only                                    |
+| **Hypercorn**    | ✅ Supports ASGI + WSGI <br> ✅ HTTP/2 + QUIC <br> ✅ Advanced configs | ❌ Slightly slower than Uvicorn in raw performance                      |
+| **Daphne**       | ✅ WebSocket + Django Channels support                                | ❌ Less commonly used <br> ❌ Limited tuning options                     |
+
+---
+
+> 🚀 Use `Uvicorn` when building **FastAPI apps** that need to be **asynchronous, real-time, or highly concurrent**.  
+> For production, you can pair Uvicorn with **Gunicorn workers** using `uvicorn.workers.UvicornWorker`.
