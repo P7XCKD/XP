@@ -37,3 +37,52 @@
 | **FastAPI**    | ✅ Async/await built-in <br> ✅ Auto-Docs with Swagger <br> ✅ Type safety | ❌ More complex internals <br> ❌ Slightly steeper learning curve      |
 | **Django**     | ✅ Batteries-included <br> ✅ Built-in admin and ORM                  | ❌ Heavyweight for small apps <br> ❌ Opinionated structure                |
 | **Express.js** | ✅ Fast and JS-based <br> ✅ Massive NPM ecosystem                    | ❌ JS may be harder to debug <br> ❌ Less structured by default            |
+
+### 🔹 Term Name: `Gunicorn`
+
+---
+
+#### 📘 Definition & Working:
+
+**Gunicorn** (Green Unicorn) is a **production-grade WSGI HTTP server** for running Python web applications like Flask or Django.
+
+> 🧠 **WSGI** (Web Server Gateway Interface) is a standard that allows Python apps to talk to web servers.  
+> 🧠 **HTTP server** = A program that listens for HTTP requests and responds with web content (pages, files, data).
+
+**How Gunicorn works:**
+- It **wraps your Flask app** and handles HTTP requests.
+- It **spawns multiple worker processes** to handle requests in parallel, which increases performance.
+- Used when deploying your app to **real-world environments** (not just local testing).
+
+**Example command:**
+```bash
+gunicorn app:app --bind 0.0.0.0:8000 --workers 4
+```
+> 👆 This means: Run the `app` object from `app.py`, bind to all IPs on port 8000, and use 4 parallel workers.
+
+---
+
+#### 🧩 Why We Use It:
+
+- 🚀 **Fast and efficient**: Handles multiple requests at once with worker processes.
+- 🧱 **Stable in production**: Unlike `app.run()` in Flask which is for development only.
+- 🔄 Works with frameworks like **Flask, Django, FastAPI** via WSGI (or ASGI with a bridge).
+- 🔐 **More control** over timeout, worker count, logging, daemon mode, etc.
+
+In short: **You never use Flask’s dev server (`app.run()`) in production. You use Gunicorn instead.**
+
+---
+
+#### 🔁 Comparison with Alternatives:
+
+| Server Tool        | Pros                                                                 | Cons                                                                   |
+|--------------------|----------------------------------------------------------------------|------------------------------------------------------------------------|
+| **Gunicorn**       | ✅ Easy to use <br> ✅ Production-ready <br> ✅ Multiprocessing support | ❌ Synchronous only (WSGI) <br> ❌ No native async support               |
+| **Uvicorn**        | ✅ ASGI-native <br> ✅ Supports async & FastAPI <br> ✅ Fast & lightweight | ❌ Not ideal for heavy sync-only workloads                             |
+| **Waitress**       | ✅ Windows-friendly <br> ✅ Pure Python <br> ✅ Easy setup              | ❌ Slower under high load <br> ❌ No advanced tuning                    |
+| **Daphne**         | ✅ WebSocket + HTTP support <br> ✅ ASGI server for Django Channels    | ❌ Less popular <br> ❌ Fewer tuning options                            |
+
+---
+
+> 🔁 **Gunicorn is best for:** Flask, Django, or any **WSGI-based** synchronous Python web apps.  
+> ⚡ For async-based frameworks like **FastAPI**, prefer `Uvicorn` or `Hypercorn`.
