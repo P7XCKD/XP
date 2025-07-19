@@ -86,3 +86,55 @@ In short: **You never use Flask’s dev server (`app.run()`) in production. You 
 
 > 🔁 **Gunicorn is best for:** Flask, Django, or any **WSGI-based** synchronous Python web apps.  
 > ⚡ For async-based frameworks like **FastAPI**, prefer `Uvicorn` or `Hypercorn`.
+***
+### 🔹 Term Name: `FastAPI`
+
+---
+
+#### 📘 Definition & Working:
+
+**FastAPI** is a modern, high-performance **web framework** for building APIs using **Python 3.7+**. It is built on top of **ASGI** (Asynchronous Server Gateway Interface) and uses **Starlette** for web handling and **Pydantic** for data validation.
+
+> 🧠 **API** = Application Programming Interface (used to send and receive data)
+> 🧠 **ASGI** = A standard that supports both sync and async web apps
+> 🧠 **Pydantic** = A library that validates and parses data using Python type hints
+
+**Core Concepts & Syntax:**
+- `from fastapi import FastAPI, Request, File, UploadFile, WebSocket`
+- `app = FastAPI()` – Creates the app instance
+- `@app.get("/route")` – Route for GET requests
+- `@app.post("/upload")` – Route for POST uploads
+- `async def` – Defines an async route handler
+- `@app.websocket("/ws")` – Defines a WebSocket route for real-time communication
+- `return {"key": value}` – Sends a JSON response automatically
+
+---
+
+#### 🧩 Why We Use It:
+
+- ⚡ **Very fast** (thanks to Starlette + async support)
+- 📘 **Automatic docs**: Swagger (`/docs`) and Redoc (`/redoc`) auto-generated
+- 🧠 **Built-in validation** using type hints and Pydantic
+- 🚀 **Async-first**: Perfect for high-performance APIs and WebSockets
+- 📦 **Modern design**: Follows standards like OpenAPI and JSON Schema
+- 🔐 **Great for secure apps**: OAuth2, JWT, HTTPS easily integrated
+
+You'd use FastAPI when:
+- You're building an **API-first** backend (not full HTML pages)
+- You need **high concurrency** or real-time features (e.g. chat, sockets)
+- You want **auto-generated, interactive documentation**
+
+---
+
+#### 🔁 Comparison with Alternatives:
+
+| Framework      | Pros                                                                 | Cons                                                                     |
+|----------------|----------------------------------------------------------------------|--------------------------------------------------------------------------|
+| **FastAPI**    | ✅ Async support<br>✅ Auto Swagger docs<br>✅ Type-checked data        | ❌ Slightly complex error handling<br>❌ Slower cold start than Flask     |
+| **Flask**      | ✅ Very simple and beginner-friendly<br>✅ Tons of plugins              | ❌ No async<br>❌ No auto validation or docs                              |
+| **Django**     | ✅ Full-featured<br>✅ Admin panel<br>✅ ORM included                   | ❌ Heavy for APIs<br>❌ Slower if only used for API tasks                 |
+| **Express.js** | ✅ JS-based, fast<br>✅ Huge ecosystem                                 | ❌ No type checking<br>❌ Needs manual setup for validation & docs        |
+
+---
+
+> 🚀 FastAPI is best when you're building **modern, fast, scalable APIs**, especially where async operations, real-time updates, or data validation are important.
