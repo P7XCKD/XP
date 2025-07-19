@@ -9,11 +9,13 @@
 **Core Concepts & Syntax:**
 - `from flask import Flask, request, render_template, jsonify`
 - `app = Flask(__name__)`
-- `@app.route("/")` – Define URL routes
-- `request.form`, `request.files`, `request.args` – Accessing client data
-- `render_template("index.html")` – HTML rendering via Jinja2
-- `jsonify(data)` – Return JSON responses
-- `app.run(debug=True)` – Start dev server
+- `@app.route("/")` – Define URL routes (URL to function mapping)
+- `request.form`, `request.files`, `request.args` – Accessing user-submitted data
+- `render_template("index.html")` – Renders a template (i.e., fills an HTML layout with dynamic content and sends it to the browser)
+- `jsonify(data)` – Sends a JSON response
+- `app.run(debug=True)` – Starts the local development server
+
+> 🧠 **Rendering** in `render_template` means: taking a pre-written HTML file with placeholders like `{{ username }}` and **filling it with actual data** (e.g., user info) before sending it to the user's browser.
 
 ---
 
@@ -31,7 +33,7 @@
 
 | Framework      | Pros                                                                 | Cons                                                                      |
 |----------------|----------------------------------------------------------------------|---------------------------------------------------------------------------|
-| **Flask**      | ✅ Lightweight and modular<br>✅ Full control<br>✅ Easy to learn      | ❌ No async support<br>❌ Manual setup for advanced features               |
-| **FastAPI**    | ✅ Async/await built-in<br>✅ Auto-Docs with Swagger<br>✅ Type safety | ❌ More complex internals<br>❌ Slightly steeper learning curve            |
-| **Django**     | ✅ Batteries-included<br>✅ Built-in admin and ORM                    | ❌ Heavyweight for small apps<br>❌ Opinionated structure                  |
-| **Express.js** | ✅ Fast and JS-based<br>✅ Massive NPM ecosystem                      | ❌ JS may be harder to debug<br>❌ Less structured by default              |
+| **Flask**      | ✅ Lightweight and modular <br> ✅ Full control <br> ✅ Easy to learn  | ❌ No async support <br> ❌ Manual setup for advanced features             |
+| **FastAPI**    | ✅ Async/await built-in <br> ✅ Auto-Docs with Swagger <br> ✅ Type safety | ❌ More complex internals <br> ❌ Slightly steeper learning curve      |
+| **Django**     | ✅ Batteries-included <br> ✅ Built-in admin and ORM                  | ❌ Heavyweight for small apps <br> ❌ Opinionated structure                |
+| **Express.js** | ✅ Fast and JS-based <br> ✅ Massive NPM ecosystem                    | ❌ JS may be harder to debug <br> ❌ Less structured by default            |
