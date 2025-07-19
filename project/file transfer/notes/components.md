@@ -1,6 +1,6 @@
 #  lanvan Project – Final Technical Components
 
----
+
 
 ### 🕓 Previous Version
 
@@ -10,11 +10,11 @@
 2. **Gunicorn**  
    - Combined with Flask to simulate concurrent requests and test multi-threaded performance.
 
----
+
 
 ## ⚙️ Current Version
 
----
+
 
 ### 🔁 Backend Technologies
 
