@@ -186,3 +186,50 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 
 > 🚀 Use `Uvicorn` when building **FastAPI apps** that need to be **asynchronous, real-time, or highly concurrent**.  
 > For production, you can pair Uvicorn with **Gunicorn workers** using `uvicorn.workers.UvicornWorker`.
+
+***
+### 🔹 Term Name: `Waitress`
+
+---
+
+#### 📘 Definition & Working:
+
+**Waitress** is a **pure-Python WSGI server** used to serve Python web applications like **Flask**, **Django**, and other WSGI-compatible frameworks.
+
+> 🧠 **WSGI** (Web Server Gateway Interface) is the standard interface between web servers and Python web apps.  
+> 🧠 **Pure-Python** means it doesn’t require any C extensions, so it works on all platforms — including Windows.
+
+**How it works:**
+- Waitress receives HTTP requests.
+- It passes them to your app (e.g., Flask app) via the WSGI protocol.
+- It returns responses back to the client.
+
+**Typical usage command:**
+```bash
+waitress-serve --host=0.0.0.0 --port=8000 app:app
+```
+> 🧠 `app:app` → Refers to the `app` object in `app.py`
+
+---
+
+#### 🧩 Why We Use It:
+
+- 🪟 **Windows-compatible**: Works natively on Windows without needing extra tools.
+- 🔒 **Production-ready**: Safer and more stable than Flask’s built-in `app.run()` dev server.
+- 🧘 **Simple and lightweight**: Minimal config needed, easy to get started.
+- 🔌 Good for small-to-medium apps where async features are **not required**.
+
+---
+
+#### 🔁 Comparison with Alternatives:
+
+| Server Tool     | Pros                                                                 | Cons                                                                    |
+|------------------|----------------------------------------------------------------------|-------------------------------------------------------------------------|
+| **Waitress**     | ✅ Pure Python <br> ✅ Easy setup <br> ✅ Cross-platform (esp. Windows) | ❌ WSGI-only (no async support) <br> ❌ No WebSocket or HTTP/2 support    |
+| **Gunicorn**     | ✅ Well-tested <br> ✅ Multiprocessing <br> ✅ Flexible tuning          | ❌ Doesn’t run on Windows natively                                       |
+| **Uvicorn**      | ✅ Async-first <br> ✅ WebSocket & HTTP/2 <br> ✅ Fast                 | ❌ Not suitable for Flask or Django WSGI apps directly                   |
+| **Hypercorn**    | ✅ Supports ASGI + WSGI <br> ✅ Modern protocols                      | ❌ Slightly heavier and more complex to configure                        |
+
+---
+
+> 🧩 Waitress is best when you’re using **Flask or Django on Windows**, or when you want a **simple, stable WSGI server** without async or WebSocket needs.
