@@ -42,10 +42,8 @@
    - Supports both single and multiple files with automatic detection and progress bars.
 
 10. **FilePond Library**  
-    - Used to create a clean, responsive, and animated file upload UI.  
-    - Handles file validation, previews, and integrates with the drag-and-drop feature.  
-    - Also used to visually separate encrypted vs regular files in the "Available Files" section.
-
+    - Used to create a clean file display in available file section
+      
 ---
 
 ### 🔐 Security & Encryption
