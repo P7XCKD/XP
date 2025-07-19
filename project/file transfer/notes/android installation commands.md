@@ -25,8 +25,6 @@ pkg install rust -y
 
 ```
 
-> [!attention] Dont Install waitress
-> current setup messed up waitress part for Android termux
 
 
 
