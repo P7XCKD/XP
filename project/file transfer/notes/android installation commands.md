@@ -36,3 +36,5 @@ Android App takes 522 MB Excluding termux
 ***
 stable aes branch 
 pip install cryptography 
+
+pip install waitress 
