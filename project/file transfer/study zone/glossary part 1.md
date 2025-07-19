@@ -341,3 +341,61 @@ Perfect for Flask projects where the frontend is **rendered by the server**.
 ---
 
 > 🔁 Use **FilePond** if you want a **plug-and-play file uploader with modern UI**, ideal for FastAPI or Flask-based upload endpoints.
+
+
+***
+### 🔹 Term Name: `AES-256-CBC File Encryption`
+
+---
+
+#### 📘 Definition & Working:
+
+**AES-256-CBC** stands for:
+
+- **AES** → Advanced Encryption Standard (a symmetric encryption algorithm)
+- **256** → Uses a **256-bit key** (extremely strong and secure)
+- **CBC** → Cipher Block Chaining mode (uses an IV to randomize encryption blocks)
+
+> 🧠 **Symmetric encryption** = Same key is used to encrypt and decrypt  
+> 🧠 **CBC mode** = Each block of plaintext is XORed with the previous ciphertext block before encryption (requires an **IV** = Initialization Vector)
+
+This is a **block cipher**, meaning it encrypts data in fixed-size blocks (usually 16 bytes), and **CBC mode** ensures each encrypted block depends on the previous one, making patterns harder to detect.
+
+---
+
+#### 🧩 Why We Use It:
+
+- 🔐 **Very secure** for file encryption (used in banking, government, etc.)
+- 🧩 Works well for **offline, LAN-based apps** where AES key & IV are pre-shared
+- ⚙️ Supports **large file encryption** via streaming (encrypting chunk by chunk)
+- 📦 Easily implemented using Python libraries like `pycryptodome`
+
+**Essential Encryption Steps:**
+- Convert file to bytes (`rb` mode)
+- Pad the data to match block size
+- Use:  
+  `AES.new(key, AES.MODE_CBC, iv)`  
+- Encrypt and write to `.enc` file
+
+**Decryption is the reverse:**
+- Load `.enc` file  
+- Use same `key` and `iv`  
+- Decrypt and unpad the data  
+- Save as original file
+
+---
+
+#### 🔁 Comparison with Alternatives:
+
+| Encryption Method    | Pros                                                                 | Cons                                                                  |
+|----------------------|----------------------------------------------------------------------|-----------------------------------------------------------------------|
+| **AES-256-CBC**       | ✅ Highly secure <br> ✅ Industry standard <br> ✅ Good for large files | ❌ Requires IV <br> ❌ Padding required                               |
+| **AES-256-GCM**       | ✅ Adds authentication (AEAD) <br> ✅ No need for padding              | ❌ Slightly more complex <br> ❌ Not supported by all libraries        |
+| **Fernet (from cryptography)** | ✅ Simple <br> ✅ Includes timestamp + HMAC                 | ❌ Slower for large files <br> ❌ Not streaming-friendly               |
+| **ChaCha20**          | ✅ Very fast <br> ✅ Resistant to timing attacks                      | ❌ Less standard than AES <br> ❌ Not supported everywhere              |
+
+---
+
+> ✅ AES-256-CBC is your best bet when you need **reliable, symmetric encryption** for large files in your **LAN-based offline app** like your project.
+
+> ⚠️ Always use **secure, random IVs** and store/transmit keys safely. Do not hardcode keys in production.
