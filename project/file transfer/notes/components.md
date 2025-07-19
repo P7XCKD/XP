@@ -1,4 +1,4 @@
-# ✅ LANVan Project – Final Technical Components
+#  lanvan Project – Final Technical Components
 
 ---
 
