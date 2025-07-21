@@ -1,8 +1,8 @@
-# 🛡️ lanvan
+## 🛡️ lanvan
 
----
 
-## 🚧 Threat Model: What If a Malicious Agent Attacks?
+
+### 🚧 Threat Model: What If a Malicious Agent Attacks?
 
 ### 1. IP Spoofing / PIN Brute-force
 
