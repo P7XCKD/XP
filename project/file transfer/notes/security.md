@@ -1,8 +1,4 @@
-# 🛡️ LANVan Security Audit & Threat Model
-
-## 📌 Overview
-
-LANVan is an offline-first, LAN-based file transfer, chat, and clipboard-sharing tool. It prioritizes platform-independence, mobile-first deployment (via Termux), and browser-based UI. This document outlines its threat surface, vulnerabilities, and mitigation strategies.
+# 🛡️ lanvan
 
 ---
 
