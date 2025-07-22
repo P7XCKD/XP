@@ -8,7 +8,7 @@
 
 
 
-## 👥 Characters
+### 👥 Characters
 
 - **Alex** – working on a slim laptop.
 - **Brian** – using an Android phone.
