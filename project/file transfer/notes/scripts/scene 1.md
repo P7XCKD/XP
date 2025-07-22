@@ -64,7 +64,7 @@ Progress bar starts, then fails.
 Brian hands over an adapter. Alex plugs it in.
 
 **System popup**:  
-> ❌ “Unsupported Format – Needs Reformat”
+> ❌ Format," it could be a simple "File Not Found" or "Corrupted File" if the transfer from phone to pen drive was somehow interrupted (less likely, but simpler to grasp)
 
 **Alex**:  
 > “You’ve gotta be kidding me…”
