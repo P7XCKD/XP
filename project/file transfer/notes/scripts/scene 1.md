@@ -118,6 +118,6 @@ A sleek **LANVan logo/icon** slides in with subtle motion.
 
 - Background fades to black.
 - LANVan icon pulses.
-- Soft whoosh transitions into **Scene 2** or **Feature Overview**.
+- Soft whoosh transitions into **Scene 2**
 
 ---
