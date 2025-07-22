@@ -3,7 +3,7 @@
 **⏱️ Duration**: ~38 seconds  
 **🎯 Purpose**: Show every typical file transfer method failing and transition into introducing **LANVan** as a solution.  
 **🎨 Visual Style**:  cartoon animation (preference)(to match LANVan’s aesthetic).
-** using renderforest for animation parts and exporting those scenes to further edit in Microsoft clipaclamp**
+**using renderforest for animation parts and exporting those scenes to further edit in Microsoft clipaclamp**
 
 
 
