@@ -64,8 +64,7 @@ Progress bar starts, then fails.
 Brian hands over an adapter. Alex plugs it in.
 
 **System popup**:  
-> ❌ Format," it could be a simple "File Not Found" or "Corrupted File" if the transfer from phone to pen drive was somehow interrupted (less likely, but simpler to grasp)
-
+> ❌ Corrupted File System due to improper ejection
 **Alex**:  
 > “You’ve gotta be kidding me…”
 
