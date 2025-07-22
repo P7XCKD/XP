@@ -2,7 +2,7 @@
 
 **⏱️ Duration**: ~38 seconds  
 **🎯 Purpose**: Show every typical file transfer method failing and transition into introducing **LANVan** as a solution.  
-**🎨 Visual Style**: Black-and-white cartoon animation (to match LANVan’s aesthetic).
+**🎨 Visual Style**:  cartoon animation (preference)(to match LANVan’s aesthetic).
 
 ---
 
