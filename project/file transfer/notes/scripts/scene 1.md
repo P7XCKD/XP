@@ -14,7 +14,6 @@
 - **Brian** – using an Android phone.
 - **Steve** – walks in mid-scene; offers suggestion after watching them struggle.
 
----
 
 ## 📽️ Scene Flow Breakdown
 
