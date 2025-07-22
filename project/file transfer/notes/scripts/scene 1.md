@@ -22,7 +22,10 @@
 ### [0–5s] – Setup: “We Need That File”
 
 Brian and Alex are working side by side at a table.  
-Brian has a **300MB video** on his phone, Alex is on his laptop.
+
+Alex is working on a video project 
+
+Brian has a **300MB camera video** on his phone, Alex is on his laptop.
 
 **Alex**:  
 > “I need that 300MB video for the final cut.”
