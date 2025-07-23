@@ -63,7 +63,3 @@ You can fully support both **resumable uploads** and **resumable downloads** —
 
 ---
 
-🔧 Want code samples?
-- `resumable.js` uploader page
-- FastAPI routes for chunked upload & download
-- Optional JSON-based progress tracker
