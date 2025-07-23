@@ -1,6 +1,6 @@
-# ✅ Resumable Upload & Download Support for LANVan (Offline-First)
+#  Resumable Upload & Download Support for Lanvan
 
-You can fully support both **resumable uploads** and **resumable downloads** — even without internet — using only:
+ support both **resumable uploads** and **resumable downloads** — even without internet — using only:
 
 - 📡 LAN (Wi-Fi / Hotspot)
 - 🧠 FastAPI backend
