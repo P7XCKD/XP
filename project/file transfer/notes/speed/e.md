@@ -1,4 +1,6 @@
-## 📱 Mobile-Hosted [Uvicorn] = Router
+## 📱 Mobile-Hosted  via android termux[Uvicorn] 
+
+
 
 > **Testing on Guest Device Only**  
 > ⚠️ *All tests were conducted only once at this phase. Actual speeds may vary depending on device specifications and the hotspot/router band in use.*
