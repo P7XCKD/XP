@@ -22,7 +22,7 @@ Processing time = time taken for the file to start download after clicking on do
 | File Size | Upload Speed       | Download Speed     | Notes                                                                  |
 |-----------|--------------------|---------------------|------------------------------------------------------------------------|
 | 50 MB     | 17 MB/s            | Instant             | –                                                                      |
-| 500 MB    | ~15.5 MB/s (avg)   | 488 MB/s            | –                                                                      |
+| 500 MB    | ~15.5 MB/s (avg)   | 488 MB/s            | it may seem unreal but the value observed was 488 MB/s                                                                     |
 | 1 GB      | ~19 MB/s (avg)     | 220 MB/s            | –                                                                      |
 | 2.5 GB    | ~19 MB/s (avg)     | 233 MB/s            | Processing time under 15 seconds.                                     |
 | 5 GB      | ❌ Not Tested       | –                   | –                                                                      |
