@@ -1,4 +1,5 @@
 ```bash
+cat > ~/start_server.sh << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 
 cd ~/lanvan
@@ -29,7 +30,10 @@ PYTHONWARNINGS=ignore python -u run.py | tee /data/data/com.termux/files/usr/tmp
         fi
 
         echo -n "$FINAL_URL" | termux-clipboard-set
-        termux-toast "Lanvan HTTP URL copied ✅"
+        am start -a android.intent.action.VIEW -d "$FINAL_URL" com.android.chrome
         break
     fi
 done
+EOF
+
+chmod +x ~/start_server.sh
