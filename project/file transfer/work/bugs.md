@@ -33,24 +33,7 @@ STREAM_BUFFER_SIZE = 32 * 1024 * 1024
 
 # Opportunity: Dynamic buffer sizing based on file size
 
-def get_optimal_buffer_size(file_size):
 
-    if file_size > 1024 * 1024 * 1024:  # >1GB
-
-        return 64 * 1024 * 1024  # 64MB buffer
-
-    elif file_size > 100 * 1024 * 1024:  # >100MB
-
-        return 32 * 1024 * 1024  # 32MB buffer
-
-    else:
-
-        return 8 * 1024 * 1024   # 8MB buffer
-
--   
--   
--   
--   
 
 #### **2. Chunked Upload Processing**
 
