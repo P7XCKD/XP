@@ -1,7 +1,7 @@
-# 📁 LANVAN - Complete Project Mechanics Explained Simply
+# 📁 Lanvan - Complete Project Mechanics Explained Simply
 
-## 🎯 What is LANVAN?
-**LANVAN** is a local area network (LAN) file sharing application that lets you easily share files between devices connected to the same WiFi network. Think of it as your own personal Dropbox that works completely within your home or office network — **no internet required!**
+## 🎯 What is Lanvan?
+**Lanvan** is a local area network (LAN) file sharing application that lets you easily share files between devices connected to the same WiFi network. Think of it as your own personal Dropbox that works completely within your home or office network — **no internet required!**
 
 ---
 
