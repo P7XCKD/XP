@@ -8,7 +8,7 @@
 
 1. **Initial Flask Setup** — 13–14 Jul *(Basic Flask routing and UI shell)*
 2. **File Transfer Logic** — 15 Jul *(Simple file upload and download routes)*
-3. **Chunking Attempt** — 16–18 Jul *(Chunk upload logic with session progress)*
+3. **Synopsis and Planning** — 16–18 Jul (Planning of Roadmap and mechanics)
 4. **Performance Testing** — 19–21 Jul *(Transfer capped at 50 MB/s – unacceptable)*
 5. **Migration Decision** — 22–24 Jul *(Flask scrapped, FastAPI plan finalized)*
 
