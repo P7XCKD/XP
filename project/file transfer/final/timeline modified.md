@@ -85,9 +85,4 @@
 
 ---
 
-Let me know if you’d like:
 
-* Export as a table/CSV/PDF
-* Progress tracking (Done/Planned)
-* Priority classification
-* Or a clean printable poster version for review or team sharing
