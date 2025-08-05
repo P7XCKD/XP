@@ -79,3 +79,107 @@ Switch backend to FastAPI, automate testing, and finalize core structure.
 
 **Signature:**  
 _(Leave blank)_
+
+***
+### ✅ Week-05 (04-08-25 to 10-08-25)
+
+**Expected Task to be completed:**  
+Begin dual mode setup, performance optimization, and start encryption design.
+
+**Details of discussion with the Guide:**
+
+1. Discussed plan for HTTP and HTTPS dual mode setup.  
+2. Successfully implemented initial dual mode switching logic.  
+3. Identified potential issues in ChaCha20 HTTPS encryption.  
+4. Began integration planning for AES-256-CBC fallback.  
+5. Reviewed performance tuning goals and initial benchmarks.  
+6. Planned profiling methods for backend optimizations.  
+7. Discussed phase structure and parallel task delegation.  
+8. Approved task breakdown for Week 6 encryption and GUI work.
+
+**Signature:**  
+_(Leave blank)_
+
+---
+
+### ✅ Week-06 (11-08-25 to 17-08-25)
+
+**Expected Task to be completed:**  
+Implement AES-256 encryption, toast notifications, and GUI fixes.
+
+**Details of discussion with the Guide:**
+
+1. Completed AES-256-CBC encryption flow for secure transfer.  
+2. Demonstrated working notification system using toasts.  
+3. Fixed early issues in GUI rendering for mobile browsers.  
+4. Reviewed updated UI with minimal design changes.  
+5. Discussed GUI feedback from prior testing sessions.  
+6. Reviewed encryption fallback mechanism switching.  
+7. Logged and documented notification-related testing.  
+8. Finalized items for next week: resume upload & chunking.
+
+**Signature:**  
+_(Leave blank)_
+
+---
+
+### ✅ Week-07 (18-08-25 to 24-08-25)
+
+**Expected Task to be completed:**  
+Implement upload chunking and resume support + backend time optimizations.
+
+**Details of discussion with the Guide:**
+
+1. Implemented chunked upload architecture with chunk merging.  
+2. Added preliminary support for paused/resume upload flow.  
+3. Fixed small errors in chunk reassembly logic.  
+4. Applied caching strategies to reduce processing time.  
+5. Identified bottlenecks during parallel uploads.  
+6. Optimized backend loop performance with profiling tools.  
+7. Suggested retries on failed chunk uploads.  
+8. Planned next task: testing + complete error handling.
+
+**Signature:**  
+_(Leave blank)_
+
+---
+
+### ✅ Week-08 (25-08-25 to 31-08-25)
+
+**Expected Task to be completed:**  
+Enhance error handling, security checks, and begin full scenario testing.
+
+**Details of discussion with the Guide:**
+
+1. Added error-handling for incomplete/failed transfers.  
+2. Implemented status reporting for every transfer stage.  
+3. Added request validation for all upload/download endpoints.  
+4. Conducted detailed scenario-based testing and logging.  
+5. Discussed security patches and input sanitization.  
+6. Reviewed logging for audit and security traceability.  
+7. Resolved minor bugs in resume and chunk systems.  
+8. Prepared list of remaining GUI and bug fixes for Week 9.
+
+**Signature:**  
+_(Leave blank)_
+
+---
+
+### ✅ Week-09 (01-09-25 to 07-09-25)
+
+**Expected Task to be completed:**  
+Wrap up major GUI + bug fixes, logs, and finalize QR + reporting.
+
+**Details of discussion with the Guide:**
+
+1. Completed QR generation and integration in GUI.  
+2. Refactored major sections of the frontend interface.  
+3. Fixed major bugs from scenario testing reports.  
+4. Finalized implementation of logs system (basic + error logs).  
+5. Reviewed consistency of toast/QR/log components across flows.  
+6. Validated system across multiple devices and platforms.  
+7. Discussed deployment preparation and documentation.  
+8. Signed off Phase 2 milestone with stable version ready.
+
+**Signature:**  
+_(Leave blank)_
