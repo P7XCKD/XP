@@ -33,4 +33,3 @@ PYTHONWARNINGS=ignore python -u run.py | tee /data/data/com.termux/files/usr/tmp
 done
 EOF
 
-```
