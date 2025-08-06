@@ -1,1 +1,0 @@
-![image](.attachments/7801375428890b9f28c1feaf1d61e8f325dcc6a4.jpg) 

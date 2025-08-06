@@ -1,9 +1,0 @@
-![image](.attachments/23f4b89878945cf684b5fc84ed42102916e7154e.jpg) 
-***
-![image](.attachments/187e8f6849b55bb719d3db1779613637e0067b9b.jpg) 
-***
-![image](.attachments/812ab07f193a98b9366a9fad1afa6e51e70de4b7.jpg) 
-***
-![image](.attachments/a9eaaba3bde15e84200aa17f90000dfb4cbb440a.jpg) 
-***
-![image](.attachments/1349fd7e7dae18cef2f2423f6817454e050a3009.jpg) 
