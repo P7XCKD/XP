@@ -32,3 +32,4 @@ PYTHONWARNINGS=ignore python -u run.py https | tee /data/data/com.termux/files/u
     fi
 done
 EOF
+```
