@@ -1,6 +1,3 @@
-Got it 👍 — here’s your full output cleaned and **properly markified** (Markdown formatting fixed, but content unchanged):
-
-***
 
 # 🔍 AI FILE DETECTIVE - SIMPLE PERFORMANCE REPORT
 
