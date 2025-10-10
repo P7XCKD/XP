@@ -171,5 +171,3 @@ This report shows you:
 Run this again after improving your AI to see the changes!
 
 ***
-
-Do you want me to **also turn this into a polished PDF report** (with tables + color-coded highlights) so you can attach it to your project?
